@@ -324,6 +324,9 @@
     .dt { font-size: 14.5px; } .dt th { font-size: 13.5px; color: #3A3558; } .dt-open { font-size: 14.5px; } .dt td { border-bottom-color: #DDD8F2; }
     .tile { font-size: 13.5px; }
   }
+  .att-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+  .att-modes button { min-height: 58px; border-radius: 12px; border: 1.5px solid #A9A0D4; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .att-modes button.on { border-color: #4338CA; background: #E8E6FB; color: #3730A3; }
 </style>
 </head>
 <body>
@@ -1742,7 +1745,7 @@ function BillingApp({ session, perms }) {
             React.createElement("div", { className: "no-print app-top" },
                 React.createElement(Header, { profile: profile, perms: perms, onSearch: loaded ? () => setSearchOpen(true) : null })),
             React.createElement("main", { className: "app-main", style: { flex: 1, padding: view === "home" ? "16px 16px 100px" : view === "create" ? "16px 0 110px" : "16px 0 100px", overflowY: "auto" } },
-                !loaded ? (React.createElement("div", { style: { textAlign: "center", padding: "60px 0", color: COLORS.muted } }, "Loading\u2026")) : view === "home" ? (React.createElement(Home, { totals: totals, invoices: fyInvoices, fy: fy, fyOptions: fyOptions, setFy: setFy, perms: perms, session: session, profile: profile, onCreate: () => { setEditingInv(null); setView("create"); }, onView: () => { setFolderFilter("all"); setView("invoices"); }, onOpen: (id) => { setPreviewId(id); setView("preview"); }, onOpenFolder: (docType) => { setFolderFilter(docType); setView("invoices"); }, onOpenExpenses: () => setView("expenses"), onOpenPayroll: () => setView("payroll"), onOpenCashBook: () => setView("cashbook"), onOpenDue: () => setView("due"), onOpenQuotations: () => setView("quotations"), onOpenAttendance: () => setView("attendance"), onOpenGuidelines: () => setView("guidelines"), onOpenNotices: () => setView("notices"), onOpenManagementDashboard: () => setView("managementdash"), onOpenMyPerformance: () => setView("myperformance"), onOpenLeads: () => setView("leads"), onOpenEcomOrders: () => setView("ecomorders"), onOpenRoutixJobs: () => setView("routixjobs"), onOpenGemTenders: () => setView("gemtenders"), onOpenServiceTickets: () => setView("servicetickets"), onOpenLeave: () => setView("leave"), onOpenHolidays: () => setView("holidays"), onOpenMyDocuments: () => { setDocsStaffTarget({ id: session.user.id, email: session.user.email }); setView("staffdocs"); }, onOpenBusinessOverview: () => setView("businessoverview"), onOpenLowStock: () => setView("items"), itemCatalog: itemCatalog, staffNames: staffNames, onGo: goTo, onRemind: remindParty })) : view === "businessoverview" && canUse(perms, "business_overview", perms.designation === "Accountant") ? (React.createElement(BusinessOverview, { totals: totals, profile: profile, onSaveProfile: saveProfile, isAdmin: perms.isAdmin, session: session, perms: perms, onGo: goTo, onRemind: remindParty, invoices: invoices, itemCatalog: itemCatalog, onBack: () => setView("home") })) : view === "staffdocs" && docsStaffTarget ? (React.createElement(StaffDocuments, { staffEmail: docsStaffTarget.email, staffId: docsStaffTarget.id, isAdmin: perms.isAdmin, session: session, onBack: () => setView(perms.isAdmin ? "staff" : "home") })) : view === "ecomorders" && canUse(perms, "ecom_orders", legacyOrdersAccess(perms, "Graspion")) ? (React.createElement(EcomOrders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: async (o) => {
+                !loaded ? (React.createElement("div", { style: { textAlign: "center", padding: "60px 0", color: COLORS.muted } }, "Loading\u2026")) : view === "home" ? (React.createElement(Home, { totals: totals, invoices: fyInvoices, fy: fy, fyOptions: fyOptions, setFy: setFy, perms: perms, session: session, profile: profile, onCreate: () => { setEditingInv(null); setView("create"); }, onView: () => { setFolderFilter("all"); setView("invoices"); }, onOpen: (id) => { setPreviewId(id); setView("preview"); }, onOpenFolder: (docType) => { setFolderFilter(docType); setView("invoices"); }, onOpenExpenses: () => setView("expenses"), onOpenPayroll: () => setView("payroll"), onOpenCashBook: () => setView("cashbook"), onOpenDue: () => setView("due"), onOpenQuotations: () => setView("quotations"), onOpenAttendance: () => setView("attendance"), onOpenGuidelines: () => setView("guidelines"), onOpenNotices: () => setView("notices"), onOpenManagementDashboard: () => setView("managementdash"), onOpenMyPerformance: () => setView("myperformance"), onOpenLeads: () => setView("leads"), onOpenEcomOrders: () => setView("ecomorders"), onOpenRoutixJobs: () => setView("routixjobs"), onOpenGemTenders: () => setView("gemtenders"), onOpenServiceTickets: () => setView("servicetickets"), onOpenLeave: () => setView("leave"), onOpenHolidays: () => setView("holidays"), onOpenMyDocuments: () => { setDocsStaffTarget({ id: session.user.id, email: session.user.email }); setView("staffdocs"); }, onOpenBusinessOverview: () => setView("businessoverview"), onOpenLowStock: () => setView("items"), itemCatalog: itemCatalog, staffNames: staffNames, onGo: goTo, onRemind: remindParty, parties: parties })) : view === "businessoverview" && canUse(perms, "business_overview", perms.designation === "Accountant") ? (React.createElement(BusinessOverview, { totals: totals, profile: profile, onSaveProfile: saveProfile, isAdmin: perms.isAdmin, session: session, perms: perms, onGo: goTo, onRemind: remindParty, invoices: invoices, itemCatalog: itemCatalog, onBack: () => setView("home") })) : view === "staffdocs" && docsStaffTarget ? (React.createElement(StaffDocuments, { staffEmail: docsStaffTarget.email, staffId: docsStaffTarget.id, isAdmin: perms.isAdmin, session: session, onBack: () => setView(perms.isAdmin ? "staff" : "home") })) : view === "ecomorders" && canUse(perms, "ecom_orders", legacyOrdersAccess(perms, "Graspion")) ? (React.createElement(EcomOrders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: async (o) => {
     if (!String(o.id || "").startsWith("graspion_")) {
         setEditingInv({ source: { type: "ecom", id: o.id }, docType: "sale", business: defaultInvoiceBusiness(perms), party: o.customer_name || o.marketplace, items: [{ id: uid(), name: o.product || "", qty: o.quantity || 1, rate: o.selling_price || 0 }], date: todayISO() });
         setView("create");
@@ -1772,7 +1775,7 @@ function BillingApp({ session, perms }) {
         date: todayISO(),
     });
     setView("create");
-} })) : view === "routixjobs" && canUse(perms, "routix_jobs", legacyOrdersAccess(perms, "Routix")) ? (React.createElement(RoutixJobs, { onBack: () => setView("home"), canInvoice: perms.isAdmin || perms.designation === "Accountant", onCreateSaleInvoice: (j) => { setEditingInv({ source: { type: "routix", id: j.id }, docType: "sale", business: "Routix", party: j.client_name || "Routix Client", partyPhone: j.client_phone || "", partyAddress: j.client_address || "", items: [{ id: uid(), name: "Routix Delivery Service", description: j.route, qty: 1, rate: j.charge || 0 }], date: todayISO() }); setView("create"); } })) : view === "gemtenders" && canUse(perms, "gem", true) ? (React.createElement(GemTenders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: (t) => { setEditingInv({ docType: "sale", party: t.buyer || t.department, items: [{ id: uid(), name: t.product || "", qty: 1, rate: t.order_value || t.tender_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "servicetickets" && canUse(perms, "service_tickets", true) ? (React.createElement(ServiceTickets, { session: session, perms: perms, onBack: () => setView("home") })) : view === "leave" ? (React.createElement(LeaveManagement, { session: session, perms: perms, onBack: () => setView("home") })) : view === "holidays" ? (React.createElement(HolidayCalendar, { perms: perms, session: session, onBack: () => setView("home") })) : view === "dailyactivity" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(DailyActivity, { invoices: invoices, perms: perms, onBack: () => setView("managementdash") })) : view === "managementdash" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(ManagementDashboard, { invoices: invoices, expenses: expenses, profile: profile, perms: perms, onBack: () => setView("home"), onOpenDailyActivity: () => setView("dailyactivity") })) : view === "myperformance" ? (React.createElement(MyPerformance, { session: session, perms: perms, invoices: invoices, onBack: () => setView("home") })) : view === "leads" && canUse(perms, "leads", true) ? (React.createElement(Leads, { session: session, perms: perms, onBack: () => setView("home"), onCreateQuotation: (lead) => { setEditingInv({ docType: "quotation", party: lead.customer_name, partyPhone: lead.mobile, items: [{ id: uid(), name: lead.product || "", qty: 1, rate: lead.estimated_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "create" ? (React.createElement(CreateInvoice, { key: "c" + createKey, parties: parties, invoices: invoices, profile: profile, existing: editingInv, perms: perms, itemCatalog: itemCatalog, itemCostMap: itemCostMap, session: session, onBack: () => { setEditingInv(null); setView(editingInv && editingInv.id ? "preview" : "home"); }, onSave: upsertInvoice })) : view === "invoices" ? (React.createElement(InvoiceList, { invoices: invoices, fy: fy, fyOptions: fyOptions, setFy: setFy, initialFilter: folderFilter, key: folderFilter, onBack: () => setView("home"), onDelete: (id) => setConfirmDeleteId(id), canModify: canModifyDoc, onOpen: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "quotations" ? (React.createElement(QuotationTracker, { invoices: invoices, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "attendance" && canUse(perms, "staff_attendance", perms.canConfirmPayments) ? (React.createElement(AttendanceAdmin, { onBack: () => setView("home") })) : view === "guidelines" ? (React.createElement(Guidelines, { session: session, perms: perms, onBack: () => setView("home") })) : view === "notices" ? (React.createElement(Notices, { session: session, perms: perms, onBack: () => setView("home") })) : view === "parties" ? (React.createElement(Parties, { parties: parties, invoices: invoices, session: session, perms: perms, onAdd: (p) => saveParties([p, ...parties], p, null), onRemove: (id) => saveParties(parties.filter((x) => x.id !== id), null, id), onOpen: (p) => { setSelectedParty(p); setView("partyledger"); }, onBack: () => setView("home") })) : view === "partyledger" && selectedParty ? (React.createElement(PartyLedger, { party: selectedParty, invoices: invoices, onBack: () => setView("parties"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "due" && canUse(perms, "due_payments", perms.canConfirmPayments) ? (React.createElement(DuePayments, { invoices: invoices, profile: profile, parties: parties, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "settings" ? ((perms.isAdmin || perms.canViewPurchases || perms.designation === "Accountant" || hasSettingsFeature(perms)) ? (React.createElement(BusinessSettings, { profile: profile, session: session, perms: perms, onBack: () => setView("home"), onManageStaff: () => setView("staff"), onManageItems: () => setView("items"), onReports: () => setView("reports"), onEditBusiness: () => setView("editbusiness"), onExport: () => setView("dataexport"), onAnalytics: () => setView("analytics"), onIncentives: () => setView("incentives"), onAuditLog: () => setView("auditlog"), onAppraisal: () => setView("appraisal"), onKpi: () => setView("kpi"), onMgmtReports: () => setView("mgmtreports"), onPnlReport: () => setView("pnlreport"), onBankRecon: () => setView("bankrecon"), onCaExport: () => setView("caexport"), onFyBudget: () => setView("fybudget") })) : (React.createElement(StaffAccount, { session: session, perms: perms, onBack: () => setView("home") }))) : view === "pnlreport" && canUse(perms, "pnl", perms.designation === "Accountant") ? (React.createElement(CompanyPnlReport, { onBack: () => setView("settings") })) : view === "incentives" && perms.isAdmin ? (React.createElement(IncentiveManagement, { invoices: invoices, onBack: () => setView("settings") })) : view === "auditlog" && perms.isAdmin ? (React.createElement(AuditLog, { onBack: () => setView("settings") })) : view === "appraisal" && perms.isAdmin ? (React.createElement(AnnualAppraisal, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "kpi" && perms.isAdmin ? (React.createElement(KPIScoring, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "mgmtreports" && perms.isAdmin ? (React.createElement(ManagementReports, { invoices: invoices, expenses: expenses, onBack: () => setView("settings") })) : view === "staff" && perms.isAdmin ? (React.createElement(AdminPanel, { session: session, profile: profile, onBack: () => setView("settings"), onOpenDocuments: (staffId, staffEmail) => { setDocsStaffTarget({ id: staffId, email: staffEmail }); setView("staffdocs"); } })) : view === "items" && (perms.canViewPurchases || perms.isAdmin) ? (React.createElement(ManageItems, { itemCatalog: itemCatalog, onSave: saveItem, onDelete: deleteItem, onBack: () => setView("settings") })) : view === "reports" && canUse(perms, "reports", perms.designation === "Accountant") ? (React.createElement(Reports, { invoices: invoices, expenses: expenses, profile: profile, staffNames: staffNames, onBack: () => setView("settings") })) : view === "analytics" && canUse(perms, "analytics", perms.canViewPurchases) ? (React.createElement(Analytics, { invoices: invoices, onBack: () => setView("settings") })) : view === "expenses" && canUse(perms, "expenses", perms.canViewPurchases) ? (React.createElement(ExpenseTracker, { expenses: expenses, onSave: saveExpense, onDelete: deleteExpense, onBack: () => setView("home") })) : view === "dataexport" && canUse(perms, "data_export", perms.designation === "Accountant") ? (React.createElement(DataExport, { invoices: invoices, parties: parties, expenses: expenses, profile: profile, onBack: () => setView("settings") })) : view === "cashbook" && canUse(perms, "cashbook", perms.canConfirmPayments) ? (React.createElement(CashBook, { invoices: invoices, expenses: expenses, profile: profile, onBack: () => setView("home") })) : view === "bankrecon" && canUse(perms, "bank_recon", perms.designation === "Accountant") ? (React.createElement(BankReconciliation, { session: session, onOpenCashBook: () => setView("cashbook"), onBack: () => setView("settings") })) : view === "caexport" && canUse(perms, "ca_export", perms.designation === "Accountant") ? (React.createElement(CAExport, { invoices: invoices, profile: profile, onBack: () => setView("settings") })) : view === "fybudget" && canUse(perms, "fy_budget", perms.designation === "Accountant") ? (React.createElement(FYBudget, { invoices: invoices, expenses: expenses, fyOptions: fyOptions, onBack: () => setView("settings") })) : view === "payroll" && canUse(perms, "payroll", perms.designation === "Accountant") ? (React.createElement(Payroll, { invoices: invoices, onBack: () => setView("home") })) : view === "editbusiness" && perms.isAdmin ? (React.createElement(EditBusinessDetails, { profile: profile, onBack: () => setView("settings"), onSave: saveProfile })) : view === "preview" && previewInv ? (React.createElement(InvoicePreview, { inv: previewInv, profile: profile, perms: perms, canModify: canModifyDoc(previewInv), staffNames: staffNames, staffPhones: staffPhones, onBack: () => setView("invoices"), onEdit: () => { setEditingInv(previewInv); setView("create"); }, onDelete: () => setConfirmDeleteId(previewInv.id), onUpdatePayment: (paidAmount, tdsAmount, paymentDate) => upsertInvoice(Object.assign(Object.assign({}, previewInv), { paidAmount, tdsAmount, paymentDate })), onConvert: () => convertToInvoice(previewInv, previewInv.docType === "purchase_order" ? "purchase" : "sale") })) : null,
+} })) : view === "routixjobs" && canUse(perms, "routix_jobs", legacyOrdersAccess(perms, "Routix")) ? (React.createElement(RoutixJobs, { onBack: () => setView("home"), canInvoice: perms.isAdmin || perms.designation === "Accountant", onCreateSaleInvoice: (j) => { setEditingInv({ source: { type: "routix", id: j.id }, docType: "sale", business: "Routix", party: j.client_name || "Routix Client", partyPhone: j.client_phone || "", partyAddress: j.client_address || "", items: [{ id: uid(), name: "Routix Delivery Service", description: j.route, qty: 1, rate: j.charge || 0 }], date: todayISO() }); setView("create"); } })) : view === "gemtenders" && canUse(perms, "gem", true) ? (React.createElement(GemTenders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: (t) => { setEditingInv({ docType: "sale", party: t.buyer || t.department, items: [{ id: uid(), name: t.product || "", qty: 1, rate: t.order_value || t.tender_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "servicetickets" && canUse(perms, "service_tickets", true) ? (React.createElement(ServiceTickets, { session: session, perms: perms, onBack: () => setView("home") })) : view === "leave" ? (React.createElement(LeaveManagement, { session: session, perms: perms, onBack: () => setView("home") })) : view === "holidays" ? (React.createElement(HolidayCalendar, { perms: perms, session: session, onBack: () => setView("home") })) : view === "dailyactivity" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(DailyActivity, { invoices: invoices, perms: perms, onBack: () => setView("managementdash") })) : view === "managementdash" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(ManagementDashboard, { invoices: invoices, expenses: expenses, profile: profile, perms: perms, onBack: () => setView("home"), onOpenDailyActivity: () => setView("dailyactivity") })) : view === "myperformance" ? (React.createElement(MyPerformance, { session: session, perms: perms, invoices: invoices, onBack: () => setView("home") })) : view === "leads" && canUse(perms, "leads", true) ? (React.createElement(Leads, { session: session, perms: perms, onBack: () => setView("home"), onCreateQuotation: (lead) => { setEditingInv({ docType: "quotation", party: lead.customer_name, partyPhone: lead.mobile, items: [{ id: uid(), name: lead.product || "", qty: 1, rate: lead.estimated_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "create" ? (React.createElement(CreateInvoice, { key: "c" + createKey, parties: parties, invoices: invoices, profile: profile, existing: editingInv, perms: perms, itemCatalog: itemCatalog, itemCostMap: itemCostMap, session: session, onBack: () => { setEditingInv(null); setView(editingInv && editingInv.id ? "preview" : "home"); }, onSave: upsertInvoice })) : view === "invoices" ? (React.createElement(InvoiceList, { invoices: invoices, fy: fy, fyOptions: fyOptions, setFy: setFy, initialFilter: folderFilter, key: folderFilter, onBack: () => setView("home"), onDelete: (id) => setConfirmDeleteId(id), canModify: canModifyDoc, onOpen: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "quotations" ? (React.createElement(QuotationTracker, { invoices: invoices, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "attendance" && canUse(perms, "staff_attendance", perms.canConfirmPayments) ? (React.createElement(AttendanceAdmin, { session: session, perms: perms, onBack: () => setView("home") })) : view === "guidelines" ? (React.createElement(Guidelines, { session: session, perms: perms, onBack: () => setView("home") })) : view === "notices" ? (React.createElement(Notices, { session: session, perms: perms, onBack: () => setView("home") })) : view === "parties" ? (React.createElement(Parties, { parties: parties, invoices: invoices, session: session, perms: perms, onAdd: (p) => saveParties([p, ...parties], p, null), onRemove: (id) => saveParties(parties.filter((x) => x.id !== id), null, id), onOpen: (p) => { setSelectedParty(p); setView("partyledger"); }, onBack: () => setView("home") })) : view === "partyledger" && selectedParty ? (React.createElement(PartyLedger, { party: selectedParty, invoices: invoices, onBack: () => setView("parties"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "due" && canUse(perms, "due_payments", perms.canConfirmPayments) ? (React.createElement(DuePayments, { invoices: invoices, profile: profile, parties: parties, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "settings" ? ((perms.isAdmin || perms.canViewPurchases || perms.designation === "Accountant" || hasSettingsFeature(perms)) ? (React.createElement(BusinessSettings, { profile: profile, session: session, perms: perms, onBack: () => setView("home"), onManageStaff: () => setView("staff"), onManageItems: () => setView("items"), onReports: () => setView("reports"), onEditBusiness: () => setView("editbusiness"), onExport: () => setView("dataexport"), onAnalytics: () => setView("analytics"), onIncentives: () => setView("incentives"), onAuditLog: () => setView("auditlog"), onAppraisal: () => setView("appraisal"), onKpi: () => setView("kpi"), onMgmtReports: () => setView("mgmtreports"), onPnlReport: () => setView("pnlreport"), onBankRecon: () => setView("bankrecon"), onCaExport: () => setView("caexport"), onFyBudget: () => setView("fybudget") })) : (React.createElement(StaffAccount, { session: session, perms: perms, onBack: () => setView("home") }))) : view === "pnlreport" && canUse(perms, "pnl", perms.designation === "Accountant") ? (React.createElement(CompanyPnlReport, { onBack: () => setView("settings") })) : view === "incentives" && perms.isAdmin ? (React.createElement(IncentiveManagement, { invoices: invoices, onBack: () => setView("settings") })) : view === "auditlog" && perms.isAdmin ? (React.createElement(AuditLog, { onBack: () => setView("settings") })) : view === "appraisal" && perms.isAdmin ? (React.createElement(AnnualAppraisal, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "kpi" && perms.isAdmin ? (React.createElement(KPIScoring, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "mgmtreports" && perms.isAdmin ? (React.createElement(ManagementReports, { invoices: invoices, expenses: expenses, onBack: () => setView("settings") })) : view === "staff" && perms.isAdmin ? (React.createElement(AdminPanel, { session: session, profile: profile, onBack: () => setView("settings"), onOpenDocuments: (staffId, staffEmail) => { setDocsStaffTarget({ id: staffId, email: staffEmail }); setView("staffdocs"); } })) : view === "items" && (perms.canViewPurchases || perms.isAdmin) ? (React.createElement(ManageItems, { itemCatalog: itemCatalog, onSave: saveItem, onDelete: deleteItem, onBack: () => setView("settings") })) : view === "reports" && canUse(perms, "reports", perms.designation === "Accountant") ? (React.createElement(Reports, { invoices: invoices, expenses: expenses, profile: profile, staffNames: staffNames, onBack: () => setView("settings") })) : view === "analytics" && canUse(perms, "analytics", perms.canViewPurchases) ? (React.createElement(Analytics, { invoices: invoices, onBack: () => setView("settings") })) : view === "expenses" && canUse(perms, "expenses", perms.canViewPurchases) ? (React.createElement(ExpenseTracker, { expenses: expenses, onSave: saveExpense, onDelete: deleteExpense, onBack: () => setView("home") })) : view === "dataexport" && canUse(perms, "data_export", perms.designation === "Accountant") ? (React.createElement(DataExport, { invoices: invoices, parties: parties, expenses: expenses, profile: profile, onBack: () => setView("settings") })) : view === "cashbook" && canUse(perms, "cashbook", perms.canConfirmPayments) ? (React.createElement(CashBook, { invoices: invoices, expenses: expenses, profile: profile, onBack: () => setView("home") })) : view === "bankrecon" && canUse(perms, "bank_recon", perms.designation === "Accountant") ? (React.createElement(BankReconciliation, { session: session, onOpenCashBook: () => setView("cashbook"), onBack: () => setView("settings") })) : view === "caexport" && canUse(perms, "ca_export", perms.designation === "Accountant") ? (React.createElement(CAExport, { invoices: invoices, profile: profile, onBack: () => setView("settings") })) : view === "fybudget" && canUse(perms, "fy_budget", perms.designation === "Accountant") ? (React.createElement(FYBudget, { invoices: invoices, expenses: expenses, fyOptions: fyOptions, onBack: () => setView("settings") })) : view === "payroll" && canUse(perms, "payroll", perms.designation === "Accountant") ? (React.createElement(Payroll, { invoices: invoices, onBack: () => setView("home") })) : view === "editbusiness" && perms.isAdmin ? (React.createElement(EditBusinessDetails, { profile: profile, onBack: () => setView("settings"), onSave: saveProfile })) : view === "preview" && previewInv ? (React.createElement(InvoicePreview, { inv: previewInv, profile: profile, perms: perms, canModify: canModifyDoc(previewInv), staffNames: staffNames, staffPhones: staffPhones, onBack: () => setView("invoices"), onEdit: () => { setEditingInv(previewInv); setView("create"); }, onDelete: () => setConfirmDeleteId(previewInv.id), onUpdatePayment: (paidAmount, tdsAmount, paymentDate) => upsertInvoice(Object.assign(Object.assign({}, previewInv), { paidAmount, tdsAmount, paymentDate })), onConvert: () => convertToInvoice(previewInv, previewInv.docType === "purchase_order" ? "purchase" : "sale") })) : null,
                 error && React.createElement("div", { className: "no-print", style: { marginTop: 12, padding: "10px 14px", background: "#FDE7EB", color: COLORS.rose, borderRadius: 10, fontSize: 14 } }, error)),
             view !== "preview" && React.createElement("div", { className: "no-print" },
                 React.createElement(BottomNav, { view: view, setView: goTo, perms: perms }))),
@@ -1802,82 +1805,269 @@ function FYSelect({ fy, fyOptions, setFy }) {
             f)))),
         React.createElement(Icon, { size: 11, style: { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", pointerEvents: "none", color: COLORS.indigo } }, "\u25BE")));
 }
-function AttendanceWidget({ session, profile }) {
+// ==================== Hajiri: Office / On call / Ghar se + approval (Dec 2026) ====================
+// Niyam database ke function me hain (grasp_check_in ...): samay server ka, On call / Ghar se / office ke bahar = approval ke baad hi hajiri.
+const ATT_MODES = [["office", "Office", "\uD83C\uDFE2"], ["field", "On call", "\uD83D\uDEF5"], ["home", "Ghar se", "\uD83C\uDFE0"]];
+const attModeName = (m) => (ATT_MODES.find((x) => x[0] === m) || [])[1] || "";
+const attKm = (m) => (m === null || m === undefined ? "" : m >= 1000 ? (m / 1000).toFixed(1) + " km" : m + " meter");
+const attTime = (iso) => (iso ? new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "\u2014");
+const attBtn = (bg, fg) => ({ minHeight: 44, padding: "0 16px", borderRadius: 11, border: bg === "#fff" ? "1px solid #A9A0D4" : "none", background: bg, color: fg, fontWeight: 700, fontSize: 14 });
+function getSpot() {
+    return new Promise((resolve) => {
+        if (!navigator.geolocation)
+            return resolve(null);
+        navigator.geolocation.getCurrentPosition((p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }), () => resolve(null), { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+    });
+}
+// Photo chhoti karke (lagbhag 20-40 KB) bhejte hain.
+function smallPhoto(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => {
+            const k = Math.min(1, 480 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.width * k));
+            c.height = Math.max(1, Math.round(img.height * k));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            let q = 0.7, d = c.toDataURL("image/jpeg", q);
+            while (d.length > 150000 && q > 0.25) {
+                q -= 0.15;
+                d = c.toDataURL("image/jpeg", q);
+            }
+            resolve(d);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Photo nahi khuli, dobara lein")); };
+        img.src = url;
+    });
+}
+function AttendanceWidget({ session, parties }) {
+    const today = psYmd(new Date());
     const [record, setRecord] = useState(null);
     const [loaded, setLoaded] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
-    const today = todayISO();
+    const [mode, setMode] = useState("office");
+    const [why, setWhy] = useState(null); // null = form band; warna { distance, located }
+    const [reason, setReason] = useState("");
+    const [cust, setCust] = useState("");
+    const [place, setPlace] = useState("");
+    const [spot, setSpot] = useState(undefined); // undefined = nahi dekha, "wait", null = band, warna jagah
+    const findSpot = async () => {
+        if (spot && spot.at && Date.now() - spot.at < 60000)
+            return spot;
+        setSpot("wait");
+        const p = await getSpot();
+        const v = p ? Object.assign({ at: Date.now() }, p) : null;
+        setSpot(v);
+        return v;
+    };
+    const pickCust = (v) => {
+        setCust(v);
+        const p = (parties || []).find((x) => (x.name || "").trim().toLowerCase() === v.trim().toLowerCase());
+        if (p && p.address)
+            setPlace(p.address.replace(/\s*\n\s*/g, ", ").slice(0, 170));
+    };
+    const [photo, setPhoto] = useState("");
+    const [fixOpen, setFixOpen] = useState(false);
+    const [fix, setFix] = useState({ date: today, in: "", out: "", reason: "" });
+    const [fixes, setFixes] = useState([]);
+    const loadFixes = () => sb.from("grasp_attendance_requests").select("*").eq("staff_id", session.user.id).order("created_at", { ascending: false }).limit(3).then(({ data }) => setFixes(data || []));
     useEffect(() => {
         sb.from("grasp_attendance").select("*").eq("staff_email", session.user.email).eq("date", today).maybeSingle().then(({ data }) => {
             setRecord(data || null);
             setLoaded(true);
         });
+        loadFixes();
     }, []);
-    const getLocation = () => new Promise((resolve) => {
-        if (!navigator.geolocation) {
-            resolve(null);
+    const run = async (f) => {
+        if (busy)
             return;
+        setBusy(true);
+        setError("");
+        try {
+            await f();
         }
-        navigator.geolocation.getCurrentPosition((pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }), () => resolve(null), { timeout: 8000, maximumAge: 60000 });
+        catch (e) {
+            setError((e && e.message) || "Nahi ho paya, dobara koshish karein");
+        }
+        setBusy(false);
+    };
+    const call = async (name, args) => {
+        const { data, error: er } = await sb.rpc(name, args);
+        if (er)
+            throw er;
+        return data;
+    };
+    const why0 = mode === "field" ? (cust.trim() && place.trim() ? cust.trim() + ", " + place.trim() : "") : reason.trim();
+    const send = (withForm) => run(async () => {
+        const s = await findSpot();
+        if (!s)
+            return;
+        const d = await call("grasp_check_in", { p_mode: mode, p_lat: s.lat, p_lng: s.lng, p_acc: s.acc, p_reason: withForm ? why0 : null, p_selfie: withForm && photo ? photo : null });
+        if (d.need === "location")
+            setSpot(null);
+        else if (d.need)
+            setWhy(d);
+        else {
+            setRecord(d.record);
+            setWhy(null);
+        }
     });
-    const isLate = (d) => {
-        const parts = (profile.officeStartTime || "09:30").split(":").map(Number);
-        const threshold = new Date(d);
-        threshold.setHours(parts[0], (parts[1] || 0) + 15, 0, 0);
-        return d > threshold;
-    };
-    const handleCheckIn = async () => {
-        setBusy(true);
+    const pick = (m) => { setMode(m); setError(""); setWhy(m === "office" ? null : { ask: true }); if (m !== "office") findSpot(); };
+    const checkOut = () => run(async () => { const s = await getSpot(); setRecord(await call("grasp_check_out", { p_lat: s ? s.lat : null, p_lng: s ? s.lng : null })); });
+    const sendFix = () => run(async () => {
+        await call("grasp_request_attendance_fix", { p_date: fix.date, p_in: fix.in, p_out: fix.out, p_reason: fix.reason });
+        setFixOpen(false);
+        setFix({ date: today, in: "", out: "", reason: "" });
+        await loadFixes();
+    });
+    const fld = { width: "100%", minHeight: 42, padding: "8px 11px", borderRadius: 10, border: "1px solid #A9A0D4", fontSize: 15, marginBottom: 9, background: "#fff" };
+    const pend = record && record.approval === "pending", rej = record && record.approval === "rejected";
+    const st = !record ? null : pend ? ["Approval baaki", "#6E4500", "#FEF3DD"] : rej || record.status === "absent" ? [rej ? "Namanzoor" : "Absent", "#9B1030", "#FDE7EB"] : record.status === "late" ? ["Late", "#6E4500", "#FEF3DD"] : ["Hajiri lag gayi", "#04603F", "#E3FBF1"];
+    const whyText = !why ? "" : why.ask ? (mode === "field" ? "Customer ka naam aur jagah likhein. Baaki sab apne aap jayega." : "Ghar se kaam ki wajah likhein.") : "Aap office se " + attKm(why.distance) + " door dikh rahe hain. Wajah likhkar approval ke liye bhejein.";
+    return React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 16 } },
+        React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, minHeight: 30 } },
+            React.createElement("div", { style: { fontWeight: 800, fontSize: 15 } }, "Aaj ki hajiri"),
+            st && React.createElement("span", { style: { fontSize: 13, fontWeight: 800, color: st[1], background: st[2], borderRadius: 8, padding: "4px 10px" } }, st[0])),
+        !loaded && React.createElement("div", { style: { fontSize: 14, color: COLORS.muted } }, "Dekh rahe hain\u2026"),
+        loaded && !record && React.createElement("div", null,
+            React.createElement("div", { className: "att-modes", role: "group", "aria-label": "Aaj kahan se kaam" }, ATT_MODES.map(([k, l, ic]) => React.createElement("button", { key: k, type: "button", "aria-pressed": mode === k, className: mode === k ? "on" : "", onClick: () => pick(k) }, React.createElement("span", null, ic), l))),
+            why && React.createElement("div", null,
+                React.createElement("div", { style: { fontSize: 13.5, marginBottom: 7, lineHeight: 1.5 } }, whyText),
+                mode === "field" ? React.createElement(React.Fragment, null,
+                    React.createElement("input", { list: "att-cust", value: cust, onChange: (e) => pickCust(e.target.value), maxLength: 120, "aria-label": "Customer ka naam", placeholder: "Customer ka naam", style: fld }),
+                    React.createElement("datalist", { id: "att-cust" }, (parties || []).map((p) => React.createElement("option", { key: p.id, value: p.name }))),
+                    React.createElement("input", { value: place, onChange: (e) => setPlace(e.target.value), maxLength: 170, "aria-label": "Jagah", placeholder: "Jagah, jaise: Aminabad", style: fld }))
+                    : React.createElement("input", { value: reason, onChange: (e) => setReason(e.target.value), maxLength: 300, "aria-label": "Wajah", placeholder: mode === "home" ? "Jaise: tabiyat theek nahi" : "Wajah", style: fld }),
+                React.createElement("div", { style: { fontSize: 13, color: COLORS.muted, marginBottom: 9 } }, "Samay, tarikh, location aur office se doori apne aap jayegi."),
+                React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, marginBottom: 10 } },
+                    photo && React.createElement("img", { src: photo, alt: "Aapki selfie", style: { width: 48, height: 48, borderRadius: 10, objectFit: "cover" } }),
+                    React.createElement("label", { className: "ps-act", style: { margin: 0, display: "flex", alignItems: "center", cursor: "pointer" } }, photo ? "Selfie badlein" : "Selfie jodein (marzi ho to)", React.createElement("input", { type: "file", accept: "image/*", capture: "user", style: { position: "absolute", width: 1, height: 1, opacity: 0 }, onChange: (e) => { const f = e.target.files && e.target.files[0]; if (f) smallPhoto(f).then(setPhoto, (er) => setError(er.message)); } })),
+                    React.createElement("span", { style: { fontSize: 12, color: COLORS.muted, flex: 1 } }, photo ? "30 din baad mit jayegi." : ""))),
+            spot === "wait" && React.createElement("div", { role: "status", style: { fontSize: 13.5, marginBottom: 9 } }, "Location dekh rahe hain\u2026"),
+            spot && spot.at && why && React.createElement("div", { role: "status", style: { fontSize: 13.5, fontWeight: 700, color: COLORS.emerald, marginBottom: 9 } }, "Location mil gayi"),
+            spot === null && React.createElement("div", { role: "alert", style: { fontSize: 13.5, lineHeight: 1.55, background: "#FDE7EB", color: "#9B1030", borderRadius: 10, padding: "9px 11px", marginBottom: 10 } }, "Location band hai. Hajiri ke liye zaroori hai. Phone me Location chalu karein, ERP ko location ki ijazat (Allow) dein, phir neeche ka button dobara dabayein."),
+            React.createElement("button", { type: "button", onClick: () => send(!!why), disabled: busy || (!!why && !why0), style: Object.assign(attBtn(why && !why0 ? "#C9C3E6" : COLORS.indigo, why && !why0 ? "#2E2A4A" : "#fff"), { width: "100%" }) }, busy ? "Ruk jaiye\u2026" : why ? "Approval ke liye bhejein" : "Check In")),
+        record && React.createElement("div", null,
+            React.createElement("div", { style: { fontSize: 14, marginTop: 4, lineHeight: 1.55 } }, (record.mode ? attModeName(record.mode) + ", " : "") + (record.check_in_time ? "aaye " + attTime(record.check_in_time) : "") + (record.check_out_time ? ", gaye " + attTime(record.check_out_time) : "")),
+            pend && React.createElement("div", { style: { fontSize: 13.5, color: COLORS.muted, marginTop: 2 } }, "Approve hone ke baad hi hajiri lagegi. Samay wahi gina jayega jab aapne bheja tha."),
+            rej && React.createElement("div", { style: { fontSize: 13.5, color: COLORS.muted, marginTop: 2 } }, "Admin ya Manager se baat karein, ya hajiri sudhaar ki request bhejein."),
+            !record.check_out_time && record.status !== "absent" && React.createElement("button", { type: "button", onClick: checkOut, disabled: busy, style: Object.assign(attBtn("#fff", COLORS.rose), { width: "100%", marginTop: 10 }) }, busy ? "Ruk jaiye\u2026" : "Check Out")),
+        loaded && !fixOpen && React.createElement("button", { type: "button", onClick: () => setFixOpen(true), style: { background: "none", border: "none", padding: "10px 0 0", color: COLORS.violet, fontWeight: 700, fontSize: 13.5 } }, "Hajiri chhoot gayi? Sudhaar request bhejein"),
+        fixOpen && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: "1px solid " + COLORS.border } },
+            React.createElement("div", { style: { fontWeight: 800, fontSize: 14, marginBottom: 8 } }, "Hajiri sudhaar"),
+            React.createElement("label", { style: { fontSize: 13 } }, "Kis din ki", React.createElement("input", { type: "date", value: fix.date, max: today, onChange: (e) => setFix(Object.assign({}, fix, { date: e.target.value })), style: fld })),
+            React.createElement("div", { style: { display: "flex", gap: 9 } }, [["in", "Aane ka samay"], ["out", "Jaane ka samay"]].map(([k, l]) => React.createElement("label", { key: k, style: { flex: 1, fontSize: 13 } }, l, React.createElement("input", { type: "time", value: fix[k], onChange: (e) => setFix(Object.assign({}, fix, { [k]: e.target.value })), style: fld })))),
+            React.createElement("input", { value: fix.reason, maxLength: 300, onChange: (e) => setFix(Object.assign({}, fix, { reason: e.target.value })), placeholder: "Wajah, jaise: check-in karna bhool gaya", "aria-label": "Sudhaar ki wajah", style: fld }),
+            React.createElement("div", { style: { display: "flex", gap: 9 } },
+                React.createElement("button", { type: "button", onClick: sendFix, disabled: busy || !fix.reason.trim() || !(fix.in || fix.out), style: Object.assign(attBtn(!fix.reason.trim() || !(fix.in || fix.out) ? "#C9C3E6" : COLORS.indigo, !fix.reason.trim() || !(fix.in || fix.out) ? "#2E2A4A" : "#fff"), { flex: 1 }) }, "Request bhejein"),
+                React.createElement("button", { type: "button", onClick: () => { setFixOpen(false); setError(""); }, style: attBtn("#fff", COLORS.ink) }, "Rehne dein"))),
+        fixes.filter((f) => f.status === "pending" || Date.now() - new Date(f.decided_at || f.created_at).getTime() < 3 * 86400000).map((f) => React.createElement("div", { key: f.id, style: { fontSize: 13, marginTop: 7 } }, "Sudhaar " + new Date(f.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) + ": ", React.createElement("b", null, f.status === "pending" ? "approval baaki" : f.status === "approved" ? "manzoor" : "namanzoor"))),
+        error && React.createElement("div", { role: "alert", style: { fontSize: 13.5, color: COLORS.rose, fontWeight: 600, marginTop: 8 } }, error));
+}
+// Kis-kis ka approval baaki hai. Database khud sirf wahi deta hai jise ye vyakti dekh sakta hai.
+async function loadAttPending(session, perms) {
+    const [a, f] = await Promise.all([
+        sb.from("grasp_attendance").select("*").eq("approval", "pending").order("check_in_time", { ascending: true }),
+        sb.from("grasp_attendance_requests").select("*").eq("status", "pending").order("created_at", { ascending: true }),
+    ]);
+    const mine = (x) => perms.isAdmin || x.staff_id !== session.user.id;
+    return { att: (a.data || []).filter(mine), fix: (f.data || []).filter(mine) };
+}
+const canApproveAtt = (perms) => perms.isAdmin || MANAGER_DESIGNATIONS.includes(perms.designation);
+function AttendanceApprovals({ session, perms, onChanged }) {
+    const [p, setP] = useState({ att: [], fix: [] });
+    const [names, setNames] = useState({});
+    const [pics, setPics] = useState({});
+    const [busy, setBusy] = useState("");
+    const [error, setError] = useState("");
+    useEffect(() => {
+        let alive = true;
+        (async () => {
+            const [x, u] = await Promise.all([loadAttPending(session, perms), sb.from("grasp_users").select("email,full_name")]);
+            const ids = x.att.filter((r) => r.has_selfie).map((r) => r.id);
+            const s = ids.length ? await sb.from("grasp_attendance_selfies").select("attendance_id,img").in("attendance_id", ids) : { data: [] };
+            if (!alive)
+                return;
+            const n = {}, g = {};
+            (u.data || []).forEach((r) => { n[r.email] = r.full_name; });
+            (s.data || []).forEach((r) => { g[r.attendance_id] = r.img; });
+            setNames(n);
+            setPics(g);
+            setP(x);
+        })().catch(() => { });
+        return () => { alive = false; };
+    }, []);
+    const decide = async (kind, id, ok) => {
+        if (busy)
+            return;
+        setBusy(id);
         setError("");
-        const loc = await getLocation();
-        const now = new Date();
-        const rec = {
-            id: uid(), staff_email: session.user.email, staff_id: session.user.id, date: today,
-            check_in_time: now.toISOString(), check_in_lat: loc ? loc.lat : null, check_in_lng: loc ? loc.lng : null,
-            status: isLate(now) ? "late" : "present",
-        };
-        const { error } = await sb.from("grasp_attendance").insert(rec);
+        const { error: e } = await sb.rpc(kind === "att" ? "grasp_decide_attendance" : "grasp_decide_attendance_fix", { p_id: id, p_ok: ok });
+        if (e)
+            setError(e.message);
+        else {
+            setP((c) => Object.assign({}, c, { [kind]: c[kind].filter((r) => r.id !== id) }));
+            onChanged && onChanged();
+        }
+        setBusy("");
+    };
+    if (!p.att.length && !p.fix.length)
+        return error ? React.createElement("div", { role: "alert", style: { color: COLORS.rose, marginBottom: 12 } }, error) : null;
+    const day = (d) => new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    const card = (kind, r, title, lines, extra) => React.createElement("div", { key: r.id, className: "card", style: { padding: 14, marginBottom: 10 } },
+        React.createElement("div", { style: { display: "flex", gap: 12 } },
+            pics[r.id] && React.createElement("a", { href: pics[r.id], target: "_blank", rel: "noreferrer", onClick: (e) => { e.preventDefault(); const w = window.open(""); if (w) w.document.write('<img alt="Selfie" style="max-width:100%" src="' + pics[r.id] + '">'); } }, React.createElement("img", { src: pics[r.id], alt: "Selfie: " + (names[r.staff_email] || r.staff_email), style: { width: 72, height: 72, borderRadius: 12, objectFit: "cover" } })),
+            React.createElement("div", { style: { flex: 1, minWidth: 0 } },
+                React.createElement("div", { style: { fontWeight: 800, fontSize: 15 } }, names[r.staff_email] || r.staff_email.split("@")[0]),
+                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 700, color: COLORS.violet } }, title),
+                lines.filter(Boolean).map((t, i) => React.createElement("div", { key: i, style: { fontSize: 13.5, marginTop: 2, overflowWrap: "anywhere" } }, t)), extra)),
+        React.createElement("div", { style: { display: "flex", gap: 9, marginTop: 12 } },
+            React.createElement("button", { type: "button", disabled: !!busy, onClick: () => decide(kind, r.id, true), style: Object.assign(attBtn("#047857", "#fff"), { flex: 1 }) }, busy === r.id ? "\u2026" : "Approve karein"),
+            React.createElement("button", { type: "button", disabled: !!busy, onClick: () => decide(kind, r.id, false), style: Object.assign(attBtn("#fff", COLORS.rose), { flex: 1 }) }, "Mana karein")));
+    return React.createElement("div", { style: { marginBottom: 18 } },
+        React.createElement("div", { className: "sec-t" }, "Approval baaki (" + (p.att.length + p.fix.length) + ")"),
+        p.att.map((r) => card("att", r, (r.mode === "office" ? "Office ke bahar se" : attModeName(r.mode)) + ", " + day(r.date) + " " + attTime(r.check_in_time), [(r.mode === "field" ? "Customer: " : "Wajah: ") + r.reason, r.check_out_time ? "Gaye " + attTime(r.check_out_time) : "", r.check_in_lat === null || r.check_in_lat === undefined ? "Location nahi mili" : r.distance_m !== null && r.distance_m !== undefined ? "Office se " + attKm(r.distance_m) + " door" : ""], r.check_in_lat && React.createElement("a", { href: "https://www.google.com/maps?q=" + r.check_in_lat + "," + r.check_in_lng, target: "_blank", rel: "noreferrer", style: { fontSize: 13.5, fontWeight: 700, color: COLORS.sky } }, "Map par dekhein"))),
+        p.fix.map((r) => card("fix", r, "Hajiri sudhaar, " + day(r.date), [(r.in_time ? "Aaye " + String(r.in_time).slice(0, 5) : "") + (r.in_time && r.out_time ? ", " : "") + (r.out_time ? "gaye " + String(r.out_time).slice(0, 5) : ""), "Wajah: " + r.reason])),
+        error && React.createElement("div", { role: "alert", style: { color: COLORS.rose, fontWeight: 600 } }, error));
+}
+function OfficePlace() {
+    const [s, setS] = useState(null);
+    const [msg, setMsg] = useState("");
+    const [busy, setBusy] = useState(false);
+    useEffect(() => { sb.from("grasp_attendance_settings").select("*").eq("id", "main").maybeSingle().then(({ data }) => setS(data || null)); }, []);
+    const save = async (patch, done) => {
+        const { error } = await sb.from("grasp_attendance_settings").update(patch).eq("id", "main");
         if (error)
-            setError(error.message);
+            setMsg("Save nahi hua: " + error.message);
+        else {
+            setS((c) => Object.assign({}, c, patch));
+            setMsg(done);
+        }
+    };
+    const here = async () => {
+        if (s.office_lat && !window.confirm("Office ki purani jagah badal jayegi. Kya aap abhi office me hain?"))
+            return;
+        setBusy(true);
+        setMsg("");
+        const p = await getSpot();
+        if (!p)
+            setMsg("Location nahi mili. Phone me location chalu karke dobara dabayein.");
+        else if (p.acc > 100)
+            setMsg("Location abhi pakki nahi hai (" + Math.round(p.acc) + " meter ka fark). Khidki ke paas jaakar dobara dabayein.");
         else
-            setRecord(rec);
+            await save({ office_lat: p.lat, office_lng: p.lng }, "Office ki jagah save ho gayi.");
         setBusy(false);
     };
-    const handleCheckOut = async () => {
-        setBusy(true);
-        setError("");
-        const loc = await getLocation();
-        const now = new Date();
-        const patch = { check_out_time: now.toISOString(), check_out_lat: loc ? loc.lat : null, check_out_lng: loc ? loc.lng : null };
-        const { error } = await sb.from("grasp_attendance").update(patch).eq("id", record.id);
-        if (error)
-            setError(error.message);
-        else
-            setRecord(Object.assign(Object.assign({}, record), patch));
-        setBusy(false);
-    };
-    if (!loaded)
-        return React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 16, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, minHeight: 62 } },
-            React.createElement("div", { style: { flex: 1 } },
-                React.createElement("div", { style: { height: 10, width: "45%", borderRadius: 4, background: "#F1ECFE" } }),
-                React.createElement("div", { style: { height: 13, width: "60%", borderRadius: 4, background: "#F1ECFE", marginTop: 8 } })),
-            React.createElement("div", { style: { height: 38, width: 90, borderRadius: 11, background: "#F1ECFE", flexShrink: 0 } }));
-    const fmtTime = (iso) => new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-    return (React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 16, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 } },
-        React.createElement("div", null,
-            React.createElement("div", { style: { fontSize: 13, color: COLORS.muted, fontWeight: 700 } }, "Today's Attendance"),
-            !record ? (React.createElement("div", { style: { fontSize: 14, color: COLORS.muted, marginTop: 2 } }, "Abhi tak check-in nahi kiya")) : !record.check_out_time ? (React.createElement("div", { style: { fontSize: 14, marginTop: 2 } },
-                React.createElement("span", { style: { color: record.status === "late" ? COLORS.amber : COLORS.emerald, fontWeight: 700 } }, record.status === "late" ? "Late" : "Present"),
-                " \u00B7 In: ",
-                fmtTime(record.check_in_time))) : (React.createElement("div", { style: { fontSize: 14, marginTop: 2 } },
-                React.createElement("span", { style: { color: COLORS.emerald, fontWeight: 700 } }, "Done"),
-                " \u00B7 ",
-                fmtTime(record.check_in_time),
-                " \u2013 ",
-                fmtTime(record.check_out_time))),
-            error && React.createElement("div", { style: { fontSize: 12, color: COLORS.rose, marginTop: 2 } }, error)),
-        !record ? (React.createElement("button", { onClick: handleCheckIn, disabled: busy, style: { padding: "10px 18px", borderRadius: 11, border: "none", background: COLORS.indigo, color: "#fff", fontWeight: 700, fontSize: 14, flexShrink: 0 } }, busy ? "\u2026" : "Check In")) : !record.check_out_time ? (React.createElement("button", { onClick: handleCheckOut, disabled: busy, style: { padding: "10px 18px", borderRadius: 11, border: "none", background: COLORS.rose, color: "#fff", fontWeight: 700, fontSize: 14, flexShrink: 0 } }, busy ? "\u2026" : "Check Out")) : (React.createElement(Icon, { size: 22, style: { color: COLORS.emerald } }, "\u2705"))));
+    if (!s)
+        return null;
+    return React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14 } },
+        React.createElement("div", { style: { fontWeight: 800, fontSize: 15 } }, "Office ki jagah"),
+        React.createElement("div", { style: { fontSize: 13.5, color: COLORS.muted, margin: "3px 0 10px", lineHeight: 1.5 } }, s.office_lat ? "Iske andar check-in apne aap pakka. Bahar se approval lagega. " : "Abhi set nahi hai, isliye Office wala check-in kahin se bhi lag jayega. Office me khade hokar ye button dabayein.", s.office_lat && React.createElement("a", { href: "https://www.google.com/maps?q=" + s.office_lat + "," + s.office_lng, target: "_blank", rel: "noreferrer", style: { fontWeight: 700, color: COLORS.sky } }, "Map par dekhein")),
+        React.createElement("div", { style: { display: "flex", gap: 9, alignItems: "center", flexWrap: "wrap" } },
+            React.createElement("button", { type: "button", onClick: here, disabled: busy, style: attBtn(COLORS.indigo, "#fff") }, busy ? "Location dekh rahe hain\u2026" : s.office_lat ? "Jagah badlein" : "Main abhi office me hoon"),
+            React.createElement("label", { style: { fontSize: 13.5 } }, "Ghera ", React.createElement("select", { value: s.radius_m, onChange: (e) => save({ radius_m: Number(e.target.value) }, "Ghera save ho gaya."), style: { minHeight: 42, borderRadius: 10, border: "1px solid #A9A0D4", padding: "0 8px", fontSize: 14 } }, [100, 200, 300, 500].map((m) => React.createElement("option", { key: m, value: m }, m + " meter"))))),
+        msg && React.createElement("div", { role: "status", style: { fontSize: 13.5, fontWeight: 600, marginTop: 9 } }, msg));
 }
 function DailyGoalWidget({ session, perms, invoices }) {
     const [record, setRecord] = useState(null);
@@ -2095,7 +2285,7 @@ function DailyMessageCard({ session, perms, profile, invoices, pendingEcomCount,
                 const scope = bizScopeFor(perms);
                 const [uR, aR, lvR, plR] = await Promise.all([
                     safe(sb.from("grasp_users").select("email,full_name,business,target_amount,designation,is_admin,is_active"), { data: [] }),
-                    safe(sb.from("grasp_attendance").select("staff_email").eq("date", today), { data: [] }),
+                    safe(sb.from("grasp_attendance").select("staff_email").eq("date", today).neq("status", "pending"), { data: [] }),
                     safe(sb.from("grasp_leave_requests").select("staff_email").eq("status", "approved").lte("from_date", today).gte("to_date", today), { data: [] }),
                     safe(sb.from("grasp_leave_requests").select("staff_email").eq("status", "pending"), { data: [] }),
                 ]);
@@ -2153,10 +2343,18 @@ function DailyMessageCard({ session, perms, profile, invoices, pendingEcomCount,
         ])),
     ]);
 }
-function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile, itemCatalog, onCreate, onView, onOpen, onOpenFolder, onOpenExpenses, onOpenPayroll, onOpenCashBook, onOpenDue, onOpenQuotations, onOpenAttendance, onOpenGuidelines, onOpenNotices, onOpenManagementDashboard, onOpenMyPerformance, onOpenLeads, onOpenEcomOrders, onOpenRoutixJobs, onOpenGemTenders, onOpenServiceTickets, onOpenLeave, onOpenHolidays, onOpenMyDocuments, onOpenBusinessOverview, onOpenLowStock, staffNames, onGo, onRemind }) {
+function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile, itemCatalog, onCreate, onView, onOpen, onOpenFolder, onOpenExpenses, onOpenPayroll, onOpenCashBook, onOpenDue, onOpenQuotations, onOpenAttendance, onOpenGuidelines, onOpenNotices, onOpenManagementDashboard, onOpenMyPerformance, onOpenLeads, onOpenEcomOrders, onOpenRoutixJobs, onOpenGemTenders, onOpenServiceTickets, onOpenLeave, onOpenHolidays, onOpenMyDocuments, onOpenBusinessOverview, onOpenLowStock, staffNames, onGo, onRemind, parties }) {
     const [pendingEcomCount, setPendingEcomCount] = useState(0);
     const [payrollSummary, setPayrollSummary] = useState(null);
     const [unread, setUnread] = useState([]);
+    const [attWait, setAttWait] = useState(0);
+    useEffect(() => {
+        if (!canApproveAtt(perms) || !canUse(perms, "staff_attendance", perms.canConfirmPayments))
+            return;
+        let alive = true;
+        loadAttPending(session, perms).then((x) => { if (alive) setAttWait(x.att.length + x.fix.length); }).catch(() => { });
+        return () => { alive = false; };
+    }, []);
     useEffect(() => {
         let alive = true;
         Promise.all([
@@ -2291,6 +2489,10 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             recent.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 14.5 } }, "Is FY mein koi document nahi hai.")) : isDesk ? React.createElement(DocTable, { list: recent, onOpen: onOpen }) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, recent.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, onClick: () => onOpen(inv.id) }))))))),
         React.createElement("div", { className: "h-side" },
             React.createElement("div", { className: "hb o-notice" },
+            attWait > 0 && React.createElement("button", { onClick: onOpenAttendance, style: { width: "100%", textAlign: "left", background: "#EDE9FE", border: "1px solid #A79BE6", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, color: COLORS.ink } },
+                React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCCD"),
+                React.createElement("div", { style: { flex: 1 } }, React.createElement("div", { style: { fontSize: 14.5, fontWeight: 800, color: "#3730A3" } }, attWait + " hajiri ka approval baaki"), React.createElement("div", { style: { fontSize: 13 } }, "Dekhkar approve ya mana karein")),
+                React.createElement(Icon, { size: 15 }, "\u2192")),
             unread.length > 0 && React.createElement("button", { onClick: onOpenNotices, style: { width: "100%", textAlign: "left", background: "#FFEDD5", border: "1px solid #FBCFA0", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, color: COLORS.ink } },
             React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCE2"),
             React.createElement("div", { style: { flex: 1, minWidth: 0 } },
@@ -2309,11 +2511,11 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             perms.isAdmin && React.createElement(PSAssistant, { key: "ps", session: session, perms: perms, profile: profile, itemCatalog: itemCatalog, mode: "compact", onOpenFull: onOpenBusinessOverview, onGo: onGo, onRemind: onRemind }),
             !perms.isAdmin && React.createElement(DailyMessageCard, { session: session, perms: perms, profile: profile, invoices: invoices, pendingEcomCount: pendingEcomCount, lowStockCount: lowStockCount })),
             React.createElement("div", { className: "hb o-att" },
-            React.createElement(AttendanceWidget, { session: session, profile: profile })),
+            !perms.isAdmin && React.createElement(AttendanceWidget, { session: session, parties: canDoc(perms, "party", "read") ? parties : [] })),
             React.createElement("div", { className: "hb o-goal" },
             React.createElement(DailyGoalWidget, { session: session, perms: perms, invoices: invoices })),
             React.createElement("div", { className: "hb o-report" },
-            React.createElement(MyDailyReportCard, { session: session })),
+            !perms.isAdmin && React.createElement(MyDailyReportCard, { session: session })),
             React.createElement("div", { className: "hb o-low" },
             (perms.isAdmin || perms.canViewPurchases) && lowStockCount > 0 && React.createElement("button", { onClick: onOpenLowStock, style: { width: "100%", textAlign: "left", background: "#FEF3DD", border: "1px solid #FBE3B0", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12 } },
             React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCE6"),
@@ -3813,7 +4015,7 @@ function KPIScoring({ session, invoices, onBack }) {
                 };
             });
             setServiceMap(svcPct);
-            const attRes = await Promise.all(staff.map((u) => sb.from("grasp_attendance").select("status").eq("staff_email", u.email).gte("date", monthStartStr)));
+            const attRes = await Promise.all(staff.map((u) => sb.from("grasp_attendance").select("status").eq("staff_email", u.email).neq("status", "pending").gte("date", monthStartStr)));
             const aMap = {};
             staff.forEach((u, idx) => {
                 const rows = (attRes[idx] && attRes[idx].data) || [];
@@ -4121,12 +4323,12 @@ function buildPSBrief(r) {
             email: u.email, name: who(u.email), biz: u.business || GI, target, sales,
             pct: target > 0 ? sales / target : null,
             pace: target > 0 && dom >= 5 && !special ? sales / (target * (dom / dim)) : null,
-            present: prior.filter((a) => a.status !== "absent").length,
+            present: prior.filter((a) => a.status !== "absent" && a.status !== "pending").length,
             late: prior.filter((a) => a.status === "late").length,
             absentMarked: prior.filter((a) => a.status === "absent").length,
             repMissing: lastDays.filter((d) => !reps.has(d)).length,
             leads: leadsBy[u.email] || 0, tickets: tickBy[u.email] || 0,
-            checkedToday: own.some((a) => String(a.date).slice(0, 10) === today),
+            checkedToday: own.some((a) => String(a.date).slice(0, 10) === today && a.status !== "pending"),
             onLeave: leaveToday.has(u.email),
         };
     });
@@ -4688,6 +4890,7 @@ const PS_ENGINE = {
 // [app, name, where, what it does, steps, keywords, open ("erp:<screen>" or "url:<link>"), who]
 const PS_GP = "https://graspion.in/";
 const PS_MAP = [
+    ["ERP", "Hajiri approve karna aur office ki jagah set karna", "Home \u2192 Team Attendance", "On call, Ghar se ya office ke bahar wale check-in, aur sudhaar request yahan approve hote hain. Office ki jagah sirf Admin set karta hai.", ["Team Attendance kholein", "'Approval baaki' me wajah aur map dekhein", "Approve ya Mana karein"], "approve approval hajiri attendance oncall ghar office jagah location ghera selfie sudhaar", "erp:attendance", "Admin, Manager"],
     ["ERP", "Payment yaad dilana (WhatsApp)", "Baaki Payment, bill ke andar, ya Saarthi ke kaam", "WhatsApp me bill number aur rakam ke saath vinamra message taiyar karta hai. Bhejte aap hain.", ["Baaki Payment kholein", "'WhatsApp par yaad dilayein' dabayein", "WhatsApp me message dekhkar bhejein"], "whatsapp yaad dilana reminder payment baaki vasooli udhaar", "erp:due"],
     ["ERP", "Khojein aur bolkar bill banana", "Upar 'Khojein' button (har screen par)", "Bill, party, item ya koi bhi screen dhoondhna. Bill likhkar ya bolkar bharna.", ["Upar 'Khojein' dabayein", "Likhein ya mic dabakar bolein: Ramesh ko 2 camera 1500", "'Form me bharein aur jaanchein' dabayein, jaanchkar Save karein"], "khojein khoj search dhundna mic bolkar awaaz voice jaldi", ""],
     ["ERP", "Naya bill / invoice banana", "Home \u2192 New Document", "Sale Invoice, Quotation, Challan jaise document banata hai.", ["Home par 'New Document' dabayein", "Document ka type chuniye", "Party aur items bharkar Save karein"], "invoice bill banana naya new document sale quotation challan proforma banao", "erp:home"],
@@ -4700,7 +4903,7 @@ const PS_MAP = [
     ["ERP", "Service Tickets", "Home \u2192 Company \u2192 Service Tickets", "Customer ki complaint se kaam poora hone tak: tithi, samay par hua ya nahi, pehli baar me theek hua ya nahi, customer ki rating.", [], "service ticket tickets complaint repair visit technician csat", "erp:servicetickets"],
     ["ERP", "E-commerce Orders", "Home \u2192 Company \u2192 E-commerce Orders", "Graspion ke delivered orders apne aap aate hain (invoice sirf Accountant/Admin banata hai). Amazon/Flipkart jaise orders haath se.", ["Folder kholein", "Delivered order par 'Sale Invoice Banayein'"], "ecommerce order orders graspion amazon flipkart commission invoice marketplace", "erp:ecomorders"],
     ["ERP", "Routix Jobs", "Home \u2192 Company \u2192 Routix Jobs", "Routix ke delivered jobs; yahin se unki invoice banti hai (Accountant/Admin).", [], "routix job jobs delivery invoice", "erp:routixjobs"],
-    ["ERP", "Aaj ki attendance (Check In)", "Home \u2192 Today's Attendance", "Staff apni hajiri yahin se lagata hai.", ["Home par 'Check In' dabayein"], "check checkin attendance hajiri aaj", "erp:home"],
+    ["ERP", "Aaj ki attendance (Check In)", "Home \u2192 Today's Attendance", "Staff apni hajiri yahin se lagata hai.", ["Office, On call ya Ghar se chuniye", "Office me 'Check In' dabayein", "On call: customer ka naam aur jagah. Ghar se: wajah. Location chalu ho", "Approval ke liye bhejein", "Jaate samay Check Out dabayein (teeno me)", "Approve hone ke baad hajiri lagti hai"], "check checkin attendance hajiri aaj oncall call ghar home wfh field selfie sudhaar", "erp:home", "Staff, Manager, Accountant (Admin nahi)"],
     ["ERP", "Poori team ki Attendance", "Home \u2192 Attendance", "Kaun aaya, kaun late, kaun absent. Admin, Manager aur Accountant ke liye.", [], "attendance team staff hajiri absent late upasthiti", "erp:attendance", "Admin, Manager, Accountant"],
     ["ERP", "Leave", "Home \u2192 Company \u2192 Leave", "Leave ki request aur uski manzoori.", [], "leave chhutti request approve manzoor", "erp:leave"],
     ["ERP", "Holidays", "Home \u2192 Company \u2192 Holidays", "Company ki chhuttiyon ki list.", [], "holiday holidays chhutti calendar", "erp:holidays"],
@@ -5086,7 +5289,7 @@ function BusinessOverview({ totals, profile, onSaveProfile, invoices, itemCatalo
             const today = todayISO();
             const [usersRes, attRes, leaveApprovedRes, leavePendingRes, ticketsRes] = await Promise.all([
                 sb.from("grasp_users").select("id,email,full_name,target_amount,is_active,is_admin,designation").eq("is_active", true),
-                sb.from("grasp_attendance").select("staff_email").eq("date", today),
+                sb.from("grasp_attendance").select("staff_email").eq("date", today).neq("status", "pending"),
                 sb.from("grasp_leave_requests").select("staff_email").eq("status", "approved").lte("from_date", today).gte("to_date", today),
                 sb.from("grasp_leave_requests").select("staff_email,leave_type,from_date").eq("status", "pending"),
                 sb.from("grasp_service_tickets").select("ticket_no,customer_name,scheduled_date,status").not("status", "in", "(resolved,closed,cancelled)"),
@@ -6207,7 +6410,7 @@ function DailyActivity({ invoices, perms, onBack }) {
                 return React.createElement("div", { key: u.email, className: "card", style: { padding: 13, marginBottom: 9, border: isFlagged ? "1.5px solid " + COLORS.rose : "none" } }, [
                     React.createElement("div", { key: "hdr", style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 } }, [
                         React.createElement("span", { key: "n", style: { fontWeight: 700, fontSize: 14.5 } }, u.full_name || u.email.split("@")[0]),
-                        React.createElement("span", { key: "att", style: { fontSize: 12, fontWeight: 800, color: "#fff", background: att && att.status !== "absent" ? COLORS.emerald : COLORS.rose, padding: "2px 8px", borderRadius: 6 } }, att ? (att.status === "absent" ? "Absent" : "Present") : "No Check-in"),
+                        React.createElement("span", { key: "att", style: { fontSize: 12, fontWeight: 800, color: "#fff", background: att && att.status === "pending" ? COLORS.amber : att && att.status !== "absent" ? COLORS.emerald : COLORS.rose, padding: "2px 8px", borderRadius: 6 } }, att ? (att.status === "pending" ? "Approval baaki" : att.status === "absent" ? "Absent" : "Present") : "No Check-in"),
                     ]),
                     isOffToday ? React.createElement("div", { key: "off", style: { fontSize: 13.5, color: "#0369A1", fontWeight: 700, background: "#E0F2FE", padding: "6px 10px", borderRadius: 8 } }, offLabel) :
                         onLeave ? React.createElement("div", { key: "leave", style: { fontSize: 13.5, color: "#0369A1", fontWeight: 700, background: "#E0F2FE", padding: "6px 10px", borderRadius: 8 } }, "\uD83C\uDFD6\uFE0F On Leave (" + onLeave.leave_type + ")") :
@@ -6601,7 +6804,7 @@ function MyPerformance({ session, perms, invoices, onBack }) {
             const period = `${y}-${String(m + 1).padStart(2, "0")}`;
             const [hRes, aRes, incRes] = await Promise.all([
                 sb.from("grasp_staff_history").select("*").eq("staff_email", session.user.email).order("recorded_at", { ascending: false }),
-                sb.from("grasp_attendance").select("*").eq("staff_email", session.user.email).gte("date", monthStartStr),
+                sb.from("grasp_attendance").select("*").eq("staff_email", session.user.email).neq("status", "pending").gte("date", monthStartStr),
                 sb.from("grasp_incentives").select("*").eq("staff_email", session.user.email).eq("period", period).maybeSingle(),
             ]);
             setHistory(hRes.data || []);
@@ -7024,7 +7227,7 @@ const DOC_PERM_TYPES = [
     ["purchase_order", "Purchase Order"],
     ["party", "Party List"],
 ];
-function AttendanceAdmin({ onBack }) {
+function AttendanceAdmin({ session, perms, onBack }) {
     const [staffList, setStaffList] = useState([]);
     const [records, setRecords] = useState([]);
     const [loaded, setLoaded] = useState(false);
@@ -7034,6 +7237,7 @@ function AttendanceAdmin({ onBack }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const monthOptions = [0, 1, 2].map((i) => monthKey(new Date(new Date().getFullYear(), new Date().getMonth() - i, 1).toISOString()));
+    const [tick, setTick] = useState(0);
     useEffect(() => {
         (async () => {
             const [uRes, aRes] = await Promise.all([
@@ -7044,7 +7248,7 @@ function AttendanceAdmin({ onBack }) {
             setRecords(aRes.data || []);
             setLoaded(true);
         })();
-    }, []);
+    }, [tick]);
     const monthRecords = records.filter((r) => r.date.startsWith(month));
     const summaryFor = (email) => {
         const recs = monthRecords.filter((r) => r.staff_email === email);
@@ -7059,7 +7263,7 @@ function AttendanceAdmin({ onBack }) {
         setBusy(true);
         setError("");
         const existing = records.find((r) => r.staff_email === u.email && r.date === markDate);
-        const rec = Object.assign({ id: (existing && existing.id) || uid(), staff_email: u.email, staff_id: u.id, date: markDate }, existing || {}, { status: "absent", check_in_time: null, check_out_time: null });
+        const rec = Object.assign({ id: (existing && existing.id) || uid(), staff_email: u.email, staff_id: u.id, date: markDate }, existing || {}, { status: "absent", check_in_time: null, check_out_time: null }, existing && existing.approval ? { approval: "rejected" } : {});
         const { error } = await sb.from("grasp_attendance").upsert(rec, { onConflict: "staff_email,date" });
         if (error)
             setError(error.message);
@@ -7074,6 +7278,8 @@ function AttendanceAdmin({ onBack }) {
                 React.createElement("select", { value: month, onChange: (e) => setMonth(e.target.value), style: { appearance: "none", WebkitAppearance: "none", background: "#EFEDFB", border: "none", borderRadius: 9, padding: "6px 26px 6px 10px", fontSize: 13.5, fontWeight: 700, color: COLORS.indigo } }, monthOptions.map((m) => (React.createElement("option", { key: m, value: m }, monthLabel(m))))),
                 React.createElement(Icon, { size: 11, style: { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", pointerEvents: "none", color: COLORS.indigo } }, "\u25BE")) }),
         React.createElement("div", { style: { padding: "0 16px" } },
+            canApproveAtt(perms) && React.createElement(AttendanceApprovals, { session: session, perms: perms, onChanged: () => setTick((t) => t + 1) }),
+            perms.isAdmin && React.createElement(OfficePlace, null),
             !loaded ? (React.createElement("div", { style: { textAlign: "center", padding: "30px 0", color: COLORS.muted } }, "Loading\u2026")) : staffList.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 14.5 } }, "Koi staff account nahi mila.")) : React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, staffList.map((u) => {
                 const s = summaryFor(u.email);
                 const isOpen = expanded === u.email;
@@ -7093,11 +7299,11 @@ function AttendanceAdmin({ onBack }) {
                 const dayRows = s.recs.length === 0 ? React.createElement("div", { key: "empty", style: { fontSize: 13.5, color: COLORS.muted, textAlign: "center", padding: "8px 0" } }, "Is mahine koi record nahi hai.") : s.recs.map((r) => React.createElement("div", { key: r.date, style: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "7px 0", borderBottom: "1px solid " + COLORS.border } }, [
                     React.createElement("div", { key: "l" }, [
                         React.createElement("div", { key: "d", style: { fontSize: 13.5, fontWeight: 600 } }, new Date(r.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })),
-                        React.createElement("div", { key: "t", style: { fontSize: 12, color: COLORS.muted } }, r.status !== "absent" ? `In: ${fmtTime(r.check_in_time)} \u00B7 Out: ${fmtTime(r.check_out_time)}` : "Absent"),
+                        React.createElement("div", { key: "t", style: { fontSize: 12, color: COLORS.muted } }, r.status !== "absent" ? `In: ${fmtTime(r.check_in_time)} \u00B7 Out: ${fmtTime(r.check_out_time)}` + (r.mode && r.mode !== "office" ? " \u00B7 " + attModeName(r.mode) : "") : "Absent"),
                     ]),
                     React.createElement("div", { key: "r", style: { display: "flex", alignItems: "center", gap: 6 } }, [
                         mapLink(r.check_in_lat, r.check_in_lng) && React.createElement("a", { key: "map", href: mapLink(r.check_in_lat, r.check_in_lng), target: "_blank", rel: "noreferrer", style: { fontSize: 12, color: COLORS.sky, fontWeight: 700, textDecoration: "none" } }, "\uD83D\uDCCD Map"),
-                        React.createElement("span", { key: "badge", style: { fontSize: 12, fontWeight: 800, padding: "2px 8px", borderRadius: 7, background: r.status === "present" ? "#E3FBF1" : r.status === "late" ? "#FEF3DD" : "#FDE7EB", color: r.status === "present" ? COLORS.emerald : r.status === "late" ? "#8A5A00" : COLORS.rose } }, r.status.toUpperCase()),
+                        React.createElement("span", { key: "badge", style: { fontSize: 12, fontWeight: 800, padding: "2px 8px", borderRadius: 7, background: r.status === "present" ? "#E3FBF1" : r.status === "late" || r.status === "pending" ? "#FEF3DD" : "#FDE7EB", color: r.status === "present" ? COLORS.emerald : r.status === "late" || r.status === "pending" ? "#6E4500" : COLORS.rose } }, r.status === "pending" ? "APPROVAL BAAKI" : r.status.toUpperCase()),
                     ]),
                 ]));
                 const expandedBlock = isOpen && React.createElement("div", { key: "exp", style: { marginTop: 12, paddingTop: 12, borderTop: "1px solid " + COLORS.border } }, [
