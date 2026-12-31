@@ -28,58 +28,6 @@
   ::placeholder { color: #A9A4C9; }
   @page { margin: 8mm 10mm 5mm 10mm; }
 
-  /* Desktop layout: sidebar nav + wider centered content column */
-  .app-nav-brand { display: none; }
-  @media (min-width: 1050px) {
-    body { background: #EAE7FA; }
-    .app-shell {
-      max-width: min(760px, calc(100vw - 300px)) !important;
-      margin: 0 auto 0 260px !important;
-      box-shadow: 0 8px 30px rgba(76,60,180,0.10);
-      min-height: 100vh;
-    }
-    .app-nav {
-      max-width: 220px !important;
-      width: 220px !important;
-      left: 24px !important;
-      right: auto !important;
-      top: 24px !important;
-      bottom: 24px !important;
-      height: calc(100vh - 48px) !important;
-      border-radius: 20px !important;
-      border-top: none !important;
-      box-shadow: 0 8px 30px rgba(76,60,180,0.10);
-      flex-direction: column !important;
-      justify-content: flex-start !important;
-      align-items: stretch !important;
-      padding: 20px 12px !important;
-      gap: 4px !important;
-    }
-    .app-nav-brand {
-      display: flex !important;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 8px 20px;
-      font-family: 'Sora', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      color: #1E1B3A;
-      border-bottom: 1px solid #ECEAFB;
-      margin-bottom: 10px;
-    }
-    .app-nav-item {
-      flex-direction: row !important;
-      justify-content: flex-start !important;
-      gap: 12px !important;
-      padding: 12px 14px !important;
-      border-radius: 12px !important;
-    }
-    .app-nav-item:hover { background: #F5F4FB; }
-    .app-nav-label { font-size: 13.5px !important; }
-    .home-stats-row { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; }
-    .home-folder-grid { grid-template-columns: repeat(3, 1fr) !important; }
-  }
-
   /* Invoice text — small for the in-app mobile card, bumped up (but padding kept tight)
      for print so real invoices with 10-12 items still fit one A4 page. */
   .pv-title { font-size: 15px; }
@@ -184,6 +132,166 @@
   .splash-text {
     animation: splashFadeUp 0.5s ease 0.35s both;
   }
+  /* ===== Naya roop (Dec 2026): phone + computer ===== */
+  :root { --ink: #1E1B3A; --muted: #6B6787; --line: #E4E0F7; --deep: #2A2360; --violet: #6D3BE8; --indigo: #4F46E5; --gold: #E9B44C; --bg: #F5F4FB; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--violet) !important; outline-offset: 1px; }
+  .app-shell:not([data-view="preview"]) .num { font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
+  .side-nav, .desk-only { display: none; }
+  .app-top { position: sticky; top: 0; z-index: 20; }
+  .hd { display: flex; align-items: center; gap: 10px; padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top)); background: linear-gradient(120deg, #4F46E5, #7C3AED); }
+  .hd-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 15px; color: #fff; }
+  .hd-sub { font-size: 11.5px; color: #E4E1FB; }
+  .hd-search { margin-left: auto; height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: rgba(255,255,255,0.18); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+  /* neeche ki patti */
+  .app-nav-item { color: var(--muted) !important; }
+  .app-nav-item.on { color: var(--indigo) !important; }
+  .app-nav-item svg { display: block; }
+  .nav-plus { flex: 1; border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0; color: var(--indigo); font-size: 10.5px; font-weight: 700; }
+  .nav-plus span { width: 50px; height: 50px; margin-top: -24px; border-radius: 25px; background: linear-gradient(135deg, #4F46E5, #7C3AED); color: #fff; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; }
+
+  /* Home: phone par ek line, computer par do hisse */
+  .home { display: flex; flex-direction: column; }
+  .h-main, .h-side { display: contents; }
+  .home > *, .home .hb { min-width: 0; }
+  .o-notice { order: 1; } .o-due { order: 2; } .o-act { order: 3; } .o-att { order: 5; } .o-money { order: 6; } .o-ps { order: 7; }
+  .is-staff .o-att { order: 4; } .is-staff .o-ps { order: 3; } .is-staff .o-act { order: 5; }
+  .o-target { order: 8; } .o-low { order: 9; } .o-goal { order: 10; } .o-report { order: 11; } .o-docs { order: 12; } .o-tools { order: 13; } .o-comp { order: 14; } .o-ext { order: 15; } .o-recent { order: 16; }
+  .o-recent { margin-bottom: 24px; }
+  .act-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .act-row button { flex: 1; min-height: 52px; border-radius: 14px; font-weight: 700; font-size: 14.5px; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .act-new { background: linear-gradient(120deg, #4F46E5, #7C3AED); color: #fff; }
+  .act-lead { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .sec-t { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; margin-bottom: 22px; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 16px 8px; }
+  .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; background: none; border: none; padding: 0 2px; color: var(--ink); font-size: 11.5px; font-weight: 600; line-height: 1.25; text-align: center; min-width: 0; }
+  .tile-i { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; }
+  .tile-b { position: absolute; top: -5px; left: calc(50% + 12px); min-width: 19px; height: 19px; border-radius: 10px; background: #E11D48; color: #fff; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+
+  /* paisa card */
+  .money { background: var(--deep); color: #fff; border-radius: 20px; padding: 18px; margin-bottom: 16px; }
+  .money-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #CFCaf2; }
+  .money-big { font-family: 'Sora', 'Inter', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
+  .money-sub { font-size: 12px; font-weight: 500; color: #CFCAF2; margin: -10px 0 14px; }
+  .money-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.18); overflow: hidden; margin-bottom: 12px; }
+  .money-bar i { display: block; height: 100%; background: var(--gold); border-radius: 5px; }
+  .money-row { display: flex; gap: 22px; flex-wrap: wrap; }
+  .money-row div { font-size: 12px; color: #CFCAF2; }
+  .money-row b { display: block; color: #fff; font-size: 16px; font-weight: 700; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .money-row .dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: var(--c); margin-right: 6px; }
+  .money-pay { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; justify-content: space-between; font-size: 12.5px; color: #CFCAF2; }
+  .money-pay b { color: #fff; }
+
+  /* Business menu */
+  .set-list { display: flex; flex-direction: column; }
+  .set-row { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; min-height: 54px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; font-weight: 700; font-size: 14px; }
+
+  /* New Document */
+  .ci { display: flex; flex-direction: column; }
+  .ci-l, .ci-r { display: contents; }
+  .ci-1 { order: 1; } .ci-2 { order: 2; } .ci-3 { order: 3; } .ci-4 { order: 4; } .ci-5 { order: 5; } .ci-6 { order: 6; } .ci-7 { order: 7; } .ci-8 { order: 8; } .ci-9 { order: 9; }
+  .types { display: flex; gap: 7px; overflow-x: auto; margin: 0 -16px 14px; padding: 0 16px 2px; scrollbar-width: none; }
+  .types::-webkit-scrollbar { display: none; }
+  .types button { flex: 0 0 auto !important; padding: 10px 16px !important; border-radius: 20px !important; font-size: 13px !important; }
+  .save-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: #fff; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); }
+  .save-bar small { display: block; font-size: 11.5px; color: var(--muted); }
+  .save-bar b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .save-bar button { margin-left: auto; flex: 0 1 200px; min-height: 48px; border-radius: 14px; border: none; color: #fff; font-weight: 700; font-size: 15px; background: linear-gradient(120deg, #4F46E5, #7C3AED); }
+  .save-bar button:disabled, .ci-save:disabled { background: #D6D2EE !important; color: #5B5677 !important; }
+  @media (max-width: 1049px) { .ci-save { display: none !important; } .app-shell[data-view="create"] .app-nav { display: none !important; } }
+  .add-party { width: 100%; min-height: 50px; border-radius: 14px; border: 1.5px dashed var(--violet); background: #F1ECFE; color: var(--violet); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+  .qs { max-width: 480px; margin: 0 auto; padding: 14px 16px 40px; }
+
+  @media (min-width: 700px) and (max-width: 1049px) {
+    .app-shell:not([data-view="preview"]) { max-width: 760px !important; }
+    .app-nav { max-width: 760px !important; }
+    .tiles { grid-template-columns: repeat(6, 1fr); }
+  }
+  @media screen and (max-width: 699px) { .print-area.pv-fill-page { zoom: 0.72; margin: 0 22px !important; } }
+  @media (max-width: 359px) { .tiles { grid-template-columns: repeat(3, 1fr); } .money-big { font-size: 27px; } }
+
+  @media screen and (min-width: 1050px) {
+    body { background: var(--bg) !important; }
+    .app-shell { max-width: none !important; margin: 0 0 0 248px !important; box-shadow: none !important; }
+    .app-nav, .phone-only, .save-bar { display: none !important; }
+    .side-nav { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; width: 248px; background: var(--deep); color: #DAD6F6; z-index: 30; }
+    .sn-brand { display: flex; align-items: center; gap: 11px; padding: 20px 18px 16px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 15px; color: #fff; }
+    .sn-new { margin: 0 14px 12px; min-height: 44px; border: none; border-radius: 12px; background: var(--gold); color: #2A1D00; font-weight: 700; font-size: 14px; }
+    .sn-new:hover { background: #F2C566; }
+    .sn-scroll { flex: 1; overflow-y: auto; padding: 0 10px 14px; scrollbar-width: thin; scrollbar-color: #554CA0 transparent; }
+    .sn-i { width: 100%; display: flex; align-items: center; gap: 11px; text-align: left; min-height: 38px; padding: 0 12px; margin-bottom: 1px; border: none; border-radius: 9px; background: none; color: #DAD6F6; font-size: 13.5px; font-weight: 500; }
+    .sn-i:hover, .sn-g:hover { background: rgba(255,255,255,0.07); }
+    .sn-i.on { background: rgba(255,255,255,0.13); color: #fff; font-weight: 700; }
+    .sn-i.sub { padding-left: 41px; min-height: 34px; font-size: 13px; }
+    .sn-g { width: 100%; display: flex; align-items: center; gap: 11px; min-height: 38px; padding: 0 12px; margin-top: 2px; border: none; border-radius: 9px; background: none; color: #DAD6F6; font-size: 13.5px; font-weight: 500; }
+    .sn-g i { margin-left: auto; font-style: normal; font-size: 11px; opacity: 0.75; }
+    .sn-foot { border-top: 1px solid rgba(255,255,255,0.12); padding: 10px; }
+    .side-nav button:focus-visible { outline-color: var(--gold) !important; }
+
+    .hd { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 32px; min-height: 64px; }
+    .hd-brand { display: none !important; }
+    .hd-search { margin: 0; flex: 0 1 520px; height: 40px; background: var(--bg); color: var(--muted); font-weight: 500; border: 1px solid var(--line); border-radius: 11px; }
+    .hd-search:hover { border-color: var(--violet); }
+    .desk-only { display: block; }
+    .hd-user { margin-left: auto; text-align: right; font-size: 12px; color: var(--muted); }
+    .hd-user b { display: block; color: var(--ink); font-size: 13.5px; }
+    .app-main { padding: 26px 32px 40px !important; overflow: visible !important; }
+    .app-main > div { max-width: 1320px; margin-left: auto; margin-right: auto; }
+    .app-shell:not([data-view="home"]) .app-main > div > div { padding-left: 0 !important; padding-right: 0 !important; }
+    .app-shell[data-view="preview"] .app-main > div { max-width: 760px; }
+
+    .home { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 0 24px; align-items: start; }
+    .h-main, .h-side { display: flex; flex-direction: column; min-width: 0; }
+    .o-act { display: none; }
+    .h-main .o-recent { order: 7; }
+    .home-folder-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important; }
+    .tiles { padding: 20px 14px; gap: 18px 8px; }
+    .tile { font-size: 12.5px; }
+    .tile:hover .tile-i { box-shadow: 0 0 0 2px var(--violet); }
+    .money { padding: 24px 26px; }
+    .money-big { font-size: 42px; }
+    .money-row { gap: 44px; }
+    .money-row b { font-size: 19px; }
+
+    .set-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+    .set-list > :not(.set-row) { grid-column: 1 / -1; }
+    .set-row { min-height: 62px; margin-bottom: 14px; }
+    .set-row:hover, .rowcard:hover { border-color: var(--violet); }
+
+    .ci { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0 22px; align-items: start; }
+    .ci-l, .ci-r { display: flex; flex-direction: column; min-width: 0; }
+    .ci-r { position: sticky; top: 84px; }
+    .types { margin: 0 0 14px; padding: 0; flex-wrap: wrap; overflow: visible; }
+
+    .party-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 22px; align-items: start; }
+    .party-grid > .party-form { grid-column: 2; grid-row: 1; position: sticky; top: 84px; }
+    .party-grid > .party-list { grid-column: 1; grid-row: 1; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+
+    .cards-view .app-main > div > div:nth-child(2) { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 0 16px; align-items: start; }
+    .cards-view .app-main > div > div:nth-child(2) > * { grid-column: 1 / -1; }
+    .cards-view .app-main > div > div:nth-child(2) > .card:not(:only-of-type) { grid-column: auto; }
+    .cards-view .app-main > div > div:nth-child(2) > button:not(.card) { width: auto !important; justify-self: start; min-width: 260px; padding-left: 22px !important; padding-right: 22px !important; }
+    .form-view .app-main > div { max-width: 860px; }
+
+    .dt { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+    .dt th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 13px 16px; border-bottom: 1px solid var(--line); }
+    .dt td { padding: 12px 16px; border-bottom: 1px solid #F0EEFA; }
+    .dt tbody tr { cursor: pointer; }
+    .dt tbody tr:hover { background: #F8F6FF; }
+    .dt tbody tr:last-child td { border-bottom: none; }
+    .dt .r { text-align: right; font-variant-numeric: tabular-nums; }
+    .dt-open { background: none; border: none; padding: 0; font-weight: 700; color: var(--ink); font-size: 13.5px; text-align: left; }
+    .qs { max-width: 680px; padding-top: 34px; }
+  }
+  @media print { .side-nav, .app-top, .save-bar { display: none !important; } .app-shell { margin: 0 !important; } }
+  /* smart */
+  .ps-act { display: block; margin-top: 7px; min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #C9BEF5; background: #F5F2FE; color: #4F46E5; font-weight: 700; font-size: 12.5px; }
+  .ps-act.wa, .wa-big { background: #E4F8EC; border: 1px solid #A5DFBC; color: #0B6B37; }
+  .wa-big { width: 100%; min-height: 46px; border-radius: 12px; font-weight: 700; font-size: 13.5px; margin: 2px 0 6px; }
+  .speak { min-height: 34px; padding: 0 12px; margin-left: auto; border-radius: 17px; border: 1px solid var(--line); background: #fff; color: #4F46E5; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .o-mine { order: 4; } .is-staff .o-mine { order: 5; }
+  .is-acc .o-tools { order: 12; } .is-acc .o-docs { order: 13; }
+  @media screen and (min-width: 1050px) { .h-main .o-mine { order: 6; } .h-main .o-recent { order: 7; } .home .mine { grid-template-columns: repeat(4, 1fr) !important; } }
 </style>
 </head>
 <body>
@@ -839,11 +947,18 @@ function quickScreens(perms) {
         ["FY Budget", "\uD83C\uDFAF", "fybudget", "budget fy", canUse(perms, "fy_budget", acc)],
         ["Data Export", "\uD83D\uDCBE", "dataexport", "backup export data csv", canUse(perms, "data_export", acc)],
         ["Manage Staff", "\uD83D\uDC54", "staff", "staff employee approve role access", perms.isAdmin],
+        ["My Documents", "\uD83D\uDCC1", "staffdocs", "documents kagaz pan appointment letter mere", true],
+        ["KPI Scoring", "\uD83C\uDFAF", "kpi", "kpi scoring rating", perms.isAdmin],
+        ["Annual Appraisal", "\uD83D\uDCC8", "appraisal", "appraisal increment salary badhana", perms.isAdmin],
+        ["Incentive Management", "\uD83C\uDF81", "incentives", "incentive bonus", perms.isAdmin],
+        ["Management Reports", "\uD83D\uDCCB", "mgmtreports", "management report", perms.isAdmin],
         ["Audit Log", "\uD83D\uDD0D", "auditlog", "audit log badlav kisne", perms.isAdmin],
         ["Business / Settings", "\u2699\uFE0F", "settings", "business settings account password", true],
     ];
     return S.filter((s) => s[4]);
 }
+const CARD_VIEWS = new Set(["servicetickets", "gemtenders", "ecomorders", "routixjobs", "notices", "holidays", "attendance", "payroll", "fybudget", "staff", "analytics", "reports", "due", "quotations", "leads", "kpi", "appraisal", "incentives"]);
+const FORM_VIEWS = new Set(["expenses", "cashbook", "bankrecon", "caexport", "dataexport", "leave", "guidelines", "myperformance", "items", "pnlreport", "auditlog", "editbusiness", "staffdocs", "businessoverview", "partyledger", "dailyactivity"]);
 const speechOK = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 function MicButton({ onText, size, dark }) {
     const [on, setOn] = useState(false);
@@ -919,7 +1034,7 @@ function QuickSearch({ perms, invoices, parties, itemCatalog, staffNames, onClos
         right && React.createElement("span", { className: "num", style: { fontWeight: 700, fontSize: 13, flexShrink: 0 } }, right));
     const none = t && !billOK && !invHits.length && !partyHits.length && !itemHits.length && !scrHits.length;
     return React.createElement("div", { className: "no-print", role: "dialog", "aria-modal": "true", "aria-label": "Khojein", style: { position: "fixed", inset: 0, background: COLORS.bgSoft, zIndex: 60, overflowY: "auto" } },
-        React.createElement("div", { style: { maxWidth: 480, margin: "0 auto", padding: "14px 16px 40px" } },
+        React.createElement("div", { className: "qs" },
             React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", position: "sticky", top: 0, background: COLORS.bgSoft, padding: "4px 0 8px", zIndex: 1 } },
                 React.createElement("button", { onClick: onClose, "aria-label": "Band karein", style: { width: 42, height: 42, borderRadius: 12, border: "1px solid " + COLORS.border, background: "#fff", fontSize: 16, flexShrink: 0 } }, "\u2190"),
                 React.createElement("input", { ref: inputRef, value: q, onChange: (e) => setQ(e.target.value), placeholder: "Naam, bill no, item ya kaam", "aria-label": "Khojein", style: { flex: 1, minWidth: 0, height: 42, padding: "0 12px", borderRadius: 12, border: "1.5px solid " + COLORS.violet, fontSize: 16, background: "#fff" } }),
@@ -955,6 +1070,184 @@ function writeDraft(session, data) {
 function clearDraft(session) {
     try { localStorage.removeItem(draftKey(session)); } catch (e) { }
 }
+// ==================== Naya roop: menu, icons, paisa card, table (Dec 2026) ====================
+const money0 = (n) => "\u20B9" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: Math.abs((Number(n) || 0) % 1) > 0.004 ? 2 : 0, minimumFractionDigits: Math.abs((Number(n) || 0) % 1) > 0.004 ? 2 : 0 });
+const LINE_ICONS = {
+    home: "M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z", invoices: "M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3",
+    parties: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7M18 15c3 .6 4 2.800 4 6", settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6",
+    quotations: "M5 4h14v16H5zM9 9h6M9 13h6", leads: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", plus: "M12 5v14M5 12h14",
+    orders: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8", paisa: "M7 5h10M7 9h10M8 5c5 0 6 8 0 8l7 7", team: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 3-7 8-7s8 2 8 7", report: "M4 20h16M7 16v-5M12 16V6M17 16v-8",
+};
+const LineIcon = ({ name, size }) => React.createElement("svg", { width: size || 20, height: size || 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: name === "plus" ? 2.6 : 1.9, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", style: { flexShrink: 0 } }, React.createElement("path", { d: LINE_ICONS[name] }));
+const SIDE_GROUPS = [
+    ["Orders aur stock", "orders", ["ecomorders", "routixjobs", "servicetickets", "gemtenders", "items"]],
+    ["Paisa", "paisa", ["due", "expenses", "cashbook", "bankrecon", "payroll", "reports", "pnlreport", "caexport", "fybudget", "dataexport"]],
+    ["Team", "team", ["staff", "attendance", "leave", "holidays", "notices", "guidelines", "myperformance", "staffdocs", "kpi", "appraisal", "incentives"]],
+    ["Report", "report", ["businessoverview", "managementdash", "analytics", "mgmtreports", "auditlog"]],
+];
+// Computer ka baayan menu. Wahi screens jinka is vyakti ko access hai (quickScreens ke niyam).
+function SideNav({ view, perms, go }) {
+    const names = {};
+    quickScreens(perms).forEach((s) => { names[s[2]] = s[0]; });
+    const here = (SIDE_GROUPS.find((g) => g[2].includes(view)) || [])[0];
+    const [open, setOpen] = useState(here || "");
+    useEffect(() => { if (here) setOpen(here); }, [here]);
+    const parent = { create: "invoices", preview: "invoices", partyledger: "parties", dailyactivity: "managementdash", editbusiness: "settings" }[view] || view;
+    const item = (v, label, icon) => React.createElement("button", { key: v, className: "sn-i" + (icon ? "" : " sub") + (parent === v ? " on" : ""), "aria-current": parent === v ? "page" : undefined, onClick: () => go(v) }, icon && React.createElement(LineIcon, { name: icon }), label);
+    return React.createElement("nav", { className: "side-nav no-print", "aria-label": "Menu" },
+        React.createElement("div", { className: "sn-brand" }, React.createElement(Logo, { size: 36 }), "Grasp Infotech"),
+        names.create && React.createElement("button", { className: "sn-new", onClick: () => go("create") }, "Naya bill banayein"),
+        React.createElement("div", { className: "sn-scroll" },
+            item("home", "Home", "home"), item("invoices", "Sabhi bills", "invoices"),
+            names.quotations && item("quotations", "Quotations", "quotations"), item("parties", "Parties", "parties"), names.leads && item("leads", "Leads & Follow-up", "leads"),
+            SIDE_GROUPS.map(([g, icon, vs]) => {
+                const mine = vs.filter((v) => names[v]);
+                return mine.length > 0 && React.createElement("div", { key: g },
+                    React.createElement("button", { className: "sn-g", "aria-expanded": open === g, onClick: () => setOpen(open === g ? "" : g) }, React.createElement(LineIcon, { name: icon }), g, React.createElement("i", null, open === g ? "\u25B4" : "\u25BE")),
+                    open === g && mine.map((v) => item(v, names[v])));
+            })),
+        React.createElement("div", { className: "sn-foot" }, item("settings", perms.isAdmin ? "Business aur settings" : "Mera account", "settings")));
+}
+function useDesktop() {
+    const q = "(min-width: 1050px)";
+    const [d, setD] = useState(() => window.matchMedia(q).matches);
+    useEffect(() => {
+        const m = window.matchMedia(q), f = () => setD(m.matches);
+        m.addEventListener ? m.addEventListener("change", f) : m.addListener(f);
+        return () => { m.removeEventListener ? m.removeEventListener("change", f) : m.removeListener(f); };
+    }, []);
+    return d;
+}
+function MoneyCard({ title, right, sales, received, due, purchases, sub, payroll }) {
+    const pct = sales > 0 ? Math.max(0, Math.min(100, Math.round((received / sales) * 100))) : 0;
+    return React.createElement("div", { className: "money o-money" },
+        React.createElement("div", { className: "money-top" }, title, right),
+        React.createElement("div", { className: "money-big" }, money0(sales)),
+        sub && React.createElement("div", { className: "money-sub" }, sub),
+        React.createElement("div", { className: "money-bar", role: "img", "aria-label": pct + "% paisa mil gaya" }, React.createElement("i", { style: { width: pct + "%" } })),
+        React.createElement("div", { className: "money-row" },
+            React.createElement("div", { className: "dot", style: { "--c": "#E9B44C" } }, "Mila (" + pct + "%)", React.createElement("b", null, money0(received))),
+            React.createElement("div", { className: "dot", style: { "--c": "#7A72B8" } }, "Baaki", React.createElement("b", null, money0(due))),
+            purchases !== undefined && React.createElement("div", null, "Kharid", React.createElement("b", null, money0(purchases)))),
+        payroll);
+}
+function DocTable({ list, staffNames, onOpen, onDelete, canModify }) {
+    return React.createElement("div", { className: "card", style: { overflow: "hidden", marginBottom: 16 } },
+        React.createElement("table", { className: "dt" },
+            React.createElement("thead", null, React.createElement("tr", null, ["Party", "Bill no.", "Tarikh", "Type"].concat(staffNames ? ["Kisne banaya"] : [], ["Status"]).map((h) => React.createElement("th", { key: h }, h)), React.createElement("th", { className: "r" }, "Rakam"), onDelete && React.createElement("th", { "aria-label": "Delete" }))),
+            React.createElement("tbody", null, list.map((inv) => {
+                const st = getStatus(inv), m = STATUS_META[st], meta = DOC_META[inv.docType];
+                return React.createElement("tr", { key: inv.id, onClick: () => onOpen(inv.id) },
+                    React.createElement("td", null, React.createElement("button", { className: "dt-open" }, inv.party || "Unnamed")),
+                    React.createElement("td", null, inv.invoiceNo + (inv.docType === "purchase" && inv.vendorBillNo ? " (" + inv.vendorBillNo + ")" : "")),
+                    React.createElement("td", null, new Date(inv.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })),
+                    React.createElement("td", null, meta.short),
+                    staffNames && React.createElement("td", null, staffNames[inv.createdBy] || (inv.createdBy || "").split("@")[0]),
+                    React.createElement("td", null, React.createElement("span", { style: { fontSize: 11.5, fontWeight: 700, color: m.color, background: m.tint, borderRadius: 6, padding: "3px 9px" } }, st)),
+                    React.createElement("td", { className: "r", style: { fontWeight: 700 } }, money0(inv.total)),
+                    onDelete && React.createElement("td", { className: "r" }, (!canModify || canModify(inv)) && React.createElement("button", { "aria-label": inv.invoiceNo + " delete karein", onClick: (e) => { e.stopPropagation(); onDelete(inv.id); }, style: { background: "none", border: "none", padding: 6 } }, React.createElement(Icon, { size: 15 }, "\uD83D\uDDD1\uFE0F"))));
+            }))));
+}
+// ==================== Smart: WhatsApp yaad, awaaz, aapke kaam ke (Dec 2026) ====================
+const invBalance = (i) => Math.max(0, i.total - (Number(i.paidAmount) || 0));
+function waPhone(p) {
+    let d = String(p || "").replace(/\D/g, "");
+    if (d.length === 11 && d[0] === "0")
+        d = d.slice(1);
+    if (d.length === 10 && /[6-9]/.test(d[0]))
+        return "91" + d;
+    return d.length === 12 && d.slice(0, 2) === "91" ? d : "";
+}
+// Vinamra message. Bank / UPI yahan kabhi nahi likhte (Saarthi ka niyam); QR bill par hota hai.
+function reminderText(list, profile) {
+    const today = psYmd(new Date());
+    const bizs = Array.from(new Set(list.map(invBiz)));
+    const from = bizs.length === 1 && bizs[0] !== "Grasp Infotech" ? bizs[0] : (profile && profile.name) || "Grasp Infotech";
+    const day = (d) => new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    const late = list.some((i) => i.dueDate && i.dueDate < today);
+    const rows = list.map((i) => "- Bill " + i.invoiceNo + " (" + day(i.date) + "): " + money0(invBalance(i)) + (i.dueDate ? ", tithi " + day(i.dueDate) : ""));
+    const tot = list.reduce((s, i) => s + invBalance(i), 0);
+    return "Namaste " + (list[0].party || "") + " ji,\n\n" + (late ? "Aapko yaad dilana tha ki ye payment abhi baaki hai:" : "Ye payment aapki taraf se aana hai:") + "\n" + rows.join("\n") + (list.length > 1 ? "\nKul baaki: " + money0(tot) : "") + "\n\n" + (profile && profile.upiId ? "Payment ke liye QR bill par diya hai. " : "") + "Agar aap payment kar chuke hain to kripya bata dein.\n\nDhanyavaad,\n" + from;
+}
+function openReminder(list, profile, parties) {
+    if (!list || !list.length)
+        return;
+    const p = (parties || []).find((x) => (x.name || "").trim().toLowerCase() === (list[0].party || "").trim().toLowerCase());
+    const phone = waPhone((list.find((i) => waPhone(i.partyPhone)) || {}).partyPhone) || waPhone(p && p.phone);
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(reminderText(list, profile)), "_blank", "noopener");
+}
+function overdueOf(party, invoices) {
+    const k = String(party || "").trim().toLowerCase(), today = psYmd(new Date());
+    return (invoices || []).filter((i) => i.docType === "sale" && i.dueDate && i.dueDate < today && invBalance(i) > 0.5 && (i.party || "").trim().toLowerCase() === k).sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)));
+}
+const canSpeak = () => "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+if (canSpeak())
+    try { window.speechSynthesis.getVoices(); } catch (e) { }
+function speechText(lines) {
+    return [].concat(lines).join(". ").replace(/\u20B9\s?([\d,]+(?:\.\d+)?)/g, (m, n) => n.replace(/,/g, "").replace(/\.00$/, "") + " rupaye").replace(/(\d+)%/g, "$1 pratishat").replace(/[\u2022\u00B7\u2192\u2014_*]/g, " ").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
+}
+function pickVoice() {
+    const v = window.speechSynthesis.getVoices() || [];
+    const lang = (x, l) => String(x.lang || "").replace("_", "-").toLowerCase().startsWith(l);
+    const hi = v.filter((x) => lang(x, "hi")), en = v.filter((x) => lang(x, "en-in"));
+    const fem = (l) => l.find((x) => /female|swara|kalpana|lekha|ananya|aditi|neerja|heera|veena|google/i.test(x.name) && !/\bmale\b/i.test(x.name.replace(/female/ig, "")));
+    return fem(hi) || hi[0] || fem(en) || en[0] || null;
+}
+function speakLines(lines, onEnd) {
+    const S = window.speechSynthesis;
+    S.cancel();
+    const parts = speechText(lines).match(/[^.?!]+[.?!]?/g) || [];
+    const voice = pickVoice();
+    parts.forEach((t, i) => {
+        const u = new window.SpeechSynthesisUtterance(t.trim());
+        u.lang = voice ? voice.lang : "hi-IN";
+        if (voice)
+            u.voice = voice;
+        u.rate = 0.98;
+        u.pitch = 1.08;
+        if (i === parts.length - 1) {
+            u.onend = onEnd;
+            u.onerror = onEnd;
+        }
+        S.speak(u);
+    });
+}
+function SpeakButton({ lines, auto }) {
+    const [on, setOn] = useState(false);
+    const go = () => {
+        setOn(true);
+        speakLines(lines, () => setOn(false));
+    };
+    useEffect(() => {
+        if (auto && canSpeak())
+            go();
+        return () => { if (canSpeak()) window.speechSynthesis.cancel(); };
+    }, []);
+    if (!canSpeak())
+        return null;
+    return React.createElement("button", { type: "button", className: "speak", onClick: () => { if (on) { window.speechSynthesis.cancel(); setOn(false); } else go(); } }, on ? "\u23F9 Rokein" : "\uD83D\uDD0A Sunein");
+}
+// Jo screen aap zyada kholte hain wo Home par upar. Ginti isi phone me rehti hai.
+const useKey = (session) => "grasp_use_" + session.user.id;
+const NAV_VIEWS = new Set(["home", "create", "invoices", "parties", "settings"]);
+function readUse(session) { try { return JSON.parse(localStorage.getItem(useKey(session)) || "{}") || {}; } catch (e) { return {}; } }
+function countUse(session, view) {
+    if (NAV_VIEWS.has(view))
+        return;
+    const u = readUse(session);
+    u[view] = (Number(u[view]) || 0) + 1;
+    if (u[view] > 40)
+        Object.keys(u).forEach((k) => { u[k] = Math.floor(u[k] / 2); });
+    try { localStorage.setItem(useKey(session), JSON.stringify(u)); } catch (e) { }
+}
+function myTopScreens(session, perms) {
+    const all = quickScreens(perms).filter((s) => !NAV_VIEWS.has(s[2]));
+    const u = readUse(session);
+    const d = perms.isAdmin ? ["due", "businessoverview", "attendance", "staff"] : perms.designation === "Accountant" ? ["due", "cashbook", "expenses", "payroll"] : MANAGER_DESIGNATIONS.includes(perms.designation) ? ["managementdash", "attendance", "leads", "due", "leave"] : perms.designation === "Service" || /Technician/.test(perms.designation) ? ["servicetickets", "leave", "myperformance", "notices"] : /GeM/.test(perms.designation) ? ["gemtenders", "quotations", "leads", "leave"] : ["leads", "quotations", "myperformance", "leave"];
+    const score = (v) => ((u[v] || 0) >= 3 ? 100 + u[v] : 0) + (d.includes(v) ? 20 - d.indexOf(v) : 0);
+    return all.filter((s) => score(s[2]) > 0 || ["leave", "notices", "holidays"].includes(s[2])).sort((a, b) => score(b[2]) - score(a[2])).slice(0, 4);
+}
+const TILE_COL = [["#4F46E5", "#E8E6FB"], ["#B45309", "#FEF3DD"], ["#0F766E", "#D9F7F0"], ["#BE185D", "#FCE7F3"]];
 function BillingApp({ session, perms }) {
     const [view, setView] = useState("home");
     const [invoicesAll, setInvoices] = useState([]);
@@ -979,6 +1272,51 @@ function BillingApp({ session, perms }) {
     const [docsStaffTarget, setDocsStaffTarget] = useState(null);
     const [searchOpen, setSearchOpen] = useState(false);
     const [createKey, setCreateKey] = useState(0);
+    const goTo = (v) => {
+        setSearchOpen(false);
+        setEditingInv(null);
+        if (v === "invoices")
+            setFolderFilter("all");
+        if (v === "create")
+            setCreateKey((k) => k + 1);
+        if (v === "staffdocs")
+            setDocsStaffTarget({ id: session.user.id, email: session.user.email });
+        setView(v);
+    };
+    const remindParty = (party) => {
+        const list = overdueOf(party, invoices);
+        if (list.length)
+            openReminder(list, profile, parties);
+        else
+            window.alert(party + " ka ab koi overdue bill nahi hai.");
+    };
+    // Phone ka Back button: app band karne ki jagah pichhli screen par le jata hai.
+    const poppedRef = useRef(false);
+    useEffect(() => {
+        window.scrollTo(0, 0);
+        countUse(session, view);
+        if (poppedRef.current) {
+            poppedRef.current = false;
+            return;
+        }
+        if (!window.history.state || window.history.state.erp === undefined)
+            window.history.replaceState({ erp: view }, "");
+        else if (window.history.state.erp !== view)
+            window.history.pushState({ erp: view }, "");
+    }, [view]);
+    useEffect(() => {
+        const back = (e) => {
+            let v = (e.state && e.state.erp) || "home";
+            if (v === "create")
+                v = "home";
+            setSearchOpen(false);
+            setConfirmDeleteId(null);
+            setEditingInv(null);
+            setView((cur) => { if (cur !== v) poppedRef.current = true; return v; });
+        };
+        window.addEventListener("popstate", back);
+        return () => window.removeEventListener("popstate", back);
+    }, []);
     // Agla bill number: hamesha database se taaza ginti leta hai, taaki do log ek saath bill banayein to bhi number dobara na aaye.
     const claimNumber = async (docType) => {
         const seqOf = (no) => { const m = String(no || "").match(docType === "quotation" ? /^[A-Z]+[\/-](\d+)/ : /-(\d+)$/); return m ? Number(m[1]) : 0; };
@@ -1367,11 +1705,12 @@ function BillingApp({ session, perms }) {
         }
     };
     return (React.createElement("div", { style: { minHeight: "100vh" } },
-        React.createElement("div", { className: "app-shell", style: { maxWidth: 480, margin: "0 auto", minHeight: "100vh", display: "flex", flexDirection: "column", background: COLORS.bgSoft } },
-            React.createElement("div", { className: "no-print" },
-                React.createElement(Header, { profile: profile, onSearch: loaded ? () => setSearchOpen(true) : null })),
-            React.createElement("main", { className: "app-main", style: { flex: 1, padding: view === "preview" ? "16px 0 90px" : "16px 16px 90px", overflowY: "auto" } },
-                !loaded ? (React.createElement("div", { style: { textAlign: "center", padding: "60px 0", color: COLORS.muted } }, "Loading\u2026")) : view === "home" ? (React.createElement(Home, { totals: totals, invoices: fyInvoices, fy: fy, fyOptions: fyOptions, setFy: setFy, perms: perms, session: session, profile: profile, onCreate: () => { setEditingInv(null); setView("create"); }, onView: () => { setFolderFilter("all"); setView("invoices"); }, onOpen: (id) => { setPreviewId(id); setView("preview"); }, onOpenFolder: (docType) => { setFolderFilter(docType); setView("invoices"); }, onOpenExpenses: () => setView("expenses"), onOpenPayroll: () => setView("payroll"), onOpenCashBook: () => setView("cashbook"), onOpenDue: () => setView("due"), onOpenQuotations: () => setView("quotations"), onOpenAttendance: () => setView("attendance"), onOpenGuidelines: () => setView("guidelines"), onOpenNotices: () => setView("notices"), onOpenManagementDashboard: () => setView("managementdash"), onOpenMyPerformance: () => setView("myperformance"), onOpenLeads: () => setView("leads"), onOpenEcomOrders: () => setView("ecomorders"), onOpenRoutixJobs: () => setView("routixjobs"), onOpenGemTenders: () => setView("gemtenders"), onOpenServiceTickets: () => setView("servicetickets"), onOpenLeave: () => setView("leave"), onOpenHolidays: () => setView("holidays"), onOpenMyDocuments: () => { setDocsStaffTarget({ id: session.user.id, email: session.user.email }); setView("staffdocs"); }, onOpenBusinessOverview: () => setView("businessoverview"), onOpenLowStock: () => setView("items"), itemCatalog: itemCatalog, staffNames: staffNames })) : view === "businessoverview" && canUse(perms, "business_overview", perms.designation === "Accountant") ? (React.createElement(BusinessOverview, { totals: totals, profile: profile, onSaveProfile: saveProfile, isAdmin: perms.isAdmin, session: session, perms: perms, onGo: (v) => setView(v), invoices: invoices, itemCatalog: itemCatalog, onBack: () => setView("home") })) : view === "staffdocs" && docsStaffTarget ? (React.createElement(StaffDocuments, { staffEmail: docsStaffTarget.email, staffId: docsStaffTarget.id, isAdmin: perms.isAdmin, session: session, onBack: () => setView(perms.isAdmin ? "staff" : "home") })) : view === "ecomorders" && canUse(perms, "ecom_orders", legacyOrdersAccess(perms, "Graspion")) ? (React.createElement(EcomOrders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: async (o) => {
+        React.createElement(SideNav, { view: view, perms: perms, go: goTo }),
+        React.createElement("div", { "data-view": view, className: "app-shell" + (CARD_VIEWS.has(view) ? " cards-view" : FORM_VIEWS.has(view) ? " form-view" : ""), style: { maxWidth: 480, margin: "0 auto", minHeight: "100vh", display: "flex", flexDirection: "column", background: COLORS.bgSoft } },
+            React.createElement("div", { className: "no-print app-top" },
+                React.createElement(Header, { profile: profile, perms: perms, onSearch: loaded ? () => setSearchOpen(true) : null })),
+            React.createElement("main", { className: "app-main", style: { flex: 1, padding: view === "home" ? "16px 16px 100px" : view === "create" ? "16px 0 110px" : "16px 0 100px", overflowY: "auto" } },
+                !loaded ? (React.createElement("div", { style: { textAlign: "center", padding: "60px 0", color: COLORS.muted } }, "Loading\u2026")) : view === "home" ? (React.createElement(Home, { totals: totals, invoices: fyInvoices, fy: fy, fyOptions: fyOptions, setFy: setFy, perms: perms, session: session, profile: profile, onCreate: () => { setEditingInv(null); setView("create"); }, onView: () => { setFolderFilter("all"); setView("invoices"); }, onOpen: (id) => { setPreviewId(id); setView("preview"); }, onOpenFolder: (docType) => { setFolderFilter(docType); setView("invoices"); }, onOpenExpenses: () => setView("expenses"), onOpenPayroll: () => setView("payroll"), onOpenCashBook: () => setView("cashbook"), onOpenDue: () => setView("due"), onOpenQuotations: () => setView("quotations"), onOpenAttendance: () => setView("attendance"), onOpenGuidelines: () => setView("guidelines"), onOpenNotices: () => setView("notices"), onOpenManagementDashboard: () => setView("managementdash"), onOpenMyPerformance: () => setView("myperformance"), onOpenLeads: () => setView("leads"), onOpenEcomOrders: () => setView("ecomorders"), onOpenRoutixJobs: () => setView("routixjobs"), onOpenGemTenders: () => setView("gemtenders"), onOpenServiceTickets: () => setView("servicetickets"), onOpenLeave: () => setView("leave"), onOpenHolidays: () => setView("holidays"), onOpenMyDocuments: () => { setDocsStaffTarget({ id: session.user.id, email: session.user.email }); setView("staffdocs"); }, onOpenBusinessOverview: () => setView("businessoverview"), onOpenLowStock: () => setView("items"), itemCatalog: itemCatalog, staffNames: staffNames, onGo: goTo, onRemind: remindParty })) : view === "businessoverview" && canUse(perms, "business_overview", perms.designation === "Accountant") ? (React.createElement(BusinessOverview, { totals: totals, profile: profile, onSaveProfile: saveProfile, isAdmin: perms.isAdmin, session: session, perms: perms, onGo: goTo, onRemind: remindParty, invoices: invoices, itemCatalog: itemCatalog, onBack: () => setView("home") })) : view === "staffdocs" && docsStaffTarget ? (React.createElement(StaffDocuments, { staffEmail: docsStaffTarget.email, staffId: docsStaffTarget.id, isAdmin: perms.isAdmin, session: session, onBack: () => setView(perms.isAdmin ? "staff" : "home") })) : view === "ecomorders" && canUse(perms, "ecom_orders", legacyOrdersAccess(perms, "Graspion")) ? (React.createElement(EcomOrders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: async (o) => {
     if (!String(o.id || "").startsWith("graspion_")) {
         setEditingInv({ source: { type: "ecom", id: o.id }, docType: "sale", business: defaultInvoiceBusiness(perms), party: o.customer_name || o.marketplace, items: [{ id: uid(), name: o.product || "", qty: o.quantity || 1, rate: o.selling_price || 0 }], date: todayISO() });
         setView("create");
@@ -1401,12 +1740,12 @@ function BillingApp({ session, perms }) {
         date: todayISO(),
     });
     setView("create");
-} })) : view === "routixjobs" && canUse(perms, "routix_jobs", legacyOrdersAccess(perms, "Routix")) ? (React.createElement(RoutixJobs, { onBack: () => setView("home"), canInvoice: perms.isAdmin || perms.designation === "Accountant", onCreateSaleInvoice: (j) => { setEditingInv({ source: { type: "routix", id: j.id }, docType: "sale", business: "Routix", party: j.client_name || "Routix Client", partyPhone: j.client_phone || "", partyAddress: j.client_address || "", items: [{ id: uid(), name: "Routix Delivery Service", description: j.route, qty: 1, rate: j.charge || 0 }], date: todayISO() }); setView("create"); } })) : view === "gemtenders" && canUse(perms, "gem", true) ? (React.createElement(GemTenders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: (t) => { setEditingInv({ docType: "sale", party: t.buyer || t.department, items: [{ id: uid(), name: t.product || "", qty: 1, rate: t.order_value || t.tender_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "servicetickets" && canUse(perms, "service_tickets", true) ? (React.createElement(ServiceTickets, { session: session, perms: perms, onBack: () => setView("home") })) : view === "leave" ? (React.createElement(LeaveManagement, { session: session, perms: perms, onBack: () => setView("home") })) : view === "holidays" ? (React.createElement(HolidayCalendar, { perms: perms, session: session, onBack: () => setView("home") })) : view === "dailyactivity" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(DailyActivity, { invoices: invoices, perms: perms, onBack: () => setView("managementdash") })) : view === "managementdash" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(ManagementDashboard, { invoices: invoices, expenses: expenses, profile: profile, perms: perms, onBack: () => setView("home"), onOpenDailyActivity: () => setView("dailyactivity") })) : view === "myperformance" ? (React.createElement(MyPerformance, { session: session, perms: perms, invoices: invoices, onBack: () => setView("home") })) : view === "leads" && canUse(perms, "leads", true) ? (React.createElement(Leads, { session: session, perms: perms, onBack: () => setView("home"), onCreateQuotation: (lead) => { setEditingInv({ docType: "quotation", party: lead.customer_name, partyPhone: lead.mobile, items: [{ id: uid(), name: lead.product || "", qty: 1, rate: lead.estimated_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "create" ? (React.createElement(CreateInvoice, { key: "c" + createKey, parties: parties, invoices: invoices, profile: profile, existing: editingInv, perms: perms, itemCatalog: itemCatalog, itemCostMap: itemCostMap, session: session, onBack: () => { setEditingInv(null); setView(editingInv && editingInv.id ? "preview" : "home"); }, onSave: upsertInvoice })) : view === "invoices" ? (React.createElement(InvoiceList, { invoices: invoices, fy: fy, fyOptions: fyOptions, setFy: setFy, initialFilter: folderFilter, key: folderFilter, onBack: () => setView("home"), onDelete: (id) => setConfirmDeleteId(id), canModify: canModifyDoc, onOpen: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "quotations" ? (React.createElement(QuotationTracker, { invoices: invoices, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "attendance" && canUse(perms, "staff_attendance", perms.canConfirmPayments) ? (React.createElement(AttendanceAdmin, { onBack: () => setView("home") })) : view === "guidelines" ? (React.createElement(Guidelines, { session: session, perms: perms, onBack: () => setView("home") })) : view === "notices" ? (React.createElement(Notices, { session: session, perms: perms, onBack: () => setView("home") })) : view === "parties" ? (React.createElement(Parties, { parties: parties, invoices: invoices, session: session, perms: perms, onAdd: (p) => saveParties([p, ...parties], p, null), onRemove: (id) => saveParties(parties.filter((x) => x.id !== id), null, id), onOpen: (p) => { setSelectedParty(p); setView("partyledger"); }, onBack: () => setView("home") })) : view === "partyledger" && selectedParty ? (React.createElement(PartyLedger, { party: selectedParty, invoices: invoices, onBack: () => setView("parties"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "due" && canUse(perms, "due_payments", perms.canConfirmPayments) ? (React.createElement(DuePayments, { invoices: invoices, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "settings" ? ((perms.isAdmin || perms.canViewPurchases || perms.designation === "Accountant" || hasSettingsFeature(perms)) ? (React.createElement(BusinessSettings, { profile: profile, session: session, perms: perms, onBack: () => setView("home"), onManageStaff: () => setView("staff"), onManageItems: () => setView("items"), onReports: () => setView("reports"), onEditBusiness: () => setView("editbusiness"), onExport: () => setView("dataexport"), onAnalytics: () => setView("analytics"), onIncentives: () => setView("incentives"), onAuditLog: () => setView("auditlog"), onAppraisal: () => setView("appraisal"), onKpi: () => setView("kpi"), onMgmtReports: () => setView("mgmtreports"), onPnlReport: () => setView("pnlreport"), onBankRecon: () => setView("bankrecon"), onCaExport: () => setView("caexport"), onFyBudget: () => setView("fybudget") })) : (React.createElement(StaffAccount, { session: session, perms: perms, onBack: () => setView("home") }))) : view === "pnlreport" && canUse(perms, "pnl", perms.designation === "Accountant") ? (React.createElement(CompanyPnlReport, { onBack: () => setView("settings") })) : view === "incentives" && perms.isAdmin ? (React.createElement(IncentiveManagement, { invoices: invoices, onBack: () => setView("settings") })) : view === "auditlog" && perms.isAdmin ? (React.createElement(AuditLog, { onBack: () => setView("settings") })) : view === "appraisal" && perms.isAdmin ? (React.createElement(AnnualAppraisal, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "kpi" && perms.isAdmin ? (React.createElement(KPIScoring, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "mgmtreports" && perms.isAdmin ? (React.createElement(ManagementReports, { invoices: invoices, expenses: expenses, onBack: () => setView("settings") })) : view === "staff" && perms.isAdmin ? (React.createElement(AdminPanel, { session: session, profile: profile, onBack: () => setView("settings"), onOpenDocuments: (staffId, staffEmail) => { setDocsStaffTarget({ id: staffId, email: staffEmail }); setView("staffdocs"); } })) : view === "items" && (perms.canViewPurchases || perms.isAdmin) ? (React.createElement(ManageItems, { itemCatalog: itemCatalog, onSave: saveItem, onDelete: deleteItem, onBack: () => setView("settings") })) : view === "reports" && canUse(perms, "reports", perms.designation === "Accountant") ? (React.createElement(Reports, { invoices: invoices, expenses: expenses, profile: profile, staffNames: staffNames, onBack: () => setView("settings") })) : view === "analytics" && canUse(perms, "analytics", perms.canViewPurchases) ? (React.createElement(Analytics, { invoices: invoices, onBack: () => setView("settings") })) : view === "expenses" && canUse(perms, "expenses", perms.canViewPurchases) ? (React.createElement(ExpenseTracker, { expenses: expenses, onSave: saveExpense, onDelete: deleteExpense, onBack: () => setView("home") })) : view === "dataexport" && canUse(perms, "data_export", perms.designation === "Accountant") ? (React.createElement(DataExport, { invoices: invoices, parties: parties, expenses: expenses, profile: profile, onBack: () => setView("settings") })) : view === "cashbook" && canUse(perms, "cashbook", perms.canConfirmPayments) ? (React.createElement(CashBook, { invoices: invoices, expenses: expenses, profile: profile, onBack: () => setView("home") })) : view === "bankrecon" && canUse(perms, "bank_recon", perms.designation === "Accountant") ? (React.createElement(BankReconciliation, { session: session, onOpenCashBook: () => setView("cashbook"), onBack: () => setView("settings") })) : view === "caexport" && canUse(perms, "ca_export", perms.designation === "Accountant") ? (React.createElement(CAExport, { invoices: invoices, profile: profile, onBack: () => setView("settings") })) : view === "fybudget" && canUse(perms, "fy_budget", perms.designation === "Accountant") ? (React.createElement(FYBudget, { invoices: invoices, expenses: expenses, fyOptions: fyOptions, onBack: () => setView("settings") })) : view === "payroll" && canUse(perms, "payroll", perms.designation === "Accountant") ? (React.createElement(Payroll, { invoices: invoices, onBack: () => setView("home") })) : view === "editbusiness" && perms.isAdmin ? (React.createElement(EditBusinessDetails, { profile: profile, onBack: () => setView("settings"), onSave: saveProfile })) : view === "preview" && previewInv ? (React.createElement(InvoicePreview, { inv: previewInv, profile: profile, perms: perms, canModify: canModifyDoc(previewInv), staffNames: staffNames, staffPhones: staffPhones, onBack: () => setView("invoices"), onEdit: () => { setEditingInv(previewInv); setView("create"); }, onDelete: () => setConfirmDeleteId(previewInv.id), onUpdatePayment: (paidAmount, tdsAmount, paymentDate) => upsertInvoice(Object.assign(Object.assign({}, previewInv), { paidAmount, tdsAmount, paymentDate })), onConvert: () => convertToInvoice(previewInv, previewInv.docType === "purchase_order" ? "purchase" : "sale") })) : null,
+} })) : view === "routixjobs" && canUse(perms, "routix_jobs", legacyOrdersAccess(perms, "Routix")) ? (React.createElement(RoutixJobs, { onBack: () => setView("home"), canInvoice: perms.isAdmin || perms.designation === "Accountant", onCreateSaleInvoice: (j) => { setEditingInv({ source: { type: "routix", id: j.id }, docType: "sale", business: "Routix", party: j.client_name || "Routix Client", partyPhone: j.client_phone || "", partyAddress: j.client_address || "", items: [{ id: uid(), name: "Routix Delivery Service", description: j.route, qty: 1, rate: j.charge || 0 }], date: todayISO() }); setView("create"); } })) : view === "gemtenders" && canUse(perms, "gem", true) ? (React.createElement(GemTenders, { session: session, perms: perms, onBack: () => setView("home"), onCreateSaleInvoice: (t) => { setEditingInv({ docType: "sale", party: t.buyer || t.department, items: [{ id: uid(), name: t.product || "", qty: 1, rate: t.order_value || t.tender_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "servicetickets" && canUse(perms, "service_tickets", true) ? (React.createElement(ServiceTickets, { session: session, perms: perms, onBack: () => setView("home") })) : view === "leave" ? (React.createElement(LeaveManagement, { session: session, perms: perms, onBack: () => setView("home") })) : view === "holidays" ? (React.createElement(HolidayCalendar, { perms: perms, session: session, onBack: () => setView("home") })) : view === "dailyactivity" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(DailyActivity, { invoices: invoices, perms: perms, onBack: () => setView("managementdash") })) : view === "managementdash" && canUse(perms, "mgmt_dashboard", perms.canViewAllSales) ? (React.createElement(ManagementDashboard, { invoices: invoices, expenses: expenses, profile: profile, perms: perms, onBack: () => setView("home"), onOpenDailyActivity: () => setView("dailyactivity") })) : view === "myperformance" ? (React.createElement(MyPerformance, { session: session, perms: perms, invoices: invoices, onBack: () => setView("home") })) : view === "leads" && canUse(perms, "leads", true) ? (React.createElement(Leads, { session: session, perms: perms, onBack: () => setView("home"), onCreateQuotation: (lead) => { setEditingInv({ docType: "quotation", party: lead.customer_name, partyPhone: lead.mobile, items: [{ id: uid(), name: lead.product || "", qty: 1, rate: lead.estimated_value || 0 }], date: todayISO() }); setView("create"); } })) : view === "create" ? (React.createElement(CreateInvoice, { key: "c" + createKey, parties: parties, invoices: invoices, profile: profile, existing: editingInv, perms: perms, itemCatalog: itemCatalog, itemCostMap: itemCostMap, session: session, onBack: () => { setEditingInv(null); setView(editingInv && editingInv.id ? "preview" : "home"); }, onSave: upsertInvoice })) : view === "invoices" ? (React.createElement(InvoiceList, { invoices: invoices, fy: fy, fyOptions: fyOptions, setFy: setFy, initialFilter: folderFilter, key: folderFilter, onBack: () => setView("home"), onDelete: (id) => setConfirmDeleteId(id), canModify: canModifyDoc, onOpen: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "quotations" ? (React.createElement(QuotationTracker, { invoices: invoices, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "attendance" && canUse(perms, "staff_attendance", perms.canConfirmPayments) ? (React.createElement(AttendanceAdmin, { onBack: () => setView("home") })) : view === "guidelines" ? (React.createElement(Guidelines, { session: session, perms: perms, onBack: () => setView("home") })) : view === "notices" ? (React.createElement(Notices, { session: session, perms: perms, onBack: () => setView("home") })) : view === "parties" ? (React.createElement(Parties, { parties: parties, invoices: invoices, session: session, perms: perms, onAdd: (p) => saveParties([p, ...parties], p, null), onRemove: (id) => saveParties(parties.filter((x) => x.id !== id), null, id), onOpen: (p) => { setSelectedParty(p); setView("partyledger"); }, onBack: () => setView("home") })) : view === "partyledger" && selectedParty ? (React.createElement(PartyLedger, { party: selectedParty, invoices: invoices, onBack: () => setView("parties"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); }, staffNames: staffNames })) : view === "due" && canUse(perms, "due_payments", perms.canConfirmPayments) ? (React.createElement(DuePayments, { invoices: invoices, profile: profile, parties: parties, onBack: () => setView("home"), onOpenInvoice: (id) => { setPreviewId(id); setView("preview"); } })) : view === "settings" ? ((perms.isAdmin || perms.canViewPurchases || perms.designation === "Accountant" || hasSettingsFeature(perms)) ? (React.createElement(BusinessSettings, { profile: profile, session: session, perms: perms, onBack: () => setView("home"), onManageStaff: () => setView("staff"), onManageItems: () => setView("items"), onReports: () => setView("reports"), onEditBusiness: () => setView("editbusiness"), onExport: () => setView("dataexport"), onAnalytics: () => setView("analytics"), onIncentives: () => setView("incentives"), onAuditLog: () => setView("auditlog"), onAppraisal: () => setView("appraisal"), onKpi: () => setView("kpi"), onMgmtReports: () => setView("mgmtreports"), onPnlReport: () => setView("pnlreport"), onBankRecon: () => setView("bankrecon"), onCaExport: () => setView("caexport"), onFyBudget: () => setView("fybudget") })) : (React.createElement(StaffAccount, { session: session, perms: perms, onBack: () => setView("home") }))) : view === "pnlreport" && canUse(perms, "pnl", perms.designation === "Accountant") ? (React.createElement(CompanyPnlReport, { onBack: () => setView("settings") })) : view === "incentives" && perms.isAdmin ? (React.createElement(IncentiveManagement, { invoices: invoices, onBack: () => setView("settings") })) : view === "auditlog" && perms.isAdmin ? (React.createElement(AuditLog, { onBack: () => setView("settings") })) : view === "appraisal" && perms.isAdmin ? (React.createElement(AnnualAppraisal, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "kpi" && perms.isAdmin ? (React.createElement(KPIScoring, { session: session, invoices: invoices, onBack: () => setView("settings") })) : view === "mgmtreports" && perms.isAdmin ? (React.createElement(ManagementReports, { invoices: invoices, expenses: expenses, onBack: () => setView("settings") })) : view === "staff" && perms.isAdmin ? (React.createElement(AdminPanel, { session: session, profile: profile, onBack: () => setView("settings"), onOpenDocuments: (staffId, staffEmail) => { setDocsStaffTarget({ id: staffId, email: staffEmail }); setView("staffdocs"); } })) : view === "items" && (perms.canViewPurchases || perms.isAdmin) ? (React.createElement(ManageItems, { itemCatalog: itemCatalog, onSave: saveItem, onDelete: deleteItem, onBack: () => setView("settings") })) : view === "reports" && canUse(perms, "reports", perms.designation === "Accountant") ? (React.createElement(Reports, { invoices: invoices, expenses: expenses, profile: profile, staffNames: staffNames, onBack: () => setView("settings") })) : view === "analytics" && canUse(perms, "analytics", perms.canViewPurchases) ? (React.createElement(Analytics, { invoices: invoices, onBack: () => setView("settings") })) : view === "expenses" && canUse(perms, "expenses", perms.canViewPurchases) ? (React.createElement(ExpenseTracker, { expenses: expenses, onSave: saveExpense, onDelete: deleteExpense, onBack: () => setView("home") })) : view === "dataexport" && canUse(perms, "data_export", perms.designation === "Accountant") ? (React.createElement(DataExport, { invoices: invoices, parties: parties, expenses: expenses, profile: profile, onBack: () => setView("settings") })) : view === "cashbook" && canUse(perms, "cashbook", perms.canConfirmPayments) ? (React.createElement(CashBook, { invoices: invoices, expenses: expenses, profile: profile, onBack: () => setView("home") })) : view === "bankrecon" && canUse(perms, "bank_recon", perms.designation === "Accountant") ? (React.createElement(BankReconciliation, { session: session, onOpenCashBook: () => setView("cashbook"), onBack: () => setView("settings") })) : view === "caexport" && canUse(perms, "ca_export", perms.designation === "Accountant") ? (React.createElement(CAExport, { invoices: invoices, profile: profile, onBack: () => setView("settings") })) : view === "fybudget" && canUse(perms, "fy_budget", perms.designation === "Accountant") ? (React.createElement(FYBudget, { invoices: invoices, expenses: expenses, fyOptions: fyOptions, onBack: () => setView("settings") })) : view === "payroll" && canUse(perms, "payroll", perms.designation === "Accountant") ? (React.createElement(Payroll, { invoices: invoices, onBack: () => setView("home") })) : view === "editbusiness" && perms.isAdmin ? (React.createElement(EditBusinessDetails, { profile: profile, onBack: () => setView("settings"), onSave: saveProfile })) : view === "preview" && previewInv ? (React.createElement(InvoicePreview, { inv: previewInv, profile: profile, perms: perms, canModify: canModifyDoc(previewInv), staffNames: staffNames, staffPhones: staffPhones, onBack: () => setView("invoices"), onEdit: () => { setEditingInv(previewInv); setView("create"); }, onDelete: () => setConfirmDeleteId(previewInv.id), onUpdatePayment: (paidAmount, tdsAmount, paymentDate) => upsertInvoice(Object.assign(Object.assign({}, previewInv), { paidAmount, tdsAmount, paymentDate })), onConvert: () => convertToInvoice(previewInv, previewInv.docType === "purchase_order" ? "purchase" : "sale") })) : null,
                 error && React.createElement("div", { className: "no-print", style: { marginTop: 12, padding: "10px 14px", background: "#FDE7EB", color: COLORS.rose, borderRadius: 10, fontSize: 13 } }, error)),
             view !== "preview" && React.createElement("div", { className: "no-print" },
-                React.createElement(BottomNav, { view: view, setView: setView, perms: perms }))),
+                React.createElement(BottomNav, { view: view, setView: goTo, perms: perms }))),
         searchOpen && React.createElement(QuickSearch, { perms: perms, invoices: invoices, parties: parties, itemCatalog: itemCatalog, staffNames: staffNames, onClose: () => setSearchOpen(false),
-            onGo: (v) => { setSearchOpen(false); setEditingInv(null); if (v === "invoices") setFolderFilter("all"); if (v === "create") setCreateKey(createKey + 1); setView(v); },
+            onGo: goTo,
             onOpenInvoice: (id) => { setSearchOpen(false); setEditingInv(null); setPreviewId(id); setView("preview"); },
             onOpenParty: (p) => { setSearchOpen(false); setEditingInv(null); setSelectedParty(p); setView("partyledger"); },
             onQuickBill: (b) => { setSearchOpen(false); setEditingInv(b); setCreateKey(createKey + 1); setView("create"); } }),
@@ -1418,13 +1757,11 @@ function BillingApp({ session, perms }) {
                     React.createElement("button", { onClick: () => setConfirmDeleteId(null), style: { flex: 1, padding: "11px", borderRadius: 12, border: "1px solid " + COLORS.border, background: "#fff", fontWeight: 600, fontSize: 13.5 } }, "Cancel"),
                     React.createElement("button", { onClick: () => deleteInvoice(confirmDeleteId), style: { flex: 1, padding: "11px", borderRadius: 12, border: "none", background: COLORS.rose, color: "#fff", fontWeight: 600, fontSize: 13.5 } }, "Delete")))))));
 }
-function Header({ profile, onSearch }) {
-    return (React.createElement("div", { style: { padding: "18px 16px 16px", display: "flex", alignItems: "center", gap: 10, background: "linear-gradient(120deg, #4F46E5, #7C3AED)" } },
-        React.createElement(Logo, { size: 38 }),
-        React.createElement("div", null,
-            React.createElement("div", { style: { fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: 16, color: "#fff" } }, profile.name || "Grasp Infotech"),
-            React.createElement("div", { style: { fontSize: 11.5, color: "#E4E1FB", marginTop: 1 } }, "Billing & Invoicing")),
-        onSearch && React.createElement("button", { onClick: onSearch, "aria-label": "Khojein ya bolkar bill banayein", style: { marginLeft: "auto", height: 42, padding: "0 14px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.35)", background: "rgba(255,255,255,0.16)", color: "#fff", fontWeight: 700, fontSize: 13, display: "flex", alignItems: "center", gap: 7, flexShrink: 0 } }, React.createElement(Icon, { size: 15 }, "\uD83D\uDD0D"), "Khojein")));
+function Header({ profile, perms, onSearch }) {
+    return React.createElement("div", { className: "hd" },
+        React.createElement("div", { className: "hd-brand", style: { display: "flex", alignItems: "center", gap: 10, minWidth: 0 } }, React.createElement(Logo, { size: 34 }), React.createElement("div", { className: "hd-name" }, profile.name || "Grasp Infotech")),
+        onSearch && React.createElement("button", { onClick: onSearch, "aria-label": "Khojein ya bolkar bill banayein", className: "hd-search" }, React.createElement(Icon, { size: 14 }, "\uD83D\uDD0D"), React.createElement("span", { className: "phone-only" }, "Khojein"), React.createElement("span", { className: "desk-only" }, "Bill, party, item khojein ya bolkar bill banayein")),
+        React.createElement("div", { className: "desk-only hd-user" }, React.createElement("b", null, perms.fullName || "Grasp Infotech"), perms.isAdmin ? "Admin" : perms.designation));
 }
 function FYSelect({ fy, fyOptions, setFy }) {
     return (React.createElement("div", { style: { position: "relative", display: "inline-block" } },
@@ -1784,7 +2121,7 @@ function DailyMessageCard({ session, perms, profile, invoices, pendingEcomCount,
         ])),
     ]);
 }
-function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile, itemCatalog, onCreate, onView, onOpen, onOpenFolder, onOpenExpenses, onOpenPayroll, onOpenCashBook, onOpenDue, onOpenQuotations, onOpenAttendance, onOpenGuidelines, onOpenNotices, onOpenManagementDashboard, onOpenMyPerformance, onOpenLeads, onOpenEcomOrders, onOpenRoutixJobs, onOpenGemTenders, onOpenServiceTickets, onOpenLeave, onOpenHolidays, onOpenMyDocuments, onOpenBusinessOverview, onOpenLowStock, staffNames }) {
+function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile, itemCatalog, onCreate, onView, onOpen, onOpenFolder, onOpenExpenses, onOpenPayroll, onOpenCashBook, onOpenDue, onOpenQuotations, onOpenAttendance, onOpenGuidelines, onOpenNotices, onOpenManagementDashboard, onOpenMyPerformance, onOpenLeads, onOpenEcomOrders, onOpenRoutixJobs, onOpenGemTenders, onOpenServiceTickets, onOpenLeave, onOpenHolidays, onOpenMyDocuments, onOpenBusinessOverview, onOpenLowStock, staffNames, onGo, onRemind }) {
     const [pendingEcomCount, setPendingEcomCount] = useState(0);
     const [payrollSummary, setPayrollSummary] = useState(null);
     const [unread, setUnread] = useState([]);
@@ -1827,7 +2164,7 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
         sb.from("grasp_ecom_orders").select("id", { count: "exact", head: true }).ilike("status", "delivered").is("invoiced_at", null)
             .then(({ count }) => setPendingEcomCount(count || 0));
     }, []);
-    const recent = invoices.slice(0, 4);
+    const recent = invoices.slice(0, 6);
     const hasFullView = perms.isAdmin || perms.canViewAllSales;
     const achievementPct = perms.targetAmount > 0 ? Math.min(100, Math.round((totals.sales / perms.targetAmount) * 100)) : null;
     const today0 = new Date(); today0.setHours(0, 0, 0, 0);
@@ -1850,36 +2187,17 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             "\u20B9",
             fmt(value)),
         sub && React.createElement("div", { style: { fontSize: 10, color: COLORS.muted, marginTop: 2 } }, sub)));
-    return (React.createElement("div", null,
-        unread.length > 0 && React.createElement("button", { onClick: onOpenNotices, style: { width: "100%", textAlign: "left", background: "#FFEDD5", border: "1px solid #FBCFA0", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, color: COLORS.ink } },
-            React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCE2"),
-            React.createElement("div", { style: { flex: 1, minWidth: 0 } },
-                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800, color: "#9A3412" } }, unread.length + " naya notice"),
-                React.createElement("div", { style: { fontSize: 12, marginTop: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, unread[0].title)),
-            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192")),
-        !perms.isAdmin && React.createElement(DailyMessageCard, { session: session, perms: perms, profile: profile, invoices: invoices, pendingEcomCount: pendingEcomCount, lowStockCount: lowStockCount }),
-        perms.isAdmin && React.createElement(PSAssistant, { key: "ps", session: session, perms: perms, profile: profile, itemCatalog: itemCatalog, mode: "compact", onOpenFull: onOpenBusinessOverview }),
-        perms.isAdmin && React.createElement("div", { className: "card", style: { padding: 18, marginBottom: 16 } },
-            React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 } },
-                React.createElement("div", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5 } }, hasFullView ? "Overview" : "My Overview"),
-                React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy })),
-            hasFullView ? (React.createElement(React.Fragment, null,
-                React.createElement("div", { className: "home-stats-row", style: { display: "flex", gap: 10, marginBottom: 10 } },
-                    React.createElement(StatCard, { label: "Sales", value: totals.sales, color: COLORS.emerald, bg: "#E3FBF1" }),
-                    React.createElement(StatCard, { label: "Purchases", value: totals.purchases, color: COLORS.amber, bg: "#FEF3DD" })),
-                React.createElement("div", { className: "home-stats-row", style: { display: "flex", gap: 10 } },
-                    React.createElement(StatCard, { label: "Outstanding", value: totals.outstanding, sub: "from customers", color: COLORS.rose, bg: "#FDE7EB" }),
-                    React.createElement(StatCard, { label: "Received", value: totals.received, sub: "this FY", color: COLORS.sky, bg: "#E3F3FD" })))) : (React.createElement("div", { className: "home-stats-row", style: { display: "flex", gap: 10 } },
-                React.createElement(StatCard, { label: "My Sales", value: totals.sales, color: COLORS.emerald, bg: "#E3FBF1" }),
-                React.createElement(StatCard, { label: "My Outstanding", value: totals.outstanding, sub: "from customers", color: COLORS.rose, bg: "#FDE7EB" })))),
-        !perms.isAdmin && React.createElement("div", { className: "card", style: { padding: 18, marginBottom: 16 } },
-            React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 } },
-                React.createElement("div", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5 } }, isMgrView ? "Team Overview (" + mgrScope.join(" + ") + ")" : "My Overview"),
-                React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy })),
-            React.createElement("div", { className: "home-stats-row", style: { display: "flex", gap: 10 } },
-                React.createElement(StatCard, { label: isMgrView ? "Team Sales" : "My Sales", value: mySalesTotal, sub: mySaleInvoices.length + " invoice" + (mySaleInvoices.length === 1 ? "" : "s") + (isMgrView ? " \u00B7 Meri \u20B9" + fmt(ownSales) : ""), color: COLORS.emerald, bg: "#E3FBF1" }),
-                React.createElement(StatCard, { label: isMgrView ? "Team Collection" : "My Collection", value: myCollectionTotal, sub: "Baaki \u20B9" + fmt(Math.max(0, mySalesTotal - myCollectionTotal)), color: COLORS.sky, bg: "#E3F3FD" }))),
-        !hasFullView && perms.targetAmount > 0 && (React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16 } },
+    const canMake = Object.keys(DOC_META).some((k) => canDoc(perms, k, "full"));
+    const isDesk = useDesktop();
+    const [topScreens] = useState(() => myTopScreens(session, perms));
+    return (React.createElement("div", { className: "home" + (perms.isAdmin ? "" : perms.designation === "Accountant" ? " is-staff is-acc" : " is-staff") },
+        React.createElement("div", { className: "h-main" },
+            React.createElement("div", { className: "hb o-money" },
+            perms.isAdmin && React.createElement(MoneyCard, { title: "Is saal ki bikri", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: totals.sales, received: totals.received, due: totals.outstanding, purchases: totals.purchases,
+                payroll: payrollSummary && payrollSummary.count > 0 && React.createElement("div", { className: "money-pay" }, "Is mahine ka payroll", React.createElement("b", null, money0(payrollSummary.total) + (payrollSummary.pending > 0.5 ? " (" + money0(payrollSummary.pending) + " baaki)" : " (sab diya)"))) }),
+            !perms.isAdmin && React.createElement(MoneyCard, { title: isMgrView ? "Team ki bikri (" + mgrScope.join(" + ") + ")" : "Meri bikri", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: mySalesTotal, received: myCollectionTotal, due: Math.max(0, mySalesTotal - myCollectionTotal), sub: mySaleInvoices.length + " invoice" + (isMgrView ? ", isme meri " + money0(ownSales) : "") })),
+            React.createElement("div", { className: "hb o-target" },
+            !hasFullView && perms.targetAmount > 0 && (React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16 } },
             React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 } },
                 React.createElement("div", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700 } }, "Target Achievement"),
                 React.createElement("div", { style: { fontSize: 12, fontWeight: 800, color: COLORS.violet } },
@@ -1892,50 +2210,17 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
                 fmt(totals.sales),
                 " of \u20B9",
                 fmt(perms.targetAmount),
-                " target"))),
-        perms.isAdmin && React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 16, background: "linear-gradient(135deg,#1E293B,#334155)" } }, [
-            React.createElement("div", { key: "t", style: { color: "rgba(255,255,255,0.85)", fontSize: 11, fontWeight: 800, marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 } }, "\uD83D\uDC51 Admin Quick Access"),
-            React.createElement("div", { key: "g", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } }, [
-                React.createElement("button", { key: "att", onClick: onOpenAttendance, style: { padding: "10px", borderRadius: 10, border: "none", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 11.5, textAlign: "left" } }, "\uD83D\uDCCD Staff Attendance"),
-                React.createElement("button", { key: "act", onClick: onOpenManagementDashboard, style: { padding: "10px", borderRadius: 10, border: "none", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 11.5, textAlign: "left" } }, "\uD83D\uDCCB Daily Activity"),
-                React.createElement("button", { key: "leave", onClick: onOpenLeave, style: { padding: "10px", borderRadius: 10, border: "none", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 11.5, textAlign: "left" } }, "\uD83C\uDFD6\uFE0F Leave Approvals"),
-                React.createElement("button", { key: "notice", onClick: onOpenNotices, style: { padding: "10px", borderRadius: 10, border: "none", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 11.5, textAlign: "left" } }, "\uD83D\uDCE2 Send Notice"),
-                React.createElement("button", { key: "bizov", onClick: onOpenBusinessOverview, style: { padding: "10px", borderRadius: 10, border: "none", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 11.5, textAlign: "left" } }, "\uD83C\uDFE2 Business Overview"),
-                React.createElement("button", { key: "payroll", onClick: onOpenPayroll, style: { padding: "10px", borderRadius: 10, border: "none", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 11.5, textAlign: "left" } }, "\uD83D\uDCB0 Payroll"),
-            ]),
-            payrollSummary && payrollSummary.count > 0 && React.createElement("div", { key: "psum", style: { marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.15)", display: "flex", justifyContent: "space-between", fontSize: 11 } }, [
-                React.createElement("span", { key: "l", style: { color: "rgba(255,255,255,0.75)" } }, "Is mahine ka Payroll"),
-                React.createElement("span", { key: "v", className: "num", style: { color: "#fff", fontWeight: 700 } }, "\u20B9" + fmt(payrollSummary.total) + (payrollSummary.pending > 0.5 ? " (\u20B9" + fmt(payrollSummary.pending) + " pending)" : " \u2713 Paid")),
-            ]),
-        ]),
-        React.createElement(AttendanceWidget, { session: session, profile: profile }),
-        React.createElement(DailyGoalWidget, { session: session, perms: perms, invoices: invoices }),
-        React.createElement(MyDailyReportCard, { session: session }),
-        (overdueList.length > 0 || dueSoonList.length > 0) && React.createElement("button", { onClick: onOpenDue, style: { width: "100%", textAlign: "left", background: overdueList.length > 0 ? "#FDE7EB" : "#FEF3DD", border: "1px solid " + (overdueList.length > 0 ? "#F5B8C4" : "#FBE3B0"), borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12 } },
-            React.createElement("div", { style: { fontSize: 22 } }, overdueList.length > 0 ? "\u26A0\uFE0F" : "\u23F0"),
-            React.createElement("div", { style: { flex: 1 } },
-                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800, color: overdueList.length > 0 ? COLORS.rose : "#8A5A00" } },
-                    overdueList.length > 0 ? `${overdueList.length} payment${overdueList.length > 1 ? "s" : ""} overdue!` : `${dueSoonList.length} payment${dueSoonList.length > 1 ? "s" : ""} due soon`),
-                React.createElement("div", { style: { fontSize: 11, color: COLORS.muted, marginTop: 1 } }, "Tap to see details and follow up")),
-            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192")),
-        (perms.isAdmin || perms.canViewPurchases) && lowStockCount > 0 && React.createElement("button", { onClick: onOpenLowStock, style: { width: "100%", textAlign: "left", background: "#FEF3DD", border: "1px solid #FBE3B0", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12 } },
-            React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCE6"),
-            React.createElement("div", { style: { flex: 1 } },
-                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800, color: "#8A5A00" } }, `${lowStockCount} item${lowStockCount > 1 ? "s" : ""} low ya out of stock`),
-                React.createElement("div", { style: { fontSize: 11, color: COLORS.muted, marginTop: 1 } }, "Tap to see which items need restocking")),
-            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192")),
-        React.createElement("button", { onClick: onCreate, style: { width: "100%", background: "linear-gradient(120deg, #4F46E5, #7C3AED)", color: "#fff", border: "none", borderRadius: 16, padding: "16px", fontSize: 15, fontWeight: 700, fontFamily: "'Sora', sans-serif", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 12, boxShadow: "0 4px 14px rgba(124,58,237,0.35)" } },
-            React.createElement(Icon, { size: 17 }, "\u2795"),
-            " New Document"),
-        canUse(perms, "leads", true) && React.createElement("button", { onClick: onOpenLeads, style: { width: "100%", background: "linear-gradient(120deg, #F59E0B, #EA580C)", color: "#fff", border: "none", borderRadius: 16, padding: "14px", fontSize: 14, fontWeight: 700, fontFamily: "'Sora', sans-serif", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 20, boxShadow: "0 4px 14px rgba(245,158,11,0.3)" } },
-            React.createElement(Icon, { size: 16 }, "\uD83C\uDFAF"),
-            " Leads & Follow-up"),
-        (showGraspionLink || showRoutixLink) && React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 20 } }, [
-            showGraspionLink && React.createElement("button", { key: "g", onClick: () => openExternalApp("graspion", "https://graspion.in/admin.html"), style: { flex: 1, padding: "12px", borderRadius: 14, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.ink, fontWeight: 700, fontSize: 12.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 } }, [React.createElement(Icon, { key: "i", size: 15 }, "\uD83D\uDED2"), " Graspion Kholein"]),
-            showRoutixLink && React.createElement("button", { key: "r", onClick: () => openExternalApp("routix", "https://graspion.in/routix.html"), style: { flex: 1, padding: "12px", borderRadius: 14, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.ink, fontWeight: 700, fontSize: 12.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 } }, [React.createElement(Icon, { key: "i", size: 15 }, "\uD83C\uDFCD\uFE0F"), " Routix Kholein"]),
-        ]),
-        React.createElement("div", { style: { fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: 15, marginBottom: 10 } }, "Documents"),
-        React.createElement("div", { className: "home-folder-grid", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 20 } },
+                " target")))),
+            React.createElement("div", { className: "hb o-act" },
+            React.createElement("div", { className: "act-row" },
+                canMake && React.createElement("button", { className: "act-new", onClick: onCreate }, React.createElement(LineIcon, { name: "plus", size: 18 }), "Naya bill"),
+                canUse(perms, "leads", true) && React.createElement("button", { className: "act-lead", onClick: onOpenLeads }, React.createElement(LineIcon, { name: "leads", size: 18 }), "Leads"))),
+            React.createElement("div", { className: "hb o-mine" },
+            React.createElement("div", { className: "sec-t" }, "Aapke kaam ke"),
+            React.createElement("div", { className: "tiles mine" }, topScreens.map((t, k) => React.createElement(FolderButton, { key: t[2], icon: t[1], label: t[0], color: TILE_COL[k % 4][0], bg: TILE_COL[k % 4][1], onClick: () => onGo(t[2]) })))),
+            React.createElement("div", { className: "hb o-docs" },
+            React.createElement("div", { className: "sec-t" }, "Documents"),
+            React.createElement("div", { className: "home-folder-grid tiles" },
             canDoc(perms, "sale", "read") && React.createElement(FolderButton, { icon: "\uD83E\uDDFE", label: "Sale Invoices", color: DOC_META.sale.color, bg: DOC_META.sale.tint, onClick: () => onOpenFolder("sale") }),
             canDoc(perms, "quotation", "read") && React.createElement(FolderButton, { icon: "\uD83D\uDCCB", label: "Quotations", color: DOC_META.quotation.color, bg: DOC_META.quotation.tint, onClick: onOpenQuotations }),
             canDoc(perms, "proforma", "read") && React.createElement(FolderButton, { icon: "\uD83D\uDCC4", label: "Proforma Invoice", color: DOC_META.proforma.color, bg: DOC_META.proforma.tint, onClick: () => onOpenFolder("proforma") }),
@@ -1943,17 +2228,19 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             canDoc(perms, "purchase", "read") && (React.createElement(FolderButton, { icon: "\uD83D\uDCE6", label: "Purchase Bills", color: DOC_META.purchase.color, bg: DOC_META.purchase.tint, onClick: () => onOpenFolder("purchase") })),
             canDoc(perms, "credit_note", "read") && (React.createElement(FolderButton, { icon: "\u21A9\uFE0F", label: "Credit Notes", color: DOC_META.credit_note.color, bg: DOC_META.credit_note.tint, onClick: () => onOpenFolder("credit_note") })),
             canDoc(perms, "debit_note", "read") && (React.createElement(FolderButton, { icon: "\u21AA\uFE0F", label: "Debit Notes", color: DOC_META.debit_note.color, bg: DOC_META.debit_note.tint, onClick: () => onOpenFolder("debit_note") })),
-            canDoc(perms, "purchase_order", "read") && (React.createElement(FolderButton, { icon: "\uD83D\uDCDD", label: "Purchase Orders", color: DOC_META.purchase_order.color, bg: DOC_META.purchase_order.tint, onClick: () => onOpenFolder("purchase_order") }))),
-        (perms.canViewPurchases || perms.isAdmin) && (React.createElement(React.Fragment, null,
-            React.createElement("div", { style: { fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: 15, marginBottom: 10 } }, "Business Tools"),
-            React.createElement("div", { className: "home-folder-grid", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 20 } },
+            canDoc(perms, "purchase_order", "read") && (React.createElement(FolderButton, { icon: "\uD83D\uDCDD", label: "Purchase Orders", color: DOC_META.purchase_order.color, bg: DOC_META.purchase_order.tint, onClick: () => onOpenFolder("purchase_order") })))),
+            React.createElement("div", { className: "hb o-tools" },
+            (perms.canViewPurchases || perms.isAdmin) && (React.createElement(React.Fragment, null,
+            React.createElement("div", { className: "sec-t" }, "Paisa aur team"),
+            React.createElement("div", { className: "home-folder-grid tiles" },
                 canUse(perms, "expenses", perms.canViewPurchases) && React.createElement(FolderButton, { icon: "\uD83D\uDCB8", label: "Expenses", color: "#DC2626", bg: "#FEE2E2", onClick: onOpenExpenses }),
                 canUse(perms, "cashbook", perms.canConfirmPayments) && React.createElement(FolderButton, { icon: "\uD83D\uDCB3", label: "Cash/Bank Book", color: "#0369A1", bg: "#E0F2FE", onClick: onOpenCashBook }),
                 canUse(perms, "payroll", perms.designation === "Accountant") && React.createElement(FolderButton, { icon: "\uD83D\uDCB0", label: "Payroll & Incentives", color: "#0D9488", bg: "#CCFBF1", onClick: onOpenPayroll }),
-                (!perms.isAdmin && canUse(perms, "business_overview", perms.designation === "Accountant")) && React.createElement(FolderButton, { icon: "\uD83C\uDFE2", label: "Business Overview", color: "#7C3AED", bg: "#F1ECFE", onClick: onOpenBusinessOverview }),
-                canUse(perms, "staff_attendance", perms.canConfirmPayments) && React.createElement(FolderButton, { icon: "\uD83D\uDCCD", label: "Attendance", color: "#DB2777", bg: "#FCE7F3", onClick: onOpenAttendance })))),
-        React.createElement("div", { style: { fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: 15, marginBottom: 10 } }, "Company"),
-        React.createElement("div", { className: "home-folder-grid", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 20 } },
+                canUse(perms, "business_overview", perms.designation === "Accountant") && React.createElement(FolderButton, { icon: "\uD83C\uDFE2", label: "Business Overview", color: "#7C3AED", bg: "#F1ECFE", onClick: onOpenBusinessOverview }),
+                canUse(perms, "staff_attendance", perms.canConfirmPayments) && React.createElement(FolderButton, { icon: "\uD83D\uDCCD", label: "Attendance", color: "#DB2777", bg: "#FCE7F3", onClick: onOpenAttendance }))))),
+            React.createElement("div", { className: "hb o-comp" },
+            React.createElement("div", { className: "sec-t" }, "Company"),
+            React.createElement("div", { className: "home-folder-grid tiles" },
             React.createElement(FolderButton, { icon: "\uD83D\uDCD6", label: "Staff Guidelines", color: "#7C3AED", bg: "#F1ECFE", onClick: onOpenGuidelines }),
             React.createElement(FolderButton, { icon: "\uD83D\uDCE2", label: "Notices", color: "#EA580C", bg: "#FFEDD5", onClick: onOpenNotices, badge: unread.length }),
             React.createElement(FolderButton, { icon: "\uD83C\uDFC6", label: "My Performance", color: "#7C3AED", bg: "#F1ECFE", onClick: onOpenMyPerformance }),
@@ -1964,18 +2251,54 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             canUse(perms, "service_tickets", true) && React.createElement(FolderButton, { icon: "\uD83D\uDD27", label: "Service Tickets", color: "#0891B2", bg: "#CFFAFE", onClick: onOpenServiceTickets }),
             React.createElement(FolderButton, { icon: "\uD83C\uDFD6\uFE0F", label: "Leave", color: "#DB2777", bg: "#FCE7F3", onClick: onOpenLeave }),
             React.createElement(FolderButton, { icon: "\uD83C\uDF89", label: "Holidays", color: "#DB2777", bg: "#FCE7F3", onClick: onOpenHolidays }),
-            React.createElement(FolderButton, { icon: "\uD83D\uDCC1", label: "My Documents", color: "#7C3AED", bg: "#F1ECFE", onClick: onOpenMyDocuments })),
-        React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 } },
+            React.createElement(FolderButton, { icon: "\uD83D\uDCC1", label: "My Documents", color: "#7C3AED", bg: "#F1ECFE", onClick: onOpenMyDocuments }))),
+            React.createElement("div", { className: "hb o-recent" },
+            React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 } },
             React.createElement("div", { style: { fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: 15 } }, "Recent"),
             invoices.length > 0 && React.createElement("button", { onClick: onView, style: { background: "none", border: "none", color: COLORS.violet, fontWeight: 700, fontSize: 13 } }, "View all")),
-        recent.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, "Is FY mein koi document nahi hai.")) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, recent.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, onClick: () => onOpen(inv.id) })))))));
+            recent.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, "Is FY mein koi document nahi hai.")) : isDesk ? React.createElement(DocTable, { list: recent, onOpen: onOpen }) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, recent.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, onClick: () => onOpen(inv.id) }))))))),
+        React.createElement("div", { className: "h-side" },
+            React.createElement("div", { className: "hb o-notice" },
+            unread.length > 0 && React.createElement("button", { onClick: onOpenNotices, style: { width: "100%", textAlign: "left", background: "#FFEDD5", border: "1px solid #FBCFA0", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, color: COLORS.ink } },
+            React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCE2"),
+            React.createElement("div", { style: { flex: 1, minWidth: 0 } },
+                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800, color: "#9A3412" } }, unread.length + " naya notice"),
+                React.createElement("div", { style: { fontSize: 12, marginTop: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, unread[0].title)),
+            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192"))),
+            React.createElement("div", { className: "hb o-due" },
+            (overdueList.length > 0 || dueSoonList.length > 0) && React.createElement("button", { onClick: onOpenDue, style: { width: "100%", textAlign: "left", background: overdueList.length > 0 ? "#FDE7EB" : "#FEF3DD", border: "1px solid " + (overdueList.length > 0 ? "#F5B8C4" : "#FBE3B0"), borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12 } },
+            React.createElement("div", { style: { fontSize: 22 } }, overdueList.length > 0 ? "\u26A0\uFE0F" : "\u23F0"),
+            React.createElement("div", { style: { flex: 1 } },
+                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800, color: overdueList.length > 0 ? COLORS.rose : "#8A5A00" } },
+                    overdueList.length > 0 ? `${overdueList.length} payment${overdueList.length > 1 ? "s" : ""} overdue!` : `${dueSoonList.length} payment${dueSoonList.length > 1 ? "s" : ""} due soon`),
+                React.createElement("div", { style: { fontSize: 11, color: COLORS.muted, marginTop: 1 } }, "Tap to see details and follow up")),
+            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192"))),
+            React.createElement("div", { className: "hb o-ps" },
+            perms.isAdmin && React.createElement(PSAssistant, { key: "ps", session: session, perms: perms, profile: profile, itemCatalog: itemCatalog, mode: "compact", onOpenFull: onOpenBusinessOverview, onGo: onGo, onRemind: onRemind }),
+            !perms.isAdmin && React.createElement(DailyMessageCard, { session: session, perms: perms, profile: profile, invoices: invoices, pendingEcomCount: pendingEcomCount, lowStockCount: lowStockCount })),
+            React.createElement("div", { className: "hb o-att" },
+            React.createElement(AttendanceWidget, { session: session, profile: profile })),
+            React.createElement("div", { className: "hb o-goal" },
+            React.createElement(DailyGoalWidget, { session: session, perms: perms, invoices: invoices })),
+            React.createElement("div", { className: "hb o-report" },
+            React.createElement(MyDailyReportCard, { session: session })),
+            React.createElement("div", { className: "hb o-low" },
+            (perms.isAdmin || perms.canViewPurchases) && lowStockCount > 0 && React.createElement("button", { onClick: onOpenLowStock, style: { width: "100%", textAlign: "left", background: "#FEF3DD", border: "1px solid #FBE3B0", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12 } },
+            React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCE6"),
+            React.createElement("div", { style: { flex: 1 } },
+                React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800, color: "#8A5A00" } }, `${lowStockCount} item${lowStockCount > 1 ? "s" : ""} low ya out of stock`),
+                React.createElement("div", { style: { fontSize: 11, color: COLORS.muted, marginTop: 1 } }, "Tap to see which items need restocking")),
+            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192"))),
+            React.createElement("div", { className: "hb o-ext" },
+            (showGraspionLink || showRoutixLink) && React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 20 } }, [
+            showGraspionLink && React.createElement("button", { key: "g", onClick: () => openExternalApp("graspion", "https://graspion.in/admin.html"), style: { flex: 1, padding: "12px", borderRadius: 14, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.ink, fontWeight: 700, fontSize: 12.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 } }, [React.createElement(Icon, { key: "i", size: 15 }, "\uD83D\uDED2"), " Graspion Kholein"]),
+            showRoutixLink && React.createElement("button", { key: "r", onClick: () => openExternalApp("routix", "https://graspion.in/routix.html"), style: { flex: 1, padding: "12px", borderRadius: 14, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.ink, fontWeight: 700, fontSize: 12.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 } }, [React.createElement(Icon, { key: "i", size: 15 }, "\uD83C\uDFCD\uFE0F"), " Routix Kholein"]),
+        ])))));
 }
 function FolderButton({ icon, label, color, bg, onClick, badge }) {
-    return (React.createElement("button", { onClick: onClick, className: "card", style: { padding: "14px 12px", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, border: "none", cursor: "pointer", position: "relative" } },
-        !!badge && React.createElement("div", { style: { position: "absolute", top: 8, right: 8, minWidth: 18, height: 18, borderRadius: 9, background: COLORS.rose, color: "#fff", fontSize: 10, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 5px" } }, badge),
-        React.createElement("div", { style: { width: 38, height: 38, borderRadius: 11, background: bg, color, display: "flex", alignItems: "center", justifyContent: "center" } },
-            React.createElement(Icon, { size: 19 }, icon)),
-        React.createElement("div", { style: { fontSize: 12.5, fontWeight: 700, color: COLORS.ink, textAlign: "left" } }, label)));
+    return React.createElement("button", { onClick: onClick, className: "tile" },
+        React.createElement("span", { className: "tile-i", style: { background: bg, color } }, React.createElement(Icon, { size: 22 }, icon)),
+        !!badge && React.createElement("span", { className: "tile-b" }, badge), label);
 }
 function InvoiceRow({ inv, onDelete, onClick, staffNames }) {
     const meta = DOC_META[inv.docType];
@@ -1998,9 +2321,8 @@ function InvoiceRow({ inv, onDelete, onClick, staffNames }) {
                     (staffNames && staffNames[inv.createdBy]) || inv.createdBy.split("@")[0]))),
         React.createElement("div", { style: { textAlign: "right" } },
             React.createElement("div", { className: "num", style: { fontWeight: 700, fontSize: 14.5 } },
-                "\u20B9",
-                fmt(inv.total)),
-            React.createElement("div", { style: { display: "inline-block", marginTop: 3, fontSize: 9.5, fontWeight: 700, color: sMeta.color, background: sMeta.tint, borderRadius: 6, padding: "1.5px 7px" } }, status)),
+                money0(inv.total)),
+            React.createElement("div", { style: { display: "inline-block", marginTop: 3, fontSize: 10.5, fontWeight: 700, color: sMeta.color, background: sMeta.tint, borderRadius: 6, padding: "1.5px 7px" } }, status)),
         onDelete && (React.createElement("button", { onClick: (e) => { e.stopPropagation(); onDelete(inv.id); }, style: { background: "none", border: "none", color: "#D8A9B4", padding: 4 } },
             React.createElement(Icon, { size: 16 }, "\uD83D\uDDD1\uFE0F")))));
 }
@@ -2119,16 +2441,21 @@ function CreateInvoice({ parties, invoices, profile, existing, perms, itemCatalo
     const inputStyle = { width: "100%", padding: "9px 10px", borderRadius: 9, border: "1px solid " + COLORS.border, fontSize: 13.5, outline: "none" };
     return (React.createElement("div", null,
         React.createElement(SubHeader, { title: isEdit ? "Edit Document" : "New Document", onBack: onBack }),
-        React.createElement("div", { style: { padding: "0 16px" } },
-            React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 } }, availableDocTypes.map(([key, meta]) => (React.createElement("button", { key: key, onClick: () => setDocType(key), style: { flex: "1 1 30%", minWidth: 90, padding: "9px 4px", borderRadius: 11, border: docType === key ? "none" : "1px solid " + COLORS.border, background: docType === key ? meta.color : "#fff", color: docType === key ? "#fff" : COLORS.ink, fontWeight: 700, fontSize: 12 } }, meta.short)))),
-            oldDraft && React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, background: "#F1ECFE" } },
+        React.createElement("div", { className: "ci", style: { padding: "0 16px" } },
+            React.createElement("div", { className: "ci-l" },
+            React.createElement("div", { className: "ci-1" },
+                oldDraft && React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, background: "#F1ECFE" } },
                 React.createElement("div", { style: { fontSize: 13.5, fontWeight: 800 } }, "Adhura bill mila: " + (oldDraft.data.party || "bina naam")),
                 React.createElement("div", { style: { fontSize: 11.5, color: COLORS.muted, margin: "2px 0 10px" } }, new Date(oldDraft.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + " ko yahin chhoota tha."),
                 React.createElement("div", { style: { display: "flex", gap: 8 } },
                     React.createElement("button", { onClick: restoreDraft, style: { flex: 1, padding: 11, borderRadius: 10, border: "none", background: COLORS.indigo, color: "#fff", fontWeight: 700, fontSize: 13 } }, "Wapas laayein"),
-                    React.createElement("button", { onClick: () => { clearDraft(session); setOldDraft(null); }, style: { flex: 1, padding: 11, borderRadius: 10, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.ink, fontWeight: 700, fontSize: 13 } }, "Hatayein"))),
-            existing && existing.fromQuick && React.createElement("div", { className: "card", style: { padding: 13, marginBottom: 14, background: "#FEF3DD", border: "1px solid #FBE3B0", fontSize: 12.5, color: "#8A5A00", fontWeight: 600 } }, "Aapke likhe/bole hue se bhara gaya hai. Naam, ginti, rate aur GST jaanch lein, phir Save karein."),
-            overCreditLimit && React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, background: "#FDE7EB", border: "1px solid #F5B8C4" } },
+                    React.createElement("button", { onClick: () => { clearDraft(session); setOldDraft(null); }, style: { flex: 1, padding: 11, borderRadius: 10, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.ink, fontWeight: 700, fontSize: 13 } }, "Hatayein")))),
+            React.createElement("div", { className: "ci-1" },
+                React.createElement("div", { className: "types" }, availableDocTypes.map(([key, meta]) => (React.createElement("button", { key: key, onClick: () => setDocType(key), style: { flex: "1 1 30%", minWidth: 90, padding: "9px 4px", borderRadius: 11, border: docType === key ? "none" : "1px solid " + COLORS.border, background: docType === key ? meta.color : "#fff", color: docType === key ? "#fff" : COLORS.ink, fontWeight: 700, fontSize: 12 } }, meta.short))))),
+            React.createElement("div", { className: "ci-1" },
+                existing && existing.fromQuick && React.createElement("div", { className: "card", style: { padding: 13, marginBottom: 14, background: "#FEF3DD", border: "1px solid #FBE3B0", fontSize: 12.5, color: "#8A5A00", fontWeight: 600 } }, "Aapke likhe/bole hue se bhara gaya hai. Naam, ginti, rate aur GST jaanch lein, phir Save karein.")),
+            React.createElement("div", { className: "ci-2" },
+                overCreditLimit && React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, background: "#FDE7EB", border: "1px solid #F5B8C4" } },
                 React.createElement("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 } },
                     React.createElement(Icon, { size: 16 }, "\u26A0\uFE0F"),
                     React.createElement("div", null,
@@ -2139,34 +2466,20 @@ function CreateInvoice({ parties, invoices, profile, existing, perms, itemCatalo
                             fmt(creditLimit),
                             " hai, is invoice ke baad total outstanding \u20B9",
                             fmt(projectedBalance),
-                            " ho jaएga.")))),
-            canAssignStaff && staffList.length > 0 && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
-                React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Assign performance credit to"),
-                React.createElement("select", { value: assignedStaff, onChange: (e) => setAssignedStaff(e.target.value), style: inputStyle },
-                    session && React.createElement("option", { value: session.user.email }, "Myself (", ((staffList.find((s) => s.email === session.user.email) || {}).full_name) || session.user.email.split("@")[0], ")"),
-                    staffList.filter((s) => !session || s.email !== session.user.email).map((s) => (React.createElement("option", { key: s.id, value: s.email }, s.full_name || s.email.split("@")[0], " \u2014 ", s.designation || "Staff")))),
-                React.createElement("div", { style: { fontSize: 10.5, color: "#B4AFD6", marginTop: 6 } }, "Ye bill kisi bhi staff ke bajaye jis staff ne party deal ki hai uske performance mein count hoga.")),
-            docType === "purchase" && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                            " ho jaएga."))))),
+            React.createElement("div", { className: "ci-2" },
+                docType === "purchase" && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Vendor's Bill/Invoice No. (unka apna number)"),
                 React.createElement("input", { value: vendorBillNo, onChange: (e) => setVendorBillNo(e.target.value), placeholder: "e.g. INV-2026-045 (jo vendor ke bill par likha hai)", style: inputStyle }),
-                React.createElement("div", { style: { fontSize: 10.5, color: "#B4AFD6", marginTop: 6 } }, "Hamara apna PUR-XXXX number bhi record hoga, ye alag se vendor ke original bill number ke liye hai.")),
-            (docType === "credit_note" || docType === "debit_note") && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                React.createElement("div", { style: { fontSize: 10.5, color: "#7A7690", marginTop: 6 } }, "Hamara apna PUR-XXXX number bhi record hoga, ye alag se vendor ke original bill number ke liye hai."))),
+            React.createElement("div", { className: "ci-2" },
+                (docType === "credit_note" || docType === "debit_note") && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Against Invoice # (optional)"),
                 React.createElement("input", { value: refInvoice, onChange: (e) => setRefInvoice(e.target.value), placeholder: "e.g. INV-0002 dated 27 Jul 2026", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 10 }) }),
                 React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, `Reason for ${docType === "credit_note" ? "Credit" : "Debit"} Note`),
-                React.createElement("textarea", { value: reason, onChange: (e) => setReason(e.target.value), rows: 2, placeholder: docType === "credit_note" ? "e.g. Goods returned, price reduction, discount" : "e.g. Goods returned under online order, shortfall recovery, additional charges", style: Object.assign(Object.assign({}, inputStyle), { resize: "vertical" }) })),
-            React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
-                React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 8 } },
-                    React.createElement("div", { style: { flex: 1 } },
-                        React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Date"),
-                        React.createElement("input", { type: "date", value: date, onChange: (e) => setDate(e.target.value), style: inputStyle })),
-                    FINANCIAL_DOC_TYPES.includes(docType) && (React.createElement("div", { style: { flex: 1 } },
-                        React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Due date (optional)"),
-                        React.createElement("input", { type: "date", value: dueDate, onChange: (e) => setDueDate(e.target.value), style: inputStyle })))),
-                React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Place of Supply"),
-                React.createElement("input", { list: "states-list", value: placeOfSupply, onChange: (e) => setPlaceOfSupply(e.target.value), placeholder: "e.g. Uttar Pradesh", style: inputStyle }),
-                React.createElement("datalist", { id: "states-list" }, STATES.map((s) => (React.createElement("option", { key: s, value: s }))))),
-            React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                React.createElement("textarea", { value: reason, onChange: (e) => setReason(e.target.value), rows: 2, placeholder: docType === "credit_note" ? "e.g. Goods returned, price reduction, discount" : "e.g. Goods returned under online order, shortfall recovery, additional charges", style: Object.assign(Object.assign({}, inputStyle), { resize: "vertical" }) }))),
+            React.createElement("div", { className: "ci-3" },
+                React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("label", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, marginBottom: 6, display: "block" } },
                     docType === "purchase" ? "Vendor" : "Customer",
                     " name"),
@@ -2179,8 +2492,9 @@ function CreateInvoice({ parties, invoices, profile, existing, perms, itemCatalo
                 React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 7, marginTop: 10, fontSize: 12.5, color: COLORS.muted, cursor: "pointer" } },
                     React.createElement("input", { type: "checkbox", checked: shipToSame, onChange: (e) => setShipToSame(e.target.checked) }),
                     " Shipping address same as billing"),
-                !shipToSame && (React.createElement("textarea", { value: shippingAddress, onChange: (e) => setShippingAddress(e.target.value), rows: 2, placeholder: "Shipping address", style: Object.assign(Object.assign({}, inputStyle), { marginTop: 8, resize: "vertical" }) }))),
-            React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                !shipToSame && (React.createElement("textarea", { value: shippingAddress, onChange: (e) => setShippingAddress(e.target.value), rows: 2, placeholder: "Shipping address", style: Object.assign(Object.assign({}, inputStyle), { marginTop: 8, resize: "vertical" }) })))),
+            React.createElement("div", { className: "ci-4" },
+                React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("div", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, marginBottom: 10 } }, "ITEMS"),
                 lastBill && React.createElement("button", { onClick: () => setItems(lastBill.items.map((it) => Object.assign({ gst: 18, unit: "NOS" }, it, { id: uid() }))), style: { width: "100%", textAlign: "left", marginBottom: 12, padding: "11px 12px", borderRadius: 10, border: "1px solid " + COLORS.violet, background: "#F1ECFE", color: COLORS.violet, fontWeight: 700, fontSize: 12.5 } }, "\uD83D\uDD01 Pichhle bill jaise items bharein (" + lastBill.invoiceNo + ", " + lastBill.items.length + " item)"),
                 React.createElement("datalist", { id: "item-catalog-list" }, itemCatalog.map((c) => (React.createElement("option", { key: c.key, value: c.name })))),
@@ -2248,16 +2562,51 @@ function CreateInvoice({ parties, invoices, profile, existing, perms, itemCatalo
                 })),
                 React.createElement("button", { onClick: addItem, style: { marginTop: 12, background: "#F1ECFE", border: "1px dashed " + COLORS.violet, color: COLORS.violet, borderRadius: 9, padding: "8px 12px", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 6 } },
                     React.createElement(Icon, { size: 13 }, "\u2795"),
-                    " Add item")),
-            isInterstate && (React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, background: "#FEF3DD", border: "1px solid #FBE3B0", display: "flex", alignItems: "center", gap: 8 } },
+                    " Add item"))),
+            React.createElement("div", { className: "ci-5" },
+                isInterstate && (React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, background: "#FEF3DD", border: "1px solid #FBE3B0", display: "flex", alignItems: "center", gap: 8 } },
                 React.createElement(Icon, { size: 16 }, "\u2139\uFE0F"),
                 React.createElement("div", { style: { fontSize: 12, color: "#8A5A00" } },
                     "Place of Supply aapke business state (",
                     profile.state,
                     ") se alag hai \u2014 ",
                     React.createElement("b", null, "IGST"),
-                    " lagega (CGST/SGST ki jagah)."))),
-            React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                    " lagega (CGST/SGST ki jagah).")))),
+            React.createElement("div", { className: "ci-8" },
+                React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                React.createElement("label", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, marginBottom: 6, display: "block" } }, "Notes (optional)"),
+                React.createElement("textarea", { value: notes, onChange: (e) => setNotes(e.target.value), rows: 2, placeholder: "Any note specific to this document", style: Object.assign(Object.assign({}, inputStyle), { resize: "vertical" }) }),
+                React.createElement("div", { style: { fontSize: 11, color: "#7A7690", marginTop: 6 } }, "Terms & Conditions apne aap Business tab se add ho jayenge."))),
+            React.createElement("div", { className: "ci-9" },
+                React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                React.createElement("button", { onClick: () => setShowExtras(!showExtras), style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", background: "none", border: "none", padding: 0 } },
+                    React.createElement("span", { style: { fontSize: 13, fontWeight: 700, color: COLORS.ink } }, "Additional Details (optional)"),
+                    React.createElement(Icon, { size: 14, style: { color: COLORS.muted } }, showExtras ? "\u25B4" : "\u25BE")),
+                showExtras && React.createElement("div", { style: { marginTop: 14 } },
+                    [
+                        ["deliveryNote", "Delivery Note"], ["paymentTerms", "Mode / Terms of Payment"],
+                        ["refNo", "Reference No."], ["refDate", "Reference Date"],
+                        ["buyerOrderNo", "Buyer's Order No."], ["buyerOrderDate", "Buyer's Order Date"],
+                        ["dispatchDocNo", "Dispatch Doc No."], ["dispatchedThrough", "Dispatched Through"],
+                        ["destination", "Destination"], ["termsOfDelivery", "Terms of Delivery"],
+                    ].map(([key, label]) => (React.createElement("div", { key: key, style: { marginBottom: 10 } },
+                        React.createElement("label", { style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, label),
+                        React.createElement("input", { value: extras[key] || "", onChange: setExtra(key), style: inputStyle })))))))),
+            React.createElement("div", { className: "ci-r" },
+            React.createElement("div", { className: "ci-6" },
+                React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 8 } },
+                    React.createElement("div", { style: { flex: 1 } },
+                        React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Date"),
+                        React.createElement("input", { type: "date", value: date, onChange: (e) => setDate(e.target.value), style: inputStyle })),
+                    FINANCIAL_DOC_TYPES.includes(docType) && (React.createElement("div", { style: { flex: 1 } },
+                        React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Due date (optional)"),
+                        React.createElement("input", { type: "date", value: dueDate, onChange: (e) => setDueDate(e.target.value), style: inputStyle })))),
+                React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Place of Supply"),
+                React.createElement("input", { list: "states-list", value: placeOfSupply, onChange: (e) => setPlaceOfSupply(e.target.value), placeholder: "e.g. Uttar Pradesh", style: inputStyle }),
+                React.createElement("datalist", { id: "states-list" }, STATES.map((s) => (React.createElement("option", { key: s, value: s })))))),
+            React.createElement("div", { className: "ci-7" },
+                React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 } },
                     React.createElement("span", { style: { fontSize: 13.5, color: COLORS.muted } }, "Amount"),
                     React.createElement("span", { className: "num", style: { fontSize: 13.5 } },
@@ -2314,31 +2663,25 @@ function CreateInvoice({ parties, invoices, profile, existing, perms, itemCatalo
                             fmt(total)),
                         React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
                             React.createElement("span", { style: { fontSize: 13.5, color: COLORS.muted } }, docType === "sale" ? "Date received" : "Date paid"),
-                            React.createElement("input", { type: "date", value: paymentDate, onChange: (e) => setPaymentDate(e.target.value), style: { padding: "6px 8px", borderRadius: 8, border: "1px solid " + COLORS.border, fontSize: 13 } }))))))),
-            React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
-                React.createElement("label", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, marginBottom: 6, display: "block" } }, "Notes (optional)"),
-                React.createElement("textarea", { value: notes, onChange: (e) => setNotes(e.target.value), rows: 2, placeholder: "Any note specific to this document", style: Object.assign(Object.assign({}, inputStyle), { resize: "vertical" }) }),
-                React.createElement("div", { style: { fontSize: 11, color: "#B4AFD6", marginTop: 6 } }, "Terms & Conditions apne aap Business tab se add ho jayenge.")),
-            React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
-                React.createElement("button", { onClick: () => setShowExtras(!showExtras), style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", background: "none", border: "none", padding: 0 } },
-                    React.createElement("span", { style: { fontSize: 13, fontWeight: 700, color: COLORS.ink } }, "Additional Details (optional)"),
-                    React.createElement(Icon, { size: 14, style: { color: COLORS.muted } }, showExtras ? "\u25B4" : "\u25BE")),
-                showExtras && React.createElement("div", { style: { marginTop: 14 } },
-                    [
-                        ["deliveryNote", "Delivery Note"], ["paymentTerms", "Mode / Terms of Payment"],
-                        ["refNo", "Reference No."], ["refDate", "Reference Date"],
-                        ["buyerOrderNo", "Buyer's Order No."], ["buyerOrderDate", "Buyer's Order Date"],
-                        ["dispatchDocNo", "Dispatch Doc No."], ["dispatchedThrough", "Dispatched Through"],
-                        ["destination", "Destination"], ["termsOfDelivery", "Terms of Delivery"],
-                    ].map(([key, label]) => (React.createElement("div", { key: key, style: { marginBottom: 10 } },
-                        React.createElement("label", { style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, label),
-                        React.createElement("input", { value: extras[key] || "", onChange: setExtra(key), style: inputStyle })))))),
-            React.createElement("button", { disabled: !canSave, onClick: handleSave, style: { width: "100%", padding: "15px", borderRadius: 16, border: "none", background: canSave ? "linear-gradient(120deg, #4F46E5, #7C3AED)" : "#D6D2EE", color: "#fff", fontWeight: 700, fontFamily: "'Sora', sans-serif", fontSize: 15, marginBottom: 8, boxShadow: canSave ? "0 4px 14px rgba(124,58,237,0.35)" : "none" } },
+                            React.createElement("input", { type: "date", value: paymentDate, onChange: (e) => setPaymentDate(e.target.value), style: { padding: "6px 8px", borderRadius: 8, border: "1px solid " + COLORS.border, fontSize: 13 } })))))))),
+            React.createElement("div", { className: "ci-8" },
+                canAssignStaff && staffList.length > 0 && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
+                React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Assign performance credit to"),
+                React.createElement("select", { value: assignedStaff, onChange: (e) => setAssignedStaff(e.target.value), style: inputStyle },
+                    session && React.createElement("option", { value: session.user.email }, "Myself (", ((staffList.find((s) => s.email === session.user.email) || {}).full_name) || session.user.email.split("@")[0], ")"),
+                    staffList.filter((s) => !session || s.email !== session.user.email).map((s) => (React.createElement("option", { key: s.id, value: s.email }, s.full_name || s.email.split("@")[0], " \u2014 ", s.designation || "Staff")))),
+                React.createElement("div", { style: { fontSize: 10.5, color: "#7A7690", marginTop: 6 } }, "Ye bill kisi bhi staff ke bajaye jis staff ne party deal ki hai uske performance mein count hoga."))),
+            React.createElement("div", { className: "ci-9" },
+                React.createElement("button", { disabled: !canSave, onClick: handleSave, className: "ci-save", style: { width: "100%", padding: "15px", borderRadius: 16, border: "none", background: canSave ? "linear-gradient(120deg, #4F46E5, #7C3AED)" : "#D6D2EE", color: "#fff", fontWeight: 700, fontFamily: "'Sora', sans-serif", fontSize: 15, marginBottom: 8, boxShadow: canSave ? "0 4px 14px rgba(124,58,237,0.35)" : "none" } },
                 isEdit ? "Update" : "Save",
                 " ",
-                DOC_META[docType].label))));
+                DOC_META[docType].label))),
+            React.createElement("div", { className: "save-bar no-print" },
+                React.createElement("div", null, React.createElement("small", null, "Kul rakam"), React.createElement("b", null, money0(total))),
+                React.createElement("button", { disabled: !canSave, onClick: handleSave }, isEdit ? "Badlav save karein" : "Save karein")))));
 }
 function InvoiceList({ invoices, fy, fyOptions, setFy, initialFilter, onBack, onDelete, canModify, onOpen, staffNames }) {
+    const isDesk = useDesktop();
     const [docFilter, setDocFilter] = useState(initialFilter || "all");
     const [q, setQ] = useState("");
     const filtered = (q.trim() ? searchInvoices(invoices, q, staffNames) : invoices.filter((i) => getFY(i.date) === fy)).filter((i) => (docFilter === "all" || i.docType === docFilter));
@@ -2352,7 +2695,7 @@ function InvoiceList({ invoices, fy, fyOptions, setFy, initialFilter, onBack, on
                     background: docFilter === key ? COLORS.violet : "#fff", color: docFilter === key ? "#fff" : COLORS.muted,
                     fontWeight: 700, fontSize: 12, whiteSpace: "nowrap", flexShrink: 0,
                 } }, label)))),
-            filtered.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, q.trim() ? "Is khoj se koi bill nahi mila." : "Is FY mein koi document nahi mila.")) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, filtered.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, onDelete: (!canModify || canModify(inv)) ? onDelete : undefined, staffNames: staffNames, onClick: () => onOpen(inv.id) }))))))));
+            filtered.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, q.trim() ? "Is khoj se koi bill nahi mila." : "Is FY mein koi document nahi mila.")) : isDesk ? React.createElement(DocTable, { list: filtered, staffNames: staffNames || {}, onOpen: onOpen, onDelete: onDelete, canModify: canModify }) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, filtered.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, onDelete: (!canModify || canModify(inv)) ? onDelete : undefined, staffNames: staffNames, onClick: () => onOpen(inv.id) }))))))));
 }
 function Parties({ parties, invoices, session, perms, onAdd, onRemove, onOpen, onBack }) {
     const [name, setName] = useState("");
@@ -2360,10 +2703,12 @@ function Parties({ parties, invoices, session, perms, onAdd, onRemove, onOpen, o
     const [gstin, setGstin] = useState("");
     const [address, setAddress] = useState("");
     const [state, setState] = useState("");
+    const isDesk = useDesktop();
+    const [showForm, setShowForm] = useState(false);
     const [creditLimit, setCreditLimit] = useState("");
     const inputStyle = { width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid " + COLORS.border, fontSize: 14 };
     const addParty = () => { if (!name.trim())
-        return; onAdd({ id: uid(), name: name.trim(), phone: phone.trim(), gstin: gstin.trim(), address: address.trim(), state: state.trim(), credit_limit: Number(creditLimit) || 0, created_by: session.user.email, created_by_id: session.user.id }); setName(""); setPhone(""); setGstin(""); setAddress(""); setState(""); setCreditLimit(""); };
+        return; onAdd({ id: uid(), name: name.trim(), phone: phone.trim(), gstin: gstin.trim(), address: address.trim(), state: state.trim(), credit_limit: Number(creditLimit) || 0, created_by: session.user.email, created_by_id: session.user.id }); setName(""); setPhone(""); setGstin(""); setAddress(""); setState(""); setCreditLimit(""); setShowForm(false); };
     const balanceFor = (p) => {
         const matches = invoices.filter((i) => FINANCIAL_DOC_TYPES.includes(i.docType) && i.party.trim().toLowerCase() === p.name.trim().toLowerCase());
         return matches.reduce((s, i) => s + Math.max(0, i.total - (Number(i.paidAmount) || 0)) * (i.docType === "purchase" ? -1 : 1), 0);
@@ -2376,9 +2721,10 @@ function Parties({ parties, invoices, session, perms, onAdd, onRemove, onOpen, o
     }
     return (React.createElement("div", null,
         React.createElement(SubHeader, { title: "Parties", onBack: onBack }),
-        React.createElement("div", { style: { padding: "0 16px" } },
-            canDoc(perms, "party", "full") && React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16 } },
-                React.createElement("div", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, marginBottom: 10 } }, "ADD PARTY"),
+        React.createElement("div", { className: canDoc(perms, "party", "full") ? "party-grid" : "", style: { padding: "0 16px" } },
+            canDoc(perms, "party", "full") && !isDesk && !showForm && React.createElement("button", { className: "add-party", onClick: () => setShowForm(true) }, "Nayi party jodein"),
+            canDoc(perms, "party", "full") && (isDesk || showForm) && React.createElement("div", { className: "card party-form", style: { padding: 16, marginBottom: 16 } },
+                React.createElement("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 700, marginBottom: 12 } }, "Nayi party", !isDesk && React.createElement("button", { onClick: () => setShowForm(false), "aria-label": "Band karein", style: { background: "none", border: "none", fontSize: 16, color: COLORS.muted, padding: "0 6px" } }, "\u2715")),
                 React.createElement("input", { value: name, onChange: (e) => setName(e.target.value), placeholder: "Name", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 8 }) }),
                 React.createElement("input", { value: phone, onChange: (e) => setPhone(e.target.value), placeholder: "Phone (optional)", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 8 }) }),
                 React.createElement("input", { value: gstin, onChange: (e) => setGstin(e.target.value), placeholder: "GSTIN (optional)", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 8 }) }),
@@ -2387,7 +2733,7 @@ function Parties({ parties, invoices, session, perms, onAdd, onRemove, onOpen, o
                 React.createElement("datalist", { id: "party-states-list" }, STATES.map((s) => (React.createElement("option", { key: s, value: s })))),
                 React.createElement("input", { type: "number", min: "0", value: creditLimit, onChange: (e) => setCreditLimit(e.target.value), placeholder: "Credit Limit \u20B9 (optional)", className: "num", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 12 }) }),
                 React.createElement("button", { onClick: addParty, disabled: !name.trim(), style: { width: "100%", padding: "11px", borderRadius: 11, border: "none", background: name.trim() ? COLORS.indigo : "#D6D2EE", color: "#fff", fontWeight: 700, fontSize: 13.5 } }, "Add")),
-            parties.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, "Koi party add nahi hui.")) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, parties.map((p) => {
+            parties.length === 0 ? (React.createElement("div", { className: "party-list" }, React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, "Abhi koi party nahi hai. Pehli party jodein."))) : (React.createElement("div", { className: "party-list", style: { display: "flex", flexDirection: "column", gap: 10 } }, parties.map((p) => {
                 const bal = balanceFor(p);
                 return (React.createElement("div", { key: p.id, className: "card", style: { padding: "13px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }, onClick: () => onOpen(p) },
                     React.createElement("div", { style: { width: 36, height: 36, borderRadius: 10, background: "#F1ECFE", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: COLORS.violet, fontWeight: 800, fontSize: 13 } }, p.name.charAt(0).toUpperCase()),
@@ -2454,7 +2800,7 @@ function PartyLedger({ party, invoices, onBack, onOpenInvoice, staffNames }) {
             React.createElement("div", { style: { fontSize: 12, color: COLORS.muted, fontWeight: 700, marginBottom: 10 } }, "TRANSACTION HISTORY"),
             matches.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 13.5 } }, "Is party ke saath abhi tak koi Sale/Purchase nahi hua.")) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, matches.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, staffNames: staffNames, onClick: () => onOpenInvoice(inv.id) }))))))));
 }
-function DuePayments({ invoices, onBack, onOpenInvoice }) {
+function DuePayments({ invoices, profile, parties, onBack, onOpenInvoice }) {
     const today0 = new Date(); today0.setHours(0, 0, 0, 0);
     const dueList = invoices.filter((i) => i.docType === "sale" && i.dueDate && (i.total - (Number(i.paidAmount) || 0)) > 0.5).map((i) => {
         const dd = new Date(i.dueDate); dd.setHours(0, 0, 0, 0);
@@ -2477,7 +2823,8 @@ function DuePayments({ invoices, onBack, onOpenInvoice }) {
                 React.createElement("div", { className: "num", style: { fontSize: 14, fontWeight: 800, color: COLORS.rose } },
                     "\u20B9",
                     fmt(inv.balance)),
-                React.createElement("div", { style: { fontSize: 10.5, fontWeight: 700, color: inv.daysDiff < 0 ? COLORS.rose : inv.daysDiff <= 7 ? COLORS.amber : COLORS.muted, marginTop: 1 } }, inv.daysDiff < 0 ? `${Math.abs(inv.daysDiff)} din overdue` : inv.daysDiff === 0 ? "Aaज due hai" : `${inv.daysDiff} din mein due`)))));
+                React.createElement("div", { style: { fontSize: 10.5, fontWeight: 700, color: inv.daysDiff < 0 ? COLORS.rose : inv.daysDiff <= 7 ? COLORS.amber : COLORS.muted, marginTop: 1 } }, inv.daysDiff < 0 ? `${Math.abs(inv.daysDiff)} din overdue` : inv.daysDiff === 0 ? "Aaज due hai" : `${inv.daysDiff} din mein due`))),
+        React.createElement("button", { type: "button", className: "ps-act wa", onClick: (e) => { e.stopPropagation(); openReminder([inv], profile, parties); } }, "WhatsApp par yaad dilayein")));
     return (React.createElement("div", null,
         React.createElement(SubHeader, { title: "Due Payments", onBack: onBack }),
         React.createElement("div", { style: { padding: "0 16px" } },
@@ -2800,7 +3147,7 @@ function StaffAccount({ session, perms, onBack }) {
 function BusinessSettings({ profile, session, perms, onBack, onManageStaff, onManageItems, onReports, onEditBusiness, onExport, onAnalytics, onIncentives, onAuditLog, onAppraisal, onKpi, onMgmtReports, onPnlReport, onBankRecon, onCaExport, onFyBudget }) {
     return (React.createElement("div", null,
         React.createElement(SubHeader, { title: "Business", onBack: onBack }),
-        React.createElement("div", { style: { padding: "0 16px" } },
+        React.createElement("div", { className: "set-list", style: { padding: "0 16px" } },
             React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 14, display: "flex", justifyContent: "space-between", alignItems: "center" } },
                 React.createElement("div", null,
                     React.createElement("div", { style: { fontSize: 11, color: COLORS.muted } }, "Logged in as"),
@@ -2808,82 +3155,82 @@ function BusinessSettings({ profile, session, perms, onBack, onManageStaff, onMa
                     perms.fullName && React.createElement("div", { style: { fontSize: 11.5, color: COLORS.muted } }, session.user.email),
                     React.createElement("div", { style: { display: "inline-block", marginTop: 4, fontSize: 10, fontWeight: 800, color: COLORS.emerald, background: "#E3FBF1", borderRadius: 6, padding: "2px 8px", textTransform: "uppercase", letterSpacing: 0.4 } }, perms.isAdmin ? "Admin" : perms.designation)),
                 React.createElement("button", { onClick: () => sb.auth.signOut(), style: { padding: "8px 14px", borderRadius: 10, border: "1px solid " + COLORS.border, background: "#fff", fontWeight: 700, fontSize: 12.5, color: COLORS.rose } }, "Sign out")),
-            perms.isAdmin && (React.createElement("button", { onClick: onManageStaff, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #4F46E5, #7C3AED)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(124,58,237,0.35)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onManageStaff, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDC65"),
                     " Manage Staff"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            perms.isAdmin && (React.createElement("button", { onClick: onIncentives, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #F59E0B, #EA580C)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(245,158,11,0.3)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onIncentives, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83C\uDF81"),
                     " Incentive Management"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            perms.isAdmin && (React.createElement("button", { onClick: onAuditLog, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #475569, #1E293B)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(30,41,59,0.3)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onAuditLog, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCDC"),
                     " Audit Trail"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            perms.isAdmin && (React.createElement("button", { onClick: onAppraisal, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #7C3AED, #4F46E5)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(79,70,229,0.3)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onAppraisal, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCC8"),
                     " Annual Appraisal"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            perms.isAdmin && (React.createElement("button", { onClick: onKpi, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #EC4899, #DB2777)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(219,39,119,0.3)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onKpi, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83C\uDFAF"),
                     " KPI Scoring"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            perms.isAdmin && (React.createElement("button", { onClick: onMgmtReports, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #0891B2, #0369A1)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(3,105,161,0.3)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onMgmtReports, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCCB"),
                     " Management Reports"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "pnl", perms.designation === "Accountant") && (React.createElement("button", { onClick: onPnlReport, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #059669, #047857)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(5,150,105,0.3)" } },
+            canUse(perms, "pnl", perms.designation === "Accountant") && (React.createElement("button", { onClick: onPnlReport, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCB9"),
                     " Company P&L Report"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "bank_recon", perms.designation === "Accountant") && (React.createElement("button", { onClick: onBankRecon, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #0891B2, #155E75)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(8,145,178,0.3)" } },
+            canUse(perms, "bank_recon", perms.designation === "Accountant") && (React.createElement("button", { onClick: onBankRecon, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83C\uDFE6"),
                     " Bank Reconciliation"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "ca_export", perms.designation === "Accountant") && (React.createElement("button", { onClick: onCaExport, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #475569, #1E293B)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(71,85,105,0.3)" } },
+            canUse(perms, "ca_export", perms.designation === "Accountant") && (React.createElement("button", { onClick: onCaExport, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCC4"),
                     " CA Export (Sales/Purchase Register)"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "fy_budget", perms.designation === "Accountant") && (React.createElement("button", { onClick: onFyBudget, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #059669, #065F46)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(5,150,105,0.3)" } },
+            canUse(perms, "fy_budget", perms.designation === "Accountant") && (React.createElement("button", { onClick: onFyBudget, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCCA"),
                     " FY Budget"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            (perms.canViewPurchases || perms.isAdmin) && (React.createElement("button", { onClick: onManageItems, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #10B981, #0EA5E9)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(16,185,129,0.3)" } },
+            (perms.canViewPurchases || perms.isAdmin) && (React.createElement("button", { onClick: onManageItems, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCE6"),
                     " Manage Items"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "reports", perms.designation === "Accountant") && (React.createElement("button", { onClick: onReports, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #F59E0B, #EF4444)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(245,158,11,0.3)" } },
+            canUse(perms, "reports", perms.designation === "Accountant") && (React.createElement("button", { onClick: onReports, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCCA"),
                     " GST & P&L Reports"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "analytics", perms.canViewPurchases) && (React.createElement("button", { onClick: onAnalytics, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #8B5CF6, #6D28D9)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(109,40,217,0.3)" } },
+            canUse(perms, "analytics", perms.canViewPurchases) && (React.createElement("button", { onClick: onAnalytics, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83D\uDCC8"),
                     " Analytics"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            canUse(perms, "data_export", perms.designation === "Accountant") && (React.createElement("button", { onClick: onExport, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #0EA5E9, #0369A1)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 10, boxShadow: "0 4px 14px rgba(14,165,233,0.3)" } },
+            canUse(perms, "data_export", perms.designation === "Accountant") && (React.createElement("button", { onClick: onExport, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\u2B07\uFE0F"),
                     " Export / Backup Data"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            perms.isAdmin && (React.createElement("button", { onClick: onEditBusiness, style: { width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: 14, border: "none", background: "linear-gradient(120deg, #64748B, #334155)", color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 6, boxShadow: "0 4px 14px rgba(51,65,85,0.3)" } },
+            perms.isAdmin && (React.createElement("button", { onClick: onEditBusiness, className: "set-row" },
                 React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
                     React.createElement(Icon, { size: 17 }, "\uD83C\uDFE2"),
                     " Company & Banking Details"),
                 React.createElement(Icon, { size: 15 }, "\u2192"))),
-            React.createElement("div", { style: { fontSize: 10.5, color: "#B4AFD6", marginTop: 6, lineHeight: 1.5 } }, "Company/bank details ab alag screen par hain taaki galti se edit na ho jaayen."))));
+            React.createElement("div", { style: { fontSize: 10.5, color: "#7A7690", marginTop: 6, lineHeight: 1.5 } }, "Company/bank details ab alag screen par hain taaki galti se edit na ho jaayen."))));
 }
 const AUDIT_ACTION_LABELS = {
     invoice_create: "Document Banaya", invoice_edit: "Document Edit Kiya", invoice_delete: "Document Delete Kiya",
@@ -3857,38 +4204,39 @@ function buildPSBrief(r) {
     const verdict = { label, tone, text: "Is mahine ab tak teeno business milakar sale " + R(totSales) + (change !== null ? " rahi, jo pichhle mahine ki isi avadhi se " + (change >= 0 ? Math.round(change * 100) + "% zyada" : Math.round(-change * 100) + "% kam") + " hai" : " rahi") + ". Overdue vasooli " + R(totalOver) + "." };
     // ---- priorities
     const pr = [];
-    const addP = (score, text) => pr.push({ s: score, t: text });
+    const addP = (score, text, act) => pr.push({ s: score, t: text, a: act || null }); // act: [button ka naam, "go:screen" ya "remind:party"]
     if (dom >= 25 && !r.payrollProcessed)
-        addP(80, "Is mahine ka payroll abhi process nahi hua hai; kripya Payroll tayyar karein.");
+        addP(80, "Is mahine ka payroll abhi process nahi hua hai; kripya Payroll tayyar karein.", ["Payroll kholein", "go:payroll"]);
     else if (dom >= 28 && r.payrollUnpaid > 0)
-        addP(60, r.payrollUnpaid + " staff ka payroll process ho chuka hai par bhugtan darj nahi hua.");
+        addP(60, r.payrollUnpaid + " staff ka payroll process ho chuka hai par bhugtan darj nahi hua.", ["Payroll kholein", "go:payroll"]);
     if (odd.length > 0)
         addP(75, odd.length + " baatein jaanch ke liye mili hain, kripya neeche \"Jo dhyan maange\" dekhein.");
     if (totalOver > 0)
-        addP(70 + Math.min(25, totalOver / 10000), "Overdue vasooli " + R(totalOver) + " (" + totalOverN + " invoice). " + topParty + " (" + R(partyOver[topParty]) + ") se shuruaat karein.");
+        addP(70 + Math.min(25, totalOver / 10000), "Overdue vasooli " + R(totalOver) + " (" + totalOverN + " invoice). " + topParty + " (" + R(partyOver[topParty]) + ") se shuruaat karein.", ["WhatsApp par yaad dilayein", "remind:" + topParty]);
     if (absentToday.length > 0)
-        addP(65, "Aaj " + absentToday.length + " staff ki check-in darj nahi hui: " + listNames(absentToday) + ". Leave par na hon to sampark karein.");
+        addP(65, "Aaj " + absentToday.length + " staff ki check-in darj nahi hui: " + listNames(absentToday) + ". Leave par na hon to sampark karein.", ["Attendance dekhein", "go:attendance"]);
     if (leaves.length > 0)
-        addP(50 + Math.min(15, Math.max(...leaves.map((l) => l.waited)) * 3), leaves.length + " leave request aapki swikriti ke liye pending hai (" + listNames(leaves.map((l) => l.name)) + ").");
+        addP(50 + Math.min(15, Math.max(...leaves.map((l) => l.waited)) * 3), leaves.length + " leave request aapki swikriti ke liye pending hai (" + listNames(leaves.map((l) => l.name)) + ").", ["Leave dekhein", "go:leave"]);
     const invPending = (r.ecomPending || 0) + (r.routixPending || 0);
     if (invPending > 0)
-        addP(55 + Math.min(20, invPending * 3), invPending + " Graspion/Routix entry ki invoice banana baaki hai.");
+        addP(55 + Math.min(20, invPending * 3), invPending + " Graspion/Routix entry ki invoice banana baaki hai.", (r.ecomPending || 0) > 0 ? ["Orders kholein", "go:ecomorders"] : ["Routix jobs kholein", "go:routixjobs"]);
     if (quotes.length > 0)
-        addP(50, quotes.length + " quotation 7 din se zyada se pending hai (" + R(quotesAmt) + "); top 3 par aaj hi follow-up karein.");
+        addP(50, quotes.length + " quotation 7 din se zyada se pending hai (" + R(quotesAmt) + "); top 3 par aaj hi follow-up karein.", ["Quotations kholein", "go:quotations"]);
     if ((r.tickets || []).length > 0)
-        addP(52, (r.tickets || []).length + " service ticket ki tithi nikal chuki hai.");
+        addP(52, (r.tickets || []).length + " service ticket ki tithi nikal chuki hai.", ["Tickets kholein", "go:servicetickets"]);
     if ((r.lowStock || []).length > 0)
-        addP(45, (r.lowStock || []).length + " item ka stock kam hai (" + listNames(r.lowStock) + ").");
+        addP(45, (r.lowStock || []).length + " item ka stock kam hai (" + listNames(r.lowStock) + ").", ["Items kholein", "go:items"]);
     if (r.bankPending > 0)
-        addP(40, r.bankPending + " bank entry reconcile hona baaki hai.");
+        addP(40, r.bankPending + " bank entry reconcile hona baaki hai.", ["Bank milan kholein", "go:bankrecon"]);
     if ((dom >= 7 && dom <= 11) || (dom >= 16 && dom <= 20))
         addP(58, dom <= 11 ? "Agar aap mahine-wise GST file karte hain to GSTR-1 ki antim tithi 11 tarikh hoti hai; apne CA se tithi confirm kar lein." : "Agar aap mahine-wise GST file karte hain to GSTR-3B ki antim tithi 20 tarikh hoti hai; apne CA se tithi confirm kar lein.");
     if (dom <= 5)
-        addP(54, "Pichhle mahine ka Sales/Purchase register CA ko bhejne ka samay hai (Settings me CA Export).");
+        addP(54, "Pichhle mahine ka Sales/Purchase register CA ko bhejne ka samay hai (Settings me CA Export).", ["CA Export kholein", "go:caexport"]);
     if (dom >= dim - 2)
         addP(62, "Mahine ke antim din hain: vasooli, payroll ki tayyari aur target ka review kar lein.");
     pr.sort((a, b) => b.s - a.s);
     const priorities = pr.map((x) => x.t);
+    const actions = pr.map((x) => x.a);
     if (priorities.length === 0)
         priorities.push("Aaj koi vishesh pending kaam nahi hai.");
     // ---- business rows
@@ -3952,7 +4300,7 @@ function buildPSBrief(r) {
     return {
         greeting: dailyGreetingWord(hour) + ", " + r.name + ".",
         dateLine: ["Ravivaar", "Somvaar", "Mangalvaar", "Budhvaar", "Guruvaar", "Shukravaar", "Shanivaar"][weekday] + ", " + now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
-        verdict, priorities, bizRows, stats: { rows, biz, partyOver, totalOver, totalOverN, quotes, leaves },
+        verdict, priorities, actions, bizRows, stats: { rows, biz, partyOver, totalOver, totalOverN, quotes, leaves },
         good: good.map((x) => x.t).slice(0, 5), watch: watch.map((x) => x.t).slice(0, 6),
         odd: odd.slice(0, 6), ideas: ideas.slice(0, 4), time,
     };
@@ -4308,6 +4656,7 @@ const PS_ENGINE = {
 // [app, name, where, what it does, steps, keywords, open ("erp:<screen>" or "url:<link>"), who]
 const PS_GP = "https://graspion.in/";
 const PS_MAP = [
+    ["ERP", "Payment yaad dilana (WhatsApp)", "Baaki Payment, bill ke andar, ya Saarthi ke kaam", "WhatsApp me bill number aur rakam ke saath vinamra message taiyar karta hai. Bhejte aap hain.", ["Baaki Payment kholein", "'WhatsApp par yaad dilayein' dabayein", "WhatsApp me message dekhkar bhejein"], "whatsapp yaad dilana reminder payment baaki vasooli udhaar", "erp:due"],
     ["ERP", "Khojein aur bolkar bill banana", "Upar 'Khojein' button (har screen par)", "Bill, party, item ya koi bhi screen dhoondhna. Bill likhkar ya bolkar bharna.", ["Upar 'Khojein' dabayein", "Likhein ya mic dabakar bolein: Ramesh ko 2 camera 1500", "'Form me bharein aur jaanchein' dabayein, jaanchkar Save karein"], "khojein khoj search dhundna mic bolkar awaaz voice jaldi", ""],
     ["ERP", "Naya bill / invoice banana", "Home \u2192 New Document", "Sale Invoice, Quotation, Challan jaise document banata hai.", ["Home par 'New Document' dabayein", "Document ka type chuniye", "Party aur items bharkar Save karein"], "invoice bill banana naya new document sale quotation challan proforma banao", "erp:home"],
     ["ERP", "Bills ki list aur payment darj karna", "Invoices tab (neeche)", "Saare bills dekhna, share/print karna, payment darj karna.", ["Neeche 'Invoices' tab kholein", "Bill par tap karein", "Payment darj karna ho to payment wala hissa"], "invoices bills list payment received paid share print pdf whatsapp dekhna", "erp:invoices"],
@@ -4445,7 +4794,7 @@ function psGuidePlan(q, original) {
     const items = psGuide(original);
     return items.length ? { kind: "guide", items } : null;
 }
-function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, onGo }) {
+function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, onGo, onRemind }) {
     const [brief, setBrief] = useState(psCache && Date.now() - psCache.at < 300000 ? psCache.brief : null);
     const [rawData, setRawData] = useState(psCache && Date.now() - psCache.at < 300000 ? psCache.raw : null);
     const [open, setOpen] = useState({ ask: false, team: true, odd: true, ideas: false, time: false });
@@ -4514,6 +4863,13 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
         return () => { alive = false; };
     }, []);
     const compact = mode === "compact";
+    const askedByVoice = useRef(false);
+    const doAct = (a) => {
+        if (a.indexOf("remind:") === 0)
+            onRemind && onRemind(a.slice(7));
+        else
+            onGo && onGo(a.slice(3));
+    };
     const box = (children) => React.createElement("div", { className: "card", style: { padding: "14px 16px", marginBottom: 16, borderLeft: "4px solid #8B7FD6" } }, children);
     if (!brief)
         return box([
@@ -4536,16 +4892,17 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
             React.createElement("span", { key: "v", style: { fontSize: 10.5, fontWeight: 800, color: tone[0], background: tone[1], borderRadius: 8, padding: "3px 9px", whiteSpace: "nowrap" } }, brief.verdict.label),
         ]),
         React.createElement("div", { key: "g", style: { fontWeight: 700, fontSize: 13.5 } }, brief.greeting),
-        React.createElement("div", { key: "d", style: { fontSize: 11, color: COLORS.muted, marginBottom: 6 } }, brief.dateLine),
+        React.createElement("div", { key: "d", style: { fontSize: 11, color: COLORS.muted, marginBottom: 6, display: "flex", alignItems: "center" } }, brief.dateLine, React.createElement(SpeakButton, { lines: [brief.greeting, brief.verdict.text, "Aaj ke pramukh kaam"].concat(brief.priorities.slice(0, compact ? 3 : 6)) })),
         React.createElement("div", { key: "vt", style: { fontSize: 12.5, lineHeight: 1.55, color: "#1E1B3A" } }, brief.verdict.text),
         label("Aaj ke pramukh kaam", "lp"),
         ...brief.priorities.slice(0, compact ? 3 : 6).map((t, i) => React.createElement("div", { key: "p" + i, style: { display: "flex", gap: 8, fontSize: 12.5, lineHeight: 1.55, marginBottom: 5, color: "#1E1B3A" } }, [
             React.createElement("span", { key: "n", style: { fontWeight: 800, color: COLORS.violet, minWidth: 14 } }, (i + 1) + "."),
-            React.createElement("span", { key: "t" }, t),
+            React.createElement("span", { key: "t", style: { flex: 1 } }, t, brief.actions && brief.actions[i] && React.createElement("button", { type: "button", className: "ps-act" + (brief.actions[i][1].indexOf("remind:") === 0 ? " wa" : ""), onClick: () => doAct(brief.actions[i][1]) }, brief.actions[i][0])),
         ])),
     ];
     const users = (rawData && rawData.users ? rawData.users : []).filter((u) => !u.is_admin && u.is_active !== false);
-    const runAsk = async (t) => {
+    const runAsk = async (t, byVoice) => {
+        askedByVoice.current = !!byVoice;
         const text = String(t || "").trim();
         if (!text || !rawData || thinking)
             return;
@@ -4563,7 +4920,7 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
             setReply(null);
         }
         else {
-            setReply({ q: text, lines: plan.lines || [], guide: plan.items || null });
+            setReply({ id: Date.now(), voice: askedByVoice.current, q: text, lines: plan.lines || [], guide: plan.items || null });
             setDraft(null);
         }
         setAskText("");
@@ -4622,6 +4979,7 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
         React.createElement("div", { key: "q", style: { display: "flex", justifyContent: "space-between", fontSize: 10.5, color: COLORS.muted, fontWeight: 700, marginBottom: 3 } }, [React.createElement("span", { key: "a" }, reply.q), React.createElement("button", { key: "x", onClick: () => setReply(null), style: { border: "none", background: "none", color: COLORS.muted, fontWeight: 800 } }, "\u00D7")]),
         ...reply.lines.map((l, j) => React.createElement("div", { key: "l" + j, style: { fontSize: 12.5, lineHeight: 1.5 } }, l)),
         ...(reply.guide ? reply.guide.map(guideCard) : []),
+        React.createElement("div", { key: "sp" + reply.id, style: { marginTop: 8 } }, React.createElement(SpeakButton, { auto: reply.voice, lines: reply.lines.concat(reply.guide && reply.guide[0] ? [reply.guide[0][1], "Kahan: " + reply.guide[0][2]].concat(reply.guide[0][4]) : []) })),
     ]);
     const draftCard = draft && React.createElement("div", { key: "draft", style: { background: "#FAF9FF", border: "1px solid " + COLORS.border, borderRadius: 10, padding: 9, marginTop: 6 } }, [
         React.createElement("div", { key: "h", style: { display: "flex", gap: 6, alignItems: "center", marginBottom: 6 } }, [
@@ -4638,11 +4996,11 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
             React.createElement("button", { key: "c", onClick: () => setDraft(null), style: { padding: "9px 14px", borderRadius: 9, border: "1px solid " + COLORS.border, background: "#fff", fontWeight: 700, fontSize: 12.5 } }, "Cancel"),
         ]),
     ]);
-    const askSection = section("ask", "Saarthi se poochhein / guide / kaam", [
+    const askSection = section("ask", "Saarthi se poochhein (likhkar ya bolkar)", [
         React.createElement("div", { key: "row", style: { display: "flex", gap: 6 } }, [
             React.createElement("input", { key: "i", value: askText, onChange: (e) => setAskText(e.target.value), onKeyDown: (e) => { if (e.key === "Enter")
                     runAsk(askText); }, placeholder: "Jaise: rider approve kahan hota hai?", style: { flex: 1, padding: "9px 10px", borderRadius: 9, border: "1px solid " + COLORS.border, fontSize: 13 } }),
-            React.createElement(MicButton, { key: "m", size: 38, onText: (s, fin) => { setAskText(s); if (fin) runAsk(s); } }),
+            React.createElement(MicButton, { key: "m", size: 38, onText: (s, fin) => { setAskText(s); if (fin) runAsk(s, true); } }),
             React.createElement("button", { key: "b", onClick: () => runAsk(askText), disabled: thinking, style: { padding: "9px 14px", borderRadius: 9, border: "none", background: COLORS.indigo, color: "#fff", fontWeight: 700, fontSize: 12.5 } }, thinking ? "\u2026" : "Ok"),
         ]),
         !reply && !draft && React.createElement("div", { key: "ch", style: { display: "flex", gap: 6, flexWrap: "wrap", marginTop: 6 } }, ["Haal kya hai?", "Invoice kaise banate hain?", "Teeno app kis kaam ke liye?"].map(chip)),
@@ -4652,7 +5010,7 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
         React.createElement("div", { key: "hint", style: { fontSize: 10, color: COLORS.muted, marginTop: 6 } }, "Sandesh apne aap banta hai; bhejne se pehle aap badal sakte hain. Kuchh bhi apne aap nahi jata."),
     ]);
     if (compact)
-        return box([...head, onOpenFull && React.createElement("button", { key: "more", onClick: onOpenFull, style: { width: "100%", marginTop: 8, padding: "9px", borderRadius: 9, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.indigo, fontWeight: 700, fontSize: 12 } }, "Poori report dekhein (teeno business, team, sujhav)")]);
+        return box([...head, askSection, onOpenFull && React.createElement("button", { key: "more", onClick: onOpenFull, style: { width: "100%", marginTop: 8, padding: "9px", borderRadius: 9, border: "1px solid " + COLORS.border, background: "#fff", color: COLORS.indigo, fontWeight: 700, fontSize: 12 } }, "Poori report dekhein (teeno business, team, sujhav)")]);
     return box([
         ...head,
         askSection,
@@ -4676,7 +5034,7 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
         React.createElement("div", { key: "foot", style: { fontSize: 10, color: COLORS.muted, marginTop: 8, lineHeight: 1.5 } }, "Ye suchna ERP ke data par adharit hai. Attendance staff ke check-in par nirbhar karti hai."),
     ]);
 }
-function BusinessOverview({ totals, profile, onSaveProfile, invoices, itemCatalog, isAdmin, session, perms, onGo, onBack }) {
+function BusinessOverview({ totals, profile, onSaveProfile, invoices, itemCatalog, isAdmin, session, perms, onGo, onBack, onRemind }) {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [errorMsg, setErrorMsg] = useState("");
@@ -4856,7 +5214,7 @@ function BusinessOverview({ totals, profile, onSaveProfile, invoices, itemCatalo
                 pendingEcomCount > 0 && React.createElement("div", { key: "e", style: { fontSize: 12, color: "#7A5A00" } }, pendingEcomCount + " Graspion order" + (pendingEcomCount > 1 ? "s" : "") + " delivered hai, invoice nahi bani \u2014 \"E-commerce Orders\" mein jaake banaiye"),
                 pendingRoutixCount > 0 && React.createElement("div", { key: "r", style: { fontSize: 12, color: "#7A5A00", marginTop: 2 } }, pendingRoutixCount + " Routix job" + (pendingRoutixCount > 1 ? "s" : "") + " delivered hai, invoice nahi bani \u2014 \"Routix Jobs\" mein jaake banaiye"),
             ]),
-            isAdmin ? React.createElement(PSAssistant, { key: "ps", session: session, perms: perms, profile: profile, itemCatalog: itemCatalog, mode: "full", onGo: onGo }) : (goodPoints.length > 0 || attentionPoints.length > 0) && React.createElement("div", { key: "daycheck", className: "card", style: { padding: 14, marginBottom: 14 } }, [
+            isAdmin ? React.createElement(PSAssistant, { key: "ps", session: session, perms: perms, profile: profile, itemCatalog: itemCatalog, mode: "full", onGo: onGo, onRemind: onRemind }) : (goodPoints.length > 0 || attentionPoints.length > 0) && React.createElement("div", { key: "daycheck", className: "card", style: { padding: 14, marginBottom: 14 } }, [
                 React.createElement("div", { key: "t", style: { fontWeight: 800, fontSize: 13.5, marginBottom: 10, fontFamily: "'Sora', sans-serif" } }, "\uD83D\uDCCB Aaj Ka Business Check"),
                 goodPoints.length > 0 && React.createElement("div", { key: "good", style: { marginBottom: attentionPoints.length > 0 ? 10 : 0 } }, [
                     React.createElement("div", { key: "h", style: { fontSize: 10.5, fontWeight: 800, color: COLORS.emerald, marginBottom: 5, textTransform: "uppercase", letterSpacing: 0.3 } }, "\u2705 Achha Hua"),
@@ -6469,15 +6827,15 @@ function EditBusinessDetails({ profile, onBack, onSave }) {
                 fields3.map(([key, label]) => (React.createElement("div", { key: key, style: { marginBottom: 10 } },
                     React.createElement("label", { style: { fontSize: 11.5, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, label),
                     React.createElement("input", { value: form[key], onChange: set(key), style: inputStyle })))),
-                React.createElement("div", { style: { fontSize: 11, color: "#B4AFD6" } }, "UPI ID dene par invoice par payment QR code apne aap ban jayega.")),
+                React.createElement("div", { style: { fontSize: 11, color: "#7A7690" } }, "UPI ID dene par invoice par payment QR code apne aap ban jayega.")),
             React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("label", { style: { fontSize: 12, color: COLORS.sky, fontWeight: 800, marginBottom: 8, display: "block", textTransform: "uppercase", letterSpacing: 0.5 } }, "Cash/Bank Book Opening Balance"),
                 React.createElement("input", { type: "number", value: form.openingBalance, onChange: (e) => setForm(Object.assign(Object.assign({}, form), { openingBalance: e.target.value })), className: "num", style: inputStyle }),
-                React.createElement("div", { style: { fontSize: 11, color: "#B4AFD6", marginTop: 6 } }, "Jab aap ye ERP use karna shuru kiye the, us waqt aapke paas (cash + bank milaकर) kitna paisa tha - ye ek baar set karein, Cash/Bank Book isी se calculate hoga.")),
+                React.createElement("div", { style: { fontSize: 11, color: "#7A7690", marginTop: 6 } }, "Jab aap ye ERP use karna shuru kiye the, us waqt aapke paas (cash + bank milaकर) kitna paisa tha - ye ek baar set karein, Cash/Bank Book isी se calculate hoga.")),
             React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("label", { style: { fontSize: 12, color: COLORS.violet, fontWeight: 800, marginBottom: 8, display: "block", textTransform: "uppercase", letterSpacing: 0.5 } }, "Office Start Time (Attendance)"),
                 React.createElement("input", { type: "time", value: form.officeStartTime || "09:30", onChange: (e) => setForm(Object.assign(Object.assign({}, form), { officeStartTime: e.target.value })), style: inputStyle }),
-                React.createElement("div", { style: { fontSize: 11, color: "#B4AFD6", marginTop: 6 } }, "Isसे 15 minute baad Check In karने par staff \"Late\" mark hoगा Attendance mein.")),
+                React.createElement("div", { style: { fontSize: 11, color: "#7A7690", marginTop: 6 } }, "Isसे 15 minute baad Check In karने par staff \"Late\" mark hoगा Attendance mein.")),
             React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 14 } },
                 React.createElement("label", { style: { fontSize: 12, color: COLORS.amber, fontWeight: 800, marginBottom: 8, display: "block", textTransform: "uppercase", letterSpacing: 0.5 } }, "Terms & Conditions"),
                 React.createElement("textarea", { value: form.terms, onChange: set("terms"), rows: 6, style: Object.assign(Object.assign({}, inputStyle), { fontSize: 13, resize: "vertical" }) })),
@@ -6810,7 +7168,7 @@ function Payroll({ invoices, onBack }) {
                         React.createElement("button", { onClick: () => savePayroll(u, netValue, !isPaid), disabled: busyKey === key, style: { padding: "9px 14px", borderRadius: 9, border: isPaid ? "1px solid " + COLORS.border : "none", background: isPaid ? "#fff" : COLORS.indigo, color: isPaid ? COLORS.ink : "#fff", fontWeight: 700, fontSize: 12.5 } }, busyKey === key ? "..." : isPaid ? "Mark Unpaid" : "Mark Paid"))));
             }))),
             error && React.createElement("div", { style: { marginTop: 12, padding: "10px 14px", background: "#FDE7EB", color: COLORS.rose, borderRadius: 10, fontSize: 13 } }, error),
-            React.createElement("div", { style: { marginTop: 16, fontSize: 11.5, color: "#B4AFD6", lineHeight: 1.6 } }, "Incentive apne aap staff ki is mahine ki Sales aur unke Incentive % se calculate hoti hai (Manage Staff mein set karein). Net Payable edit kar sakte hain (jaise deductions ke liye)."))));
+            React.createElement("div", { style: { marginTop: 16, fontSize: 11.5, color: "#7A7690", lineHeight: 1.6 } }, "Incentive apne aap staff ki is mahine ki Sales aur unke Incentive % se calculate hoti hai (Manage Staff mein set karein). Net Payable edit kar sakte hain (jaise deductions ke liye)."))));
 }
 function AdminPanel({ session, profile, onBack, onOpenDocuments }) {
     const [users, setUsers] = useState([]);
@@ -7183,9 +7541,9 @@ function AdminPanel({ session, profile, onBack, onOpenDocuments }) {
                         React.createElement("div", { className: "card", style: { padding: 12, marginBottom: 14, background: "#FAF9FF" } },
                             React.createElement("label", { style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Naam (job chhodne par yahan naye employee ka naam daal dein)"),
                             React.createElement("input", { value: d.full_name || "", onChange: (e) => setDraft(u.id, "full_name", e.target.value), placeholder: "Staff ka naam", style: { width: "100%", padding: "8px 10px", borderRadius: 8, border: "1px solid " + COLORS.border, fontSize: 13, marginBottom: 8 } }),
-                            React.createElement("div", { style: { fontSize: 10.5, color: "#B4AFD6", marginBottom: 10 } }, "Naam badalne se purane sab bills mein bhi naya naam automatically dikhega \u2014 isse account naye employee ko allot ho jata hai."),
+                            React.createElement("div", { style: { fontSize: 10.5, color: "#7A7690", marginBottom: 10 } }, "Naam badalne se purane sab bills mein bhi naya naam automatically dikhega \u2014 isse account naye employee ko allot ho jata hai."),
                             React.createElement("button", { onClick: () => toggleActive(u), disabled: busyId === u.id, style: { width: "100%", padding: "9px", borderRadius: 9, border: "none", background: d.is_active === false ? COLORS.emerald : COLORS.rose, color: "#fff", fontWeight: 700, fontSize: 12.5 } }, busyId === u.id ? "Saving\u2026" : d.is_active === false ? "Account Activate Karein (turant save hoga)" : "Account Deactivate Karein (turant save hoga)"),
-                            React.createElement("div", { style: { fontSize: 10.5, color: "#B4AFD6", marginTop: 6 } }, "Ye button dabate hi turant save ho jata hai \u2014 alag se 'Save Access' dabane ki zaroorat nahi. Deactivate karne par wo staff login nahi kar payega, lekin sab purana data/bills surakshit rahenge.")),
+                            React.createElement("div", { style: { fontSize: 10.5, color: "#7A7690", marginTop: 6 } }, "Ye button dabate hi turant save ho jata hai \u2014 alag se 'Save Access' dabane ki zaroorat nahi. Deactivate karne par wo staff login nahi kar payega, lekin sab purana data/bills surakshit rahenge.")),
                         React.createElement("label", { style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Designation"),
                         React.createElement("select", { value: d.designation, onChange: (e) => handleDesignationChange(u, e.target.value), style: { width: "100%", padding: "8px 10px", borderRadius: 8, border: "1px solid " + COLORS.border, fontSize: 13, marginBottom: 12 } }, DESIGNATIONS.map((opt) => (React.createElement("option", { key: opt, value: opt }, opt)))),
                         (d.designation === "Category Manager" || d.designation === "Category Executive") && (React.createElement("div", null,
@@ -7199,7 +7557,7 @@ function AdminPanel({ session, profile, onBack, onOpenDocuments }) {
                             React.createElement("div", { style: { flex: 1 } },
                                 React.createElement("label", { style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Employee ID"),
                                 React.createElement("input", { value: d.employee_id || "", disabled: true, placeholder: "Department select karein", style: { width: "100%", padding: "8px 10px", borderRadius: 8, border: "1px solid " + COLORS.border, fontSize: 13, marginBottom: 4, background: "#F5F4FB", color: COLORS.muted, fontWeight: 700 } }),
-                                React.createElement("div", { style: { fontSize: 9.5, color: "#B4AFD6", marginBottom: 12 } }, "Automatic (department ke hisaab se)")),
+                                React.createElement("div", { style: { fontSize: 9.5, color: "#7A7690", marginBottom: 12 } }, "Automatic (department ke hisaab se)")),
                             React.createElement("div", { style: { flex: 1 } },
                                 React.createElement("label", { style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Photo URL"),
                                 React.createElement("input", { value: d.photo_url || "", onChange: (e) => setDraft(u.id, "photo_url", e.target.value), placeholder: "Documents mein upload karke link paste karein", style: { width: "100%", padding: "8px 10px", borderRadius: 8, border: "1px solid " + COLORS.border, fontSize: 13, marginBottom: 12 } }))),
@@ -7283,7 +7641,7 @@ function AdminPanel({ session, profile, onBack, onOpenDocuments }) {
                         ])))));
             }))),
             error && React.createElement("div", { style: { marginTop: 12, padding: "10px 14px", background: "#FDE7EB", color: COLORS.rose, borderRadius: 10, fontSize: 13 } }, error),
-            React.createElement("div", { style: { marginTop: 16, fontSize: 11.5, color: "#B4AFD6", lineHeight: 1.6 } }, "Note: yahan se account poori tarah delete nahi ho sakta (sirf access badal sakta hai). Kisi ka login hamesha ke liye band karna ho to Supabase \u2192 Authentication \u2192 Users se karein."))));
+            React.createElement("div", { style: { marginTop: 16, fontSize: 11.5, color: "#7A7690", lineHeight: 1.6 } }, "Note: yahan se account poori tarah delete nahi ho sakta (sirf access badal sakta hai). Kisi ka login hamesha ke liye band karna ho to Supabase \u2192 Authentication \u2192 Users se karein."))));
 }
 function ManageItems({ itemCatalog, onSave, onDelete, onBack }) {
     const blank = { key: "", name: "", hsn: "", cost: 0, sellingRate: 0, gst: 18, unit: "NOS", stock: 0, lowStockThreshold: "", isService: false };
@@ -7325,7 +7683,7 @@ function ManageItems({ itemCatalog, onSave, onDelete, onBack }) {
                 !form.isService && React.createElement("div", { key: "stockfields" }, [
                     React.createElement("label", { key: "l1", style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Current Stock (Available Qty)"),
                     React.createElement("input", { key: "i1", type: "number", value: form.stock, onChange: (e) => setForm(Object.assign(Object.assign({}, form), { stock: e.target.value })), className: "num", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 4 }) }),
-                    React.createElement("div", { key: "n1", style: { fontSize: 10.5, color: "#B4AFD6", marginBottom: 10 } }, "Purchase Bill save karne par ye apne aap badhta hai, Sale invoice par apne aap ghatta hai. Yahan sirf shuruaati/manual correction ke liye badlein."),
+                    React.createElement("div", { key: "n1", style: { fontSize: 10.5, color: "#7A7690", marginBottom: 10 } }, "Purchase Bill save karne par ye apne aap badhta hai, Sale invoice par apne aap ghatta hai. Yahan sirf shuruaati/manual correction ke liye badlein."),
                     React.createElement("label", { key: "l2", style: { fontSize: 11, color: COLORS.muted, fontWeight: 700, marginBottom: 4, display: "block" } }, "Low Stock Alert (isse kam ho to alert dikhayein)"),
                     React.createElement("input", { key: "i2", type: "number", min: "0", value: form.lowStockThreshold, onChange: (e) => setForm(Object.assign(Object.assign({}, form), { lowStockThreshold: e.target.value })), placeholder: "default 5", className: "num", style: Object.assign(Object.assign({}, inputStyle), { marginBottom: 10 }) }),
                 ]),
@@ -7952,7 +8310,7 @@ function Reports({ invoices, expenses, profile, staffNames, onBack }) {
                         " \u00B7 \u20B9",
                         fmt(s.received),
                         " received"))))),
-            React.createElement("div", { style: { fontSize: 10.5, color: "#B4AFD6", lineHeight: 1.6, marginBottom: 10 } }, "Note: Quotations is report mein shamil nahi hain (wo actual transaction nahi hain). GST figures aapke har invoice/purchase mein diye gaye Place of Supply aur Business State ke hisaab se calculate hote hain."))));
+            React.createElement("div", { style: { fontSize: 10.5, color: "#7A7690", lineHeight: 1.6, marginBottom: 10 } }, "Note: Quotations is report mein shamil nahi hain (wo actual transaction nahi hain). GST figures aapke har invoice/purchase mein diye gaye Place of Supply aur Business State ke hisaab se calculate hote hain."))));
 }
 function QuotationPrintLayout({ inv, profile, printRef, gstTotal, isInterstate, staffNames, staffPhones }) {
     const DESIGN_WIDTH = 720;
@@ -8667,7 +9025,7 @@ function InvoicePreview({ inv, profile, perms, staffNames, staffPhones, canModif
                     React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10 } },
                         React.createElement("input", { type: "date", value: paymentDateInput, onChange: (e) => setPaymentDateInput(e.target.value), style: { flex: 1, padding: "8px 10px", borderRadius: 9, border: "1px solid " + COLORS.border, fontSize: 13 } }),
                         React.createElement("button", { onClick: () => onUpdatePayment(Number(paidInput) || 0, inv.docType === "purchase" ? Number(tdsInput) || 0 : 0, paymentDateInput), style: { padding: "8px 14px", borderRadius: 9, border: "none", background: COLORS.indigo, color: "#fff", fontWeight: 700, fontSize: 12.5 } }, "Update")),
-                    React.createElement("div", { style: { fontSize: 10, color: "#B4AFD6", marginTop: 6 } }, inv.docType === "credit_note" ? "Ye poori refunded amount edit/correct karne ke liye hai. Kishton mein refund record karne ke liye neeche dekhein." : "Ye poori paid amount edit/correct karne ke liye hai. Kishton (installments) mein payment record karne ke liye neeche dekhein.")),
+                    React.createElement("div", { style: { fontSize: 10, color: "#7A7690", marginTop: 6 } }, inv.docType === "credit_note" ? "Ye poori refunded amount edit/correct karne ke liye hai. Kishton mein refund record karne ke liye neeche dekhein." : "Ye poori paid amount edit/correct karne ke liye hai. Kishton (installments) mein payment record karne ke liye neeche dekhein.")),
                 React.createElement("div", { className: "card", style: { padding: 14, marginTop: 10 } },
                     React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: showAddPayment ? 10 : 0 } },
                         React.createElement("div", { style: { fontSize: 12, fontWeight: 700 } }, inv.docType === "credit_note" ? "Refund History (Installments)" : "Payment History (Installments)"),
@@ -8694,6 +9052,7 @@ function InvoicePreview({ inv, profile, perms, staffNames, staffPhones, canModif
                 React.createElement("button", { onClick: handlePrint, style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "11px", borderRadius: 12, border: "1px solid " + COLORS.border, background: "#fff", fontWeight: 700, fontSize: 13.5 } },
                     React.createElement(Icon, { size: 15 }, "\uD83D\uDDA8\uFE0F"),
                     " Print")),
+            inv.docType === "sale" && canModify && invBalance(inv) > 0.5 && React.createElement("div", { className: "no-print", style: { padding: "0 16px" } }, React.createElement("button", { type: "button", className: "wa-big", onClick: () => openReminder([inv], profile, []) }, "WhatsApp par payment yaad dilayein (" + money0(invBalance(inv)) + ")")),
             React.createElement("div", { style: { padding: "0 16px", marginBottom: 8, textAlign: "center" } },
                 React.createElement("button", { onClick: handleShare, style: { background: "none", border: "none", color: COLORS.muted, fontSize: 11.5, textDecoration: "underline", padding: 4 } }, copyState === "unavailable" ? "Copy manually" : "Share as text instead")),
             React.createElement("div", { style: { padding: "0 16px", marginBottom: 14, fontSize: 10.5, color: COLORS.muted, lineHeight: 1.5 } },
@@ -8958,19 +9317,12 @@ function Row({ label, value, bold }) {
             value)));
 }
 function BottomNav({ view, setView, perms }) {
-    const items = [
-        { id: "home", label: "Home", icon: "🏠", color: COLORS.indigo },
-        { id: "invoices", label: "Invoices", icon: "📄", color: COLORS.violet },
-        { id: "parties", label: "Parties", icon: "👥", color: COLORS.sky },
-        { id: "settings", label: perms.isAdmin ? "Business" : "Account", icon: "⚙️", color: COLORS.amber },
-    ];
-    return (React.createElement("div", { className: "app-nav", style: { maxWidth: 480, margin: "0 auto", width: "100%", position: "fixed", bottom: 0, left: 0, right: 0, background: "#fff", borderTop: "1px solid " + COLORS.border, display: "flex", padding: "8px 0 max(8px, env(safe-area-inset-bottom))" } },
-        React.createElement("div", { className: "app-nav-brand" },
-            React.createElement(Logo, { size: 30 }),
-            React.createElement("span", null, "Grasp Infotech")),
-        items.map(({ id, label, icon, color }) => (React.createElement("button", { key: id, className: "app-nav-item", onClick: () => setView(id), style: { flex: 1, background: "none", border: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "6px 0", color: view === id ? color : "#B4AFD6" } },
-        React.createElement(Icon, { size: 19 }, icon),
-        React.createElement("span", { className: "app-nav-label", style: { fontSize: 10.5, fontWeight: view === id ? 800 : 500 } }, label))))));
+    const canMake = Object.keys(DOC_META).some((k) => canDoc(perms, k, "full"));
+    const tab = (id, label) => React.createElement("button", { key: id, className: "app-nav-item" + (view === id ? " on" : ""), "aria-current": view === id ? "page" : undefined, onClick: () => setView(id), style: { flex: 1, background: "none", border: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "5px 0" } }, React.createElement(LineIcon, { name: id, size: 22 }), React.createElement("span", { className: "app-nav-label", style: { fontSize: 11, fontWeight: view === id ? 700 : 500 } }, label));
+    return React.createElement("div", { className: "app-nav", style: { maxWidth: 480, margin: "0 auto", width: "100%", position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 20, background: "#fff", borderTop: "1px solid " + COLORS.border, display: "flex", padding: "7px 0 max(7px, env(safe-area-inset-bottom))" } },
+        tab("home", "Home"), tab("invoices", "Bills"),
+        canMake && React.createElement("button", { className: "nav-plus", onClick: () => setView("create") }, React.createElement("span", null, React.createElement(LineIcon, { name: "plus", size: 24 })), "Naya bill"),
+        tab("parties", "Parties"), tab("settings", perms.isAdmin ? "Business" : "Account"));
 }
 window.addEventListener("appinstalled", () => {
     try {
