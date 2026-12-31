@@ -327,6 +327,11 @@
   .att-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
   .att-modes button { min-height: 58px; border-radius: 12px; border: 1.5px solid #A9A0D4; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
   .att-modes button.on { border-color: #4338CA; background: #E8E6FB; color: #3730A3; }
+  /* sthir screen */
+  .hold { display: flow-root; }
+  .sk { height: calc(100% - 16px); border-radius: 16px; background: #fff; border: 1px solid #E4E0F7; padding: 18px 16px; overflow: hidden; }
+  .sk i { display: block; height: 11px; border-radius: 6px; background: #E9E5F8; margin-bottom: 13px; }
+  @media (prefers-reduced-motion: no-preference) { .sk i { animation: skp 1.4s ease-in-out infinite; } @keyframes skp { 50% { opacity: 0.5; } } }
   /* tasks */
   .tk { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E4E0F7; }
   .tk:last-of-type { border-bottom: none; }
@@ -1393,7 +1398,7 @@ function TaskLine({ title, sub, high, late, done, onTick, busy, acts, children }
 }
 const taskBar = (done, total) => React.createElement("div", { className: "tk-bar", role: "img", "aria-label": done + " of " + total + " completed" }, React.createElement("i", { style: { width: (total ? Math.round((done / total) * 100) : 0) + "%" } }));
 function TodayTasks({ session, perms, invoices, parties, profile, facts, approvals, onGo, onOpen }) {
-    const [d, setD] = useState(null);
+    const [d, setD] = useMem(session, "tasks", null);
     const [busy, setBusy] = useState("");
     const [error, setError] = useState("");
     const [all, setAll] = useState(false);
@@ -1403,7 +1408,6 @@ function TodayTasks({ session, perms, invoices, parties, profile, facts, approva
     const [quick, setQuick] = useState("");
     const today = psYmd(new Date()), uidMe = session.user.id;
     const load = async () => {
-        await sb.rpc("grasp_sync_tasks");
         const E = { data: [] };
         const safe = async (p) => { try { const r = await p; return r && !r.error ? r : E; } catch (e) { return E; } };
         const [tk, ld, sv, gm, rp] = await Promise.all([
@@ -1417,14 +1421,14 @@ function TodayTasks({ session, perms, invoices, parties, profile, facts, approva
         setD({ rows, leads: ld.data || [], tickets: sv.data || [], tenders: (gm.data || []).filter((g) => !g.assigned_email || g.assigned_email === session.user.email || g.created_by === session.user.email), report: (rp.data || []).length > 0 });
     };
     useEffect(() => {
-        load().catch(() => setD({ rows: [], leads: [], tickets: [], tenders: [], report: true }));
+        load().catch(() => setD((p) => p || { rows: [], leads: [], tickets: [], tenders: [], report: true })).then(() => sb.rpc("grasp_sync_tasks")).then(load).catch(() => { });
         const f = () => { if (document.visibilityState === "visible") load().catch(() => { }); };
         document.addEventListener("visibilitychange", f);
         window.addEventListener("grasp-tasks", f);
         return () => { document.removeEventListener("visibilitychange", f); window.removeEventListener("grasp-tasks", f); };
     }, []);
     if (!d || !facts)
-        return React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16, minHeight: 120, color: COLORS.muted } }, "Loading tasks\u2026");
+        return React.createElement(HoldBox, { id: "tasks", ready: false, def: 330 });
     const doneToday = d.rows.filter((r) => r.status === "done" && r.due_date === today || (r.status === "done" && r.done_at && psYmd(new Date(r.done_at)) === today));
     const doneKeys = new Set(doneToday.map((r) => r.auto_key).filter(Boolean));
     const recent = new Set(d.rows.filter((r) => r.auto_key && r.status === "done" && r.due_date >= addDays(-2)).map((r) => r.auto_key));
@@ -1466,7 +1470,7 @@ function TodayTasks({ session, perms, invoices, parties, profile, facts, approva
     const addMine = () => quick.trim() && act("quick", async () => { await must(sb.from("grasp_tasks").insert({ title: quick.trim(), assigned_id: uidMe, due_date: today })); setQuick(""); });
     const shown = all ? list : list.slice(0, 6);
     const chip = { minHeight: 38, padding: "0 13px", borderRadius: 19, border: "none", background: COLORS.indigo, color: "#fff", fontWeight: 700, fontSize: 13.5 };
-    return React.createElement("div", { className: "card tasks", style: { padding: 16, marginBottom: 16 } },
+    return React.createElement(HoldBox, { id: "tasks", ready: true }, React.createElement("div", { className: "card tasks", style: { padding: 16, marginBottom: 16 } },
         React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 } },
             React.createElement("div", { className: "sec-t", style: { margin: 0 } }, "Today's Tasks"),
             React.createElement("div", { style: { fontWeight: 700, fontSize: 14 } }, total ? done + " of " + total + " done" : "")),
@@ -1486,10 +1490,11 @@ function TodayTasks({ session, perms, invoices, parties, profile, facts, approva
             facts.checkedIn && React.createElement(TaskLine, { title: "Mark today's attendance", done: true }),
             d.report && React.createElement(TaskLine, { title: "Submit Daily Report", done: true }),
             doneToday.map((r) => React.createElement(TaskLine, { key: r.id, title: r.title, done: true, busy: !!busy, sub: [r.done_at ? attTime(r.done_at) : "", r.done_note].filter(Boolean).join(" \u00B7 "), onTick: r.auto_key && r.auto_key.indexOf("lead:") === 0 ? null : () => reopen(r) }))),
-        error && React.createElement("div", { role: "alert", style: { color: COLORS.rose, fontSize: 13.5, fontWeight: 600, marginTop: 8 } }, error));
+        error && React.createElement("div", { role: "alert", style: { color: COLORS.rose, fontSize: 13.5, fontWeight: 600, marginTop: 8 } }, error)));
 }
-async function loadTeamTasks(perms, session) {
-    await sb.rpc("grasp_sync_tasks");
+async function loadTeamTasks(perms, session, sync) {
+    if (sync)
+        await sb.rpc("grasp_sync_tasks");
     const [u, t] = await Promise.all([
         sb.from("grasp_users").select("id,email,full_name,business,designation,is_admin,is_active,is_approved"),
         sb.from("grasp_tasks").select("*").gte("due_date", addDays(-6)).order("due_time", { ascending: true }),
@@ -1502,17 +1507,25 @@ async function loadTeamTasks(perms, session) {
 }
 // Admin / Manager ke Home par chhoti patti
 function TeamTaskStrip({ session, perms, onGo }) {
-    const [x, setX] = useState(null);
-    useEffect(() => { let a = true; loadTeamTasks(perms, session).then((r) => { if (a) setX(r); }).catch(() => { }); return () => { a = false; }; }, []);
-    if (!x || !x.staff.length)
-        return null;
+    const [x, setX] = useMem(session, "team", null);
+    useEffect(() => {
+        let a = true;
+        const put = (r) => { if (a) setX(r); };
+        loadTeamTasks(perms, session).then(put).catch(() => { if (a) setX((p) => p || { staff: [], tasks: [] }); })
+            .then(() => sb.rpc("grasp_sync_tasks")).then(() => loadTeamTasks(perms, session)).then(put).catch(() => { });
+        return () => { a = false; };
+    }, []);
+    if (!x)
+        return React.createElement(HoldBox, { id: "team", ready: false, def: 148 });
+    if (!x.staff.length)
+        return React.createElement(HoldBox, { id: "team", ready: true });
     const t = psYmd(new Date()), ids = new Set(x.staff.map((s) => s.id)), mine = x.tasks.filter((k) => k.due_date === t && ids.has(k.assigned_id)), dn = mine.filter((k) => k.status === "done").length;
-    return React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16 } },
+    return React.createElement(HoldBox, { id: "team", ready: true }, React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16 } },
         React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline" } }, React.createElement("div", { className: "sec-t", style: { margin: 0 } }, "Team Tasks"), React.createElement("div", { style: { fontWeight: 700, fontSize: 14 } }, mine.length ? dn + " of " + mine.length + " done" : "")),
         mine.length > 0 ? taskBar(dn, mine.length) : React.createElement("div", { style: { fontSize: 14, margin: "6px 0 2px" } }, "Aaj ke liye staff ko koi kaam nahi diya gaya hai."),
         React.createElement("div", { style: { display: "flex", gap: 9, marginTop: 12 } },
             React.createElement("button", { type: "button", onClick: () => { taskTabNext = "assign"; onGo("tasks"); }, style: Object.assign(attBtn(COLORS.indigo, "#fff"), { flex: 1 }) }, "Assign Task"),
-            React.createElement("button", { type: "button", onClick: () => onGo("tasks"), style: Object.assign(attBtn("#fff", COLORS.ink), { flex: 1 }) }, "View Team")));
+            React.createElement("button", { type: "button", onClick: () => onGo("tasks"), style: Object.assign(attBtn("#fff", COLORS.ink), { flex: 1 }) }, "View Team"))));
 }
 function TasksScreen({ session, perms, onBack }) {
     const boss = canAssignTasks(perms), today = psYmd(new Date());
@@ -1528,7 +1541,7 @@ function TasksScreen({ session, perms, onBack }) {
     const set = (p) => setF((c) => Object.assign({}, c, p));
     const load = async () => {
         if (boss) {
-            const [a, r] = await Promise.all([loadTeamTasks(perms, session), sb.from("grasp_task_routines").select("*").order("created_at", { ascending: false })]);
+            const [a, r] = await Promise.all([loadTeamTasks(perms, session, true), sb.from("grasp_task_routines").select("*").order("created_at", { ascending: false })]);
             setX(a);
             setRoutines(r.data || []);
         }
@@ -1606,6 +1619,33 @@ function TasksScreen({ session, perms, onBack }) {
                 React.createElement("div", { style: { display: "flex", gap: 8 } },
                     React.createElement("button", { type: "button", style: attBtn("#fff", COLORS.ink), onClick: () => run(() => sb.from("grasp_task_routines").update({ active: !r.active }).eq("id", r.id), r.active ? "Daily task pause ho gaya." : "Daily task chalu ho gaya.") }, r.active ? "Pause" : "Resume"),
                     React.createElement("button", { type: "button", style: attBtn("#fff", COLORS.rose), onClick: () => window.confirm("Yeh daily task hamesha ke liye hatana hai? Purane record rahenge.") && run(() => sb.from("grasp_task_routines").delete().eq("id", r.id), "Daily task hata diya gaya.") }, "Delete"))))))));
+}
+// ==================== Screen sthir rahe: jagah pehle se rok kar rakhna (Dec 2026) ====================
+// 1) homeMem: is session me aayi jaankari yaad (sirf memory me), taaki Home par lautte hi sab turant dikhe.
+// 2) HoldBox: har block ki pichhli oonchai yaad (sirf number), taaki load hote samay neeche ka hissa na uchhle.
+const homeMem = {};
+function useMem(session, key, init) {
+    const k = session.user.id + "|" + psYmd(new Date()) + "|" + key;
+    const [v, setV] = useState(() => (k in homeMem ? homeMem[k] : init));
+    const set = useCallback((x) => setV((p) => { const n = typeof x === "function" ? x(p) : x; homeMem[k] = n; return n; }), [k]);
+    return [v, set];
+}
+function HoldBox({ id, ready, def, children }) {
+    const ref = useRef(null);
+    const key = "grasp_h_" + id + (window.innerWidth >= 1050 ? "_d" : "_m");
+    const [saved] = useState(() => { try { const n = parseInt(localStorage.getItem(key), 10); return isNaN(n) ? def || 0 : n; } catch (e) { return def || 0; } });
+    useEffect(() => {
+        if (!ready || !ref.current)
+            return;
+        const save = () => { try { if (ref.current) localStorage.setItem(key, String(ref.current.offsetHeight)); } catch (e) { } };
+        save();
+        if (!window.ResizeObserver)
+            return;
+        const ro = new ResizeObserver(save);
+        ro.observe(ref.current);
+        return () => ro.disconnect();
+    }, [ready]);
+    return React.createElement("div", { ref: ref, className: "hold", "aria-busy": !ready, style: ready ? undefined : { height: saved, overflow: "hidden" } }, ready ? children : saved > 20 && React.createElement("div", { className: "sk", "aria-label": "Loading" }, React.createElement("i", { style: { width: "42%" } }), React.createElement("i", { style: { width: "86%" } }), React.createElement("i", { style: { width: "64%" } })));
 }
 function BillingApp({ session, perms }) {
     const [view, setView] = useState("home");
@@ -2179,8 +2219,8 @@ function smallPhoto(file) {
 }
 function AttendanceWidget({ session, parties }) {
     const today = psYmd(new Date());
-    const [record, setRecord] = useState(null);
-    const [loaded, setLoaded] = useState(false);
+    const [record, setRecord] = useMem(session, "att", null);
+    const [loaded, setLoaded] = useMem(session, "attloaded", false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const [mode, setMode] = useState("office");
@@ -2262,7 +2302,7 @@ function AttendanceWidget({ session, parties }) {
     const pend = record && record.approval === "pending", rej = record && record.approval === "rejected";
     const st = !record ? null : pend ? ["Pending Approval", "#6E4500", "#FEF3DD"] : rej || record.status === "absent" ? [rej ? "Rejected" : "Absent", "#9B1030", "#FDE7EB"] : record.status === "late" ? ["Late", "#6E4500", "#FEF3DD"] : ["Present", "#04603F", "#E3FBF1"];
     const whyText = !why ? "" : why.ask ? (mode === "field" ? "Kripya customer ka naam aur sthan darj karein." : "Kripya Work from Home ka karan darj karein.") : "Aap office se " + attKm(why.distance) + " door hain. Kripya karan darj karke approval ke liye submit karein.";
-    return React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 16 } },
+    return React.createElement(HoldBox, { id: "att", ready: loaded, def: 215 }, React.createElement("div", { className: "card", style: { padding: 14, marginBottom: 16 } },
         React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, minHeight: 30 } },
             React.createElement("div", { style: { fontWeight: 800, fontSize: 15 } }, "Today's Attendance"),
             st && React.createElement("span", { style: { fontSize: 13, fontWeight: 800, color: st[1], background: st[2], borderRadius: 8, padding: "4px 10px" } }, st[0])),
@@ -2300,7 +2340,7 @@ function AttendanceWidget({ session, parties }) {
                 React.createElement("button", { type: "button", onClick: sendFix, disabled: busy || !fix.reason.trim() || !(fix.in || fix.out), style: Object.assign(attBtn(!fix.reason.trim() || !(fix.in || fix.out) ? "#C9C3E6" : COLORS.indigo, !fix.reason.trim() || !(fix.in || fix.out) ? "#2E2A4A" : "#fff"), { flex: 1 }) }, "Submit Request"),
                 React.createElement("button", { type: "button", onClick: () => { setFixOpen(false); setError(""); }, style: attBtn("#fff", COLORS.ink) }, "Cancel"))),
         fixes.filter((f) => f.status === "pending" || Date.now() - new Date(f.decided_at || f.created_at).getTime() < 3 * 86400000).map((f) => React.createElement("div", { key: f.id, style: { fontSize: 13, marginTop: 7 } }, "Correction " + new Date(f.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) + ": ", React.createElement("b", null, f.status === "pending" ? "pending" : f.status === "approved" ? "approved" : "rejected"))),
-        error && React.createElement("div", { role: "alert", style: { fontSize: 13.5, color: COLORS.rose, fontWeight: 600, marginTop: 8 } }, error));
+        error && React.createElement("div", { role: "alert", style: { fontSize: 13.5, color: COLORS.rose, fontWeight: 600, marginTop: 8 } }, error)));
 }
 // Kis-kis ka approval baaki hai. Database khud sirf wahi deta hai jise ye vyakti dekh sakta hai.
 async function loadAttPending(session, perms) {
@@ -2580,7 +2620,7 @@ function buildDailyMessage(c) {
     return { greeting: dailyGreetingWord(c.hour) + ", " + c.name + ".", items: items };
 }
 function DailyMessageCard({ session, perms, profile, invoices, pendingEcomCount, lowStockCount, onFacts }) {
-    const [msg, setMsg] = useState(null);
+    const [msg, setMsg] = useMem(session, "msg", null);
     useEffect(() => {
         let alive = true;
         (async () => {
@@ -2670,31 +2710,34 @@ function DailyMessageCard({ session, perms, profile, invoices, pendingEcomCount,
                 setMsg(m);
                 onFacts && onFacts(c);
             }
-        })().catch(() => { if (alive && onFacts) onFacts({}); });
+        })().catch(() => { if (alive) { setMsg((p) => p || { greeting: dailyGreetingWord(new Date().getHours()) + ".", items: [] }); onFacts && onFacts((p) => p || {}); } });
         return () => { alive = false; };
     }, []);
     if (!msg)
-        return null;
+        return React.createElement(HoldBox, { id: "msg", ready: false, def: 66 });
     const dot = { praise: COLORS.emerald, advice: COLORS.indigo, remind: "#D97706", info: COLORS.muted };
-    return React.createElement("div", { className: "card", style: { padding: "14px 16px", marginBottom: 16, borderLeft: "4px solid #8B7FD6" } }, [
+    return React.createElement(HoldBox, { id: "msg", ready: true }, React.createElement("div", { className: "card", style: { padding: "14px 16px", marginBottom: 16, borderLeft: "4px solid #8B7FD6" } }, [
         React.createElement("div", { key: "g", style: { fontWeight: 800, fontSize: 15.5, marginBottom: msg.items.length ? 8 : 0, fontFamily: "'Sora', sans-serif" } }, msg.greeting),
         ...msg.items.map((it, i) => React.createElement("div", { key: "i" + i, style: { display: "flex", gap: 8, fontSize: 14, lineHeight: 1.55, marginBottom: 5, color: "#1E1B3A" } }, [
             React.createElement("span", { key: "d", style: { width: 6, height: 6, borderRadius: 3, background: dot[it.kind] || COLORS.muted, marginTop: 7, flexShrink: 0 } }),
             React.createElement("span", { key: "t" }, it.text),
         ])),
-    ]);
+    ]));
 }
 function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile, itemCatalog, onCreate, onView, onOpen, onOpenFolder, onOpenExpenses, onOpenPayroll, onOpenCashBook, onOpenDue, onOpenQuotations, onOpenAttendance, onOpenGuidelines, onOpenNotices, onOpenManagementDashboard, onOpenMyPerformance, onOpenLeads, onOpenEcomOrders, onOpenRoutixJobs, onOpenGemTenders, onOpenServiceTickets, onOpenLeave, onOpenHolidays, onOpenMyDocuments, onOpenBusinessOverview, onOpenLowStock, staffNames, onGo, onRemind, parties, allInvoices, onPlus }) {
     const [pendingEcomCount, setPendingEcomCount] = useState(0);
-    const [payrollSummary, setPayrollSummary] = useState(null);
-    const [unread, setUnread] = useState([]);
-    const [attWait, setAttWait] = useState(0);
-    const [facts, setFacts] = useState(null);
+    const [payrollSummary, setPayrollSummary] = useMem(session, "payroll", null);
+    const [unreadRaw, setUnread] = useMem(session, "unread", null);
+    const unread = unreadRaw || [];
+    const seesApprovals = canApproveAtt(perms) && canUse(perms, "staff_attendance", perms.canConfirmPayments);
+    const [attRaw, setAttWait] = useMem(session, "attwait", seesApprovals ? null : 0);
+    const attWait = attRaw || 0;
+    const [facts, setFacts] = useMem(session, "facts", null);
     useEffect(() => {
         if (!canApproveAtt(perms) || !canUse(perms, "staff_attendance", perms.canConfirmPayments))
             return;
         let alive = true;
-        loadAttPending(session, perms).then((x) => { if (alive) setAttWait(x.att.length + x.fix.length); }).catch(() => { });
+        loadAttPending(session, perms).then((x) => { if (alive) setAttWait(x.att.length + x.fix.length); }).catch(() => { if (alive) setAttWait((p) => p || 0); });
         return () => { alive = false; };
     }, []);
     useEffect(() => {
@@ -2703,11 +2746,13 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             sb.from("grasp_notices").select("id,title,created_at,created_by").order("created_at", { ascending: false }).limit(50),
             sb.from("grasp_notice_reads").select("notice_id").eq("staff_email", session.user.email),
         ]).then(([n, rd]) => {
-            if (!alive || n.error || rd.error)
+            if (!alive)
                 return;
+            if (n.error || rd.error)
+                return setUnread((p) => p || []);
             const done = new Set((rd.data || []).map((x) => x.notice_id));
             setUnread((n.data || []).filter((x) => !done.has(x.id) && x.created_by !== session.user.email));
-        }).catch(() => { });
+        }).catch(() => { if (alive) setUnread((p) => p || []); });
         return () => { alive = false; };
     }, []);
     useEffect(() => {
@@ -2770,7 +2815,7 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             React.createElement("div", { className: "hb o-money" },
             perms.isAdmin && React.createElement(MoneyCard, { title: "Sales this Financial Year", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: totals.sales, received: totals.received, due: totals.outstanding, purchases: totals.purchases,
                 payroll: payrollSummary && payrollSummary.count > 0 && React.createElement("div", { className: "money-pay" }, "Payroll this month", React.createElement("b", null, money0(payrollSummary.total) + (payrollSummary.pending > 0.5 ? " (" + money0(payrollSummary.pending) + " pending)" : " (paid)"))) }),
-            !perms.isAdmin && (perms.designation === "Accountant" ? React.createElement(MoneyCard, { title: "Company Sales this Year", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: totals.sales, received: totals.received, due: totals.outstanding, purchases: totals.purchases }) : React.createElement(MoneyCard, { title: isMgrView ? "Team Sales (" + mgrScope.join(" + ") + ")" : "My Sales", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: mySalesTotal, received: myCollectionTotal, due: Math.max(0, mySalesTotal - myCollectionTotal), sub: mySaleInvoices.length + " invoice" + (isMgrView ? ", own " + money0(ownSales) : "") }))),
+            !perms.isAdmin && (isMgrView || canDoc(perms, "sale", "read") || mySaleInvoices.length > 0) && (perms.designation === "Accountant" ? React.createElement(MoneyCard, { title: "Company Sales this Year", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: totals.sales, received: totals.received, due: totals.outstanding, purchases: totals.purchases }) : React.createElement(MoneyCard, { title: isMgrView ? "Team Sales (" + mgrScope.join(" + ") + ")" : "My Sales", right: React.createElement(FYSelect, { fy: fy, fyOptions: fyOptions, setFy: setFy }), sales: mySalesTotal, received: myCollectionTotal, due: Math.max(0, mySalesTotal - myCollectionTotal), sub: mySaleInvoices.length + " invoice" + (isMgrView ? ", own " + money0(ownSales) : "") }))),
             React.createElement("div", { className: "hb o-target" },
             !hasFullView && perms.targetAmount > 0 && (React.createElement("div", { className: "card", style: { padding: 16, marginBottom: 16 } },
             React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 } },
@@ -2834,6 +2879,7 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             recent.length === 0 ? (React.createElement("div", { className: "card", style: { padding: 24, textAlign: "center", color: COLORS.muted, fontSize: 14.5 } }, "Is FY mein koi document nahi hai.")) : isDesk ? React.createElement(DocTable, { list: recent, onOpen: onOpen }) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, recent.map((inv) => (React.createElement(InvoiceRow, { key: inv.id, inv: inv, onClick: () => onOpen(inv.id) }))))))),
         React.createElement("div", { className: "h-side" },
             React.createElement("div", { className: "hb o-notice" },
+            React.createElement(HoldBox, { id: "notice", ready: unreadRaw !== null && attRaw !== null, def: 0 },
             attWait > 0 && React.createElement("button", { onClick: onOpenAttendance, style: { width: "100%", textAlign: "left", background: "#EDE9FE", border: "1px solid #A79BE6", borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, color: COLORS.ink } },
                 React.createElement("div", { style: { fontSize: 22 } }, "\uD83D\uDCCD"),
                 React.createElement("div", { style: { flex: 1 } }, React.createElement("div", { style: { fontSize: 14.5, fontWeight: 800, color: "#3730A3" } }, attWait + " attendance approval(s) pending"), React.createElement("div", { style: { fontSize: 13 } }, "Review karke approve ya reject karein")),
@@ -2843,7 +2889,7 @@ function Home({ totals, invoices, fy, fyOptions, setFy, perms, session, profile,
             React.createElement("div", { style: { flex: 1, minWidth: 0 } },
                 React.createElement("div", { style: { fontSize: 14.5, fontWeight: 800, color: "#9A3412" } }, unread.length + " new notice"),
                 React.createElement("div", { style: { fontSize: 13.5, marginTop: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, unread[0].title)),
-            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192"))),
+            React.createElement(Icon, { size: 15, style: { color: COLORS.muted } }, "\u2192")))),
             React.createElement("div", { className: "hb o-due" },
             (overdueList.length > 0 || dueSoonList.length > 0) && React.createElement("button", { onClick: onOpenDue, style: { width: "100%", textAlign: "left", background: overdueList.length > 0 ? "#FDE7EB" : "#FEF3DD", border: "1px solid " + (overdueList.length > 0 ? "#F5B8C4" : "#FBE3B0"), borderRadius: 14, padding: "13px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12 } },
             React.createElement("div", { style: { fontSize: 22 } }, overdueList.length > 0 ? "\u26A0\uFE0F" : "\u23F0"),
@@ -5472,12 +5518,12 @@ function PSAssistant({ session, perms, profile, itemCatalog, mode, onOpenFull, o
         else
             onGo && onGo(a.slice(3));
     };
-    const box = (children) => React.createElement("div", { className: "card", style: { padding: "14px 16px", marginBottom: 16, borderLeft: "4px solid #8B7FD6" } }, children);
+    const box = (children, wait) => React.createElement(HoldBox, { id: compact ? "ps" : "psfull", ready: !wait, def: compact ? 430 : 700 }, React.createElement("div", { className: "card", style: { padding: "14px 16px", marginBottom: 16, borderLeft: "4px solid #8B7FD6" } }, children));
     if (!brief)
         return box([
             React.createElement("div", { key: "t", style: { fontWeight: 800, fontSize: 14.5, fontFamily: "'Sora', sans-serif" } }, "Saarthi \u2014 aapki PS"),
             React.createElement("div", { key: "l", style: { fontSize: 13.5, color: COLORS.muted, marginTop: 4 } }, "Main aapke teeno business ka data dekh rahi hoon\u2026"),
-        ]);
+        ], true);
     const tone = { good: [COLORS.emerald, "#E3FBF1"], mid: ["#B4530E", "#FEF3DD"], warn: [COLORS.rose, "#FDE7EB"] }[brief.verdict.tone];
     const bullet = (color, text, k) => React.createElement("div", { key: k, style: { display: "flex", gap: 8, fontSize: 14, lineHeight: 1.55, marginBottom: 5, color: "#1E1B3A" } }, [
         React.createElement("span", { key: "d", style: { width: 6, height: 6, borderRadius: 3, background: color, marginTop: 7, flexShrink: 0 } }),
